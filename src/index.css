@@ -1,0 +1,222 @@
+@import "tailwindcss";
+
+:root {
+  --bg-paper: #f7f4ee;
+  --bg-surface: #fcfaf6;
+  --bg-limestone: #ede7dc;
+  --ink-primary: #1f1b16;
+  --ink-secondary: #574e44;
+  --ink-muted: #7c7163;
+  --accent-cinnabar: #8c2d19;
+  --accent-cinnabar-hover: #732312;
+  --accent-cinnabar-soft: #f4e6e1;
+  --accent-bronze: #8b6834;
+  --accent-lapis: #2b506e;
+  --accent-pine: #2d5e43;
+  --hairline: #dfd7c8;
+  --hairline-strong: #cfc4b0;
+}
+
+@layer base {
+  html {
+    font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    background-color: var(--bg-paper);
+    color: var(--ink-primary);
+    -webkit-tap-highlight-color: transparent;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-paper);
+    color: var(--ink-primary);
+    overflow-x: hidden;
+    /* 防止 iOS 橡皮筋滚动把整个页面拽动，滚动只作用于内部容器 */
+    overscroll-behavior-y: none;
+  }
+
+  h1, h2, h3, .font-editorial {
+    font-family: 'Noto Serif SC', 'Songti SC', 'STSong', Georgia, serif;
+    text-wrap: balance;
+  }
+
+  .font-data {
+    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Custom subtle range slider for ancient map opacity */
+input[type='range'].archival-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+input[type='range'].archival-range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: #d8cebd;
+}
+input[type='range'].archival-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 16px;
+  width: 16px;
+  border-radius: 999px;
+  background: #8c2d19;
+  border: 2px solid #fcfaf6;
+  margin-top: -6px;
+  box-shadow: 0 1px 4px rgba(31, 27, 22, 0.25);
+}
+input[type='range'].archival-range::-moz-range-track {
+  height: 4px;
+  border-radius: 999px;
+  background: #d8cebd;
+}
+input[type='range'].archival-range::-moz-range-thumb {
+  height: 16px;
+  width: 16px;
+  border-radius: 999px;
+  background: #8c2d19;
+  border: 2px solid #fcfaf6;
+  box-shadow: 0 1px 4px rgba(31, 27, 22, 0.25);
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* 顶部安全区：刘海屏 / 灵动岛下给状态栏留出空间 */
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+/* 陆路古驿道：流动光带沿路径循环移动，替代一次全铺的静态线，避免多路线同时显示显得杂乱。
+   用 stroke-dashoffset 动画，不触发 React 重渲染；prefers-reduced-motion 下自动降级为静态。 */
+@keyframes route-flow-dash {
+  from { stroke-dashoffset: 0; }
+  to   { stroke-dashoffset: -140; }
+}
+.route-flow {
+  stroke-dasharray: 16 124;
+  animation: route-flow-dash 7s linear infinite;
+}
+.route-flow-slow { animation-duration: 9s; }
+.route-flow-fast { animation-duration: 5.5s; }
+
+/* 时空剧场转场：短亮段沿虚线幕次路径循环推进，配合箭头表现时间推进方向。
+   prefers-reduced-motion 下由全局规则自动降级为静态。 */
+@keyframes story-transition-dash {
+  from { stroke-dashoffset: 0; }
+  to   { stroke-dashoffset: -120; }
+}
+.story-transition-flow {
+  stroke-dasharray: 14 106;
+  animation: story-transition-dash 3.4s linear infinite;
+}
+
+/* 河流水向：淡色短光带按 path「源→尾闾」顺序循环推进，示意真实流向；
+   与古驿道路网共用 stroke-dashoffset 机制，不触发 React 重渲染。
+   prefers-reduced-motion 下由全局规则自动降级为静态。 */
+@keyframes water-flow-dash {
+  from { stroke-dashoffset: 0; }
+  to   { stroke-dashoffset: -100; }
+}
+.water-flow {
+  stroke-dasharray: 8 92;
+  animation: water-flow-dash 6.5s linear infinite;
+}
+.water-flow-fast { animation-duration: 4.8s; }
+.water-flow-slow { animation-duration: 8.5s; }
+
+/* 横向滚动容器：右侧渐隐提示「可继续滑动」，避免隐藏滚动条后用户不知道能滚 */
+.scroll-fade-x {
+  -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 28px), transparent 100%);
+  mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 28px), transparent 100%);
+}
+/* 只有一端需要提示时（左右均可滚）用双向渐隐 */
+.scroll-fade-x-both {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 20px, #000 calc(100% - 28px), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 20px, #000 calc(100% - 28px), transparent 100%);
+}
+
+/* 桌面右侧联动面板：视口是宽屏但容器很窄，强制内部组件按单栏排版，
+   否则 lg: 断点会把 12 栏压进 520px，侧栏只有 130px 宽。 */
+.desktop-linked-panel .lg\:grid-cols-12 {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+.desktop-linked-panel [class*="lg:col-span-"] {
+  grid-column: 1 / -1 !important;
+}
+.desktop-linked-panel .lg\:sticky {
+  position: static !important;
+  top: auto !important;
+}
+.desktop-linked-panel .lg\:order-1,
+.desktop-linked-panel .lg\:order-2 {
+  order: initial !important;
+}
+.desktop-linked-panel .lg\:gap-8 {
+  gap: 1rem !important;
+}
+
+/* ===== 可读性基础设施 =====
+   1) 字号下限：Tailwind 任意值小字统一抬到 12px，消除 9/10px 碎字。
+      未分层规则的优先级高于 @layer utilities，故可覆盖 text-[10px] 等。 */
+.text-\[9px\],
+.text-\[9\.5px\],
+.text-\[10px\],
+.text-\[10\.5px\],
+.text-\[11px\],
+.text-\[11\.5px\] {
+  font-size: 12px;
+}
+
+/* 2) 长辈 / 投影模式：一处开关整体放大字号与触控区，供投屏、适老场景使用。 */
+html.a11y-large .app-shell {
+  zoom: 1.14;
+}
+/* 专注/沉浸档不让适老放大挤占沙盘，保持沉浸面积 */
+html.a11y-large .app-shell[data-density='focus'],
+html.a11y-large .app-shell[data-density='immersive'] {
+  zoom: 1;
+}
+html.a11y-large button,
+html.a11y-large [role='tab'] {
+  min-height: 44px;
+}
+
+/* 3) 触控护栏：关键交互在默认模式下也不低于 40px。 */
+.narration-launch-btn,
+.narration-inline-btn {
+  min-height: 40px;
+  min-width: 40px;
+}
+html.a11y-large .narration-launch-btn,
+html.a11y-large .narration-inline-btn {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

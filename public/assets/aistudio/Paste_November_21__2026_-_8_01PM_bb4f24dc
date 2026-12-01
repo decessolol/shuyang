@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>沭阳历史沿革 · 时空舆图（MVP原型）</title>
+  <style>
+    :root {
+      --bg-paper: #f7f2e7;
+      --ink: #2b2620;
+      --ink-light: #6b6155;
+      --accent: #8c2d19;     /* 朱砂印章红 */
+      --accent-soft: #f3e3dd;
+      --gold: #a67c37;
+      --border: #dfd5c3;
+      --card: rgba(255, 252, 245, 0.96);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body { width: 100%; height: 100%; overflow: hidden; font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", serif; background: var(--bg-paper); color: var(--ink); }
+
+    /* 页面容器 */
+    .app { position: relative; width: 100%; height: 100%; display: flex; flex-direction: column; }
+    .view-panel { position: relative; flex: 1; overflow: hidden; display: none; }
+    .view-panel.active { display: block; }
+
+    /* 地图容器 */
+    #map-container { width: 100%; height: 100%; }
+
+    /* 顶部悬浮状态栏 */
+    .top-bar {
+      position: absolute; top: 12px; left: 12px; right: 12px; z-index: 20;
+      display: flex; flex-direction: column; gap: 8px; pointer-events: none;
+    }
+    .top-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .era-pill {
+      pointer-events: auto; background: var(--card); border: 1px solid var(--border);
+      border-radius: 20px; padding: 6px 12px; box-shadow: 0 4px 12px rgba(43,38,32,0.1);
+      display: flex; align-items: center; gap: 6px; max-width: 65%;
+    }
+    .era-pill .badge {
+      background: var(--accent); color: #fff; font-size: 11px; padding: 2px 6px;
+      border-radius: 4px; flex-shrink: 0; font-weight: 600;
+    }
+    .era-pill .superior { font-size: 12px; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .opacity-box {
+      pointer-events: auto; background: var(--card); border: 1px solid var(--border);
+      border-radius: 20px; padding: 6px 10px; box-shadow: 0 4px 12px rgba(43,38,32,0.1);
+      display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--ink-light);
+    }
+    .opacity-box input[type="range"] { width: 64px; accent-color: var(--accent); }
+
+    /* 右侧快捷按钮 */
+    .side-tools {
+      position: absolute; right: 12px; top: 72px; z-index: 20;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .tool-btn {
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+      padding: 8px 10px; font-size: 11px; color: var(--ink); text-align: center;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.08); cursor: pointer;
+    }
+    .tool-btn.playing { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    /* 底部时代简介浮条 + 非线性时间轴 */
+    .timeline-dock {
+      position: absolute; left: 0; right: 0; bottom: 0; z-index: 25;
+      background: linear-gradient(to top, rgba(247,242,231,0.98) 75%, rgba(247,242,231,0.85) 100%);
+      border-top: 1px solid var(--border); padding: 10px 12px 10px;
+      box-shadow: 0 -4px 16px rgba(43,38,32,0.08);
+    }
+    .era-summary-line {
+      font-size: 12px; color: var(--ink-light); margin-bottom: 8px; line-height: 1.45;
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;
+    }
+    .era-summary-line strong { color: var(--accent); }
+    .timeline-scroll {
+      display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none;
+    }
+    .timeline-scroll::-webkit-scrollbar { display: none; }
+    .era-node {
+      flex-shrink: 0; padding: 6px 12px; border-radius: 10px; border: 1px solid var(--border);
+      background: #fff; cursor: pointer; transition: all 0.2s; text-align: center;
+    }
+    .era-node .name { font-size: 13px; font-weight: 600; color: var(--ink); }
+    .era-node .year { font-size: 10px; color: var(--ink-light); margin-top: 2px; }
+    .era-node.active {
+      background: var(--accent); border-color: var(--accent); color: #fff;
+      box-shadow: 0 3px 8px rgba(140,45,25,0.28);
+    }
+    .era-node.active .name, .era-node.active .year { color: #fff; }
+
+    /* 半屏详情抽屉 */
+    .drawer-mask {
+      position: absolute; inset: 0; background: rgba(0,0,0,0.3); z-index: 40;
+      display: none; align-items: flex-end;
+    }
+    .drawer-mask.open { display: flex; }
+    .drawer {
+      width: 100%; max-height: 76%; background: var(--bg-paper);
+      border-radius: 18px 18px 0 0; border-top: 2px solid var(--gold);
+      display: flex; flex-direction: column; overflow: hidden;
+      animation: slideUp 0.22s ease-out;
+    }
+    @keyframes slideUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    .drawer-head {
+      padding: 14px 16px 10px; background: #fffcf5; border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: flex-start;
+    }
+    .drawer-head h3 { font-size: 17px; color: var(--ink); }
+    .drawer-head .sub { font-size: 11px; color: var(--accent); margin-top: 3px; }
+    .close-btn { border: none; background: #eee5d5; width: 26px; height: 26px; border-radius: 50%; font-size: 15px; cursor: pointer; color: var(--ink); }
+    .drawer-tabs {
+      display: flex; background: #fffcf5; border-bottom: 1px solid var(--border); padding: 0 16px; gap: 18px;
+    }
+    .d-tab { padding: 8px 0; font-size: 13px; color: var(--ink-light); border-bottom: 2px solid transparent; cursor: pointer; }
+    .d-tab.active { color: var(--accent); font-weight: 600; border-bottom-color: var(--accent); }
+    .drawer-body { padding: 14px 16px 24px; overflow-y: auto; flex: 1; font-size: 13px; line-height: 1.65; }
+
+    /* 史料卡片 */
+    .cite-card {
+      background: #fff; border: 1px solid var(--border); border-left: 4px solid var(--gold);
+      border-radius: 8px; padding: 10px 12px; margin-bottom: 10px;
+    }
+    .cite-card.pro { border-left-color: var(--accent); }
+    .cite-card.dissent { border-left-color: #365f7d; }
+    .cite-card.official { border-left-color: #2f6b48; }
+    .cite-tag {
+      display: inline-block; font-size: 10px; padding: 2px 6px; border-radius: 4px;
+      background: var(--accent-soft); color: var(--accent); margin-bottom: 5px; font-weight: 600;
+    }
+    .cite-card.dissent .cite-tag { background: #e3edf4; color: #365f7d; }
+    .cite-card.official .cite-tag { background: #e1efe6; color: #2f6b48; }
+    .cite-book { font-weight: 700; font-size: 13px; margin-bottom: 4px; }
+    .cite-quote { font-style: italic; color: #4a4035; background: #faf6ee; padding: 6px 8px; border-radius: 4px; margin: 4px 0; font-size: 12px; }
+
+    /* Tab 2 & Tab 3 滚动页 */
+    .scroll-page { height: 100%; overflow-y: auto; padding: 16px 16px 30px; background: var(--bg-paper); }
+    .page-title { font-size: 18px; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+    .page-sub { font-size: 12px; color: var(--ink-light); margin-bottom: 14px; }
+    .vote-box {
+      background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin: 14px 0;
+    }
+    .vote-btns { display: flex; gap: 8px; margin-top: 8px; }
+    .vote-btn {
+      flex: 1; padding: 8px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--bg-paper); font-size: 12px; cursor: pointer; font-weight: 600;
+    }
+    .vote-btn.voted { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    /* 寻根名片 */
+    .town-select {
+      width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border);
+      background: #fff; font-size: 14px; margin-bottom: 14px; color: var(--ink);
+    }
+    .poster-card {
+      background: linear-gradient(155deg, #fffdf8 0%, #f3ead7 100%);
+      border: 2px solid var(--gold); border-radius: 12px; padding: 18px;
+      box-shadow: 0 8px 24px rgba(43,38,32,0.12); position: relative;
+    }
+    .poster-stamp {
+      position: absolute; right: 16px; top: 16px; border: 2px solid var(--accent);
+      color: var(--accent); font-size: 11px; font-weight: 700; padding: 3px 6px;
+      transform: rotate(8deg); border-radius: 4px;
+    }
+    .poster-town { font-size: 22px; font-weight: 700; color: var(--ink); margin: 4px 0 10px; }
+    .poster-row { border-top: 1px dashed var(--border); padding: 8px 0; font-size: 13px; }
+    .poster-row span { color: var(--accent); font-weight: 600; }
+
+    /* 底部主导航 */
+    .bottom-nav {
+      height: 54px; background: #fffcf5; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-around; align-items: center; flex-shrink: 0; z-index: 30;
+    }
+    .nav-item {
+      display: flex; flex-direction: column; align-items: center; font-size: 11px;
+      color: var(--ink-light); cursor: pointer; padding: 4px 16px;
+    }
+    .nav-item.active { color: var(--accent); font-weight: 700; }
+    .nav-icon { font-size: 18px; margin-bottom: 2px; }
+
+    /* 地图自定义点位标记 */
+    .custom-marker {
+      background: rgba(255,252,245,0.95); border: 1.5px solid var(--accent);
+      color: var(--ink); padding: 3px 8px; border-radius: 12px; font-size: 11px;
+      font-weight: 700; white-space: nowrap; box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      display: flex; align-items: center; gap: 4px;
+    }
+    .custom-marker.capital { background: var(--accent); color: #fff; }
+    .custom-marker .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+    .disclaimer-bar {
+      font-size: 10px; color: #8c8273; text-align: center; margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="app">
+  <!-- Tab 1: 沿革沙盘 -->
+  <div id="panel-map" class="view-panel active">
+    <div class="top-bar">
+      <div class="top-row">
+        <div class="era-pill">
+          <span class="badge" id="ui-era-name">春秋战国</span>
+          <span class="superior" id="ui-era-superior">初属郯国 · 鲁建中城</span>
+        </div>
+        <div class="opacity-box">
+          <span>古图叠层</span>
+          <input type="range" id="opacity-slider" min="0" max="1" step="0.05" value="0.78" />
+        </div>
+      </div>
+    </div>
+
+    <div class="side-tools">
+      <div class="tool-btn" id="btn-play" onclick="toggleAutoPlay()">▶ 沿革漫游</div>
+      <div class="tool-btn" onclick="resetMapCenter()">⌖ 复位沭阳</div>
+      <div class="tool-btn" onclick="switchMainTab('debate')">⚖ 中城之谜</div>
+    </div>
+
+    <div id="map-container"></div>
+
+    <div class="timeline-dock">
+      <div class="era-summary-line">
+        <div><strong id="ui-era-title">春秋战国（前770—前221）</strong>：<span id="ui-era-summary"></span></div>
+      </div>
+      <div class="timeline-scroll" id="timeline-list"></div>
+      <div class="disclaimer-bar">注：历史沿革示意图仅作文化科普参考，古县治圈定范围为文献方位推算，非精确测绘</div>
+    </div>
+  </div>
+
+  <!-- Tab 2: 考据·艺文馆 -->
+  <div id="panel-debate" class="view-panel">
+    <div class="scroll-page">
+      <div class="page-title">中城之谜：七大史料交锋现场</div>
+      <div class="page-sub">围绕「鲁成公九年城中城」是否在今沭阳境，历代方志与舆地大家展开百年辩论</div>
+      <div id="debate-list"></div>
+
+      <div class="vote-box">
+        <div style="font-weight:700;font-size:14px;">考据站队：读完两派史料，你更倾向哪种观点？</div>
+        <div class="vote-btns">
+          <button class="vote-btn" id="vote-shuyang" onclick="castVote('shuyang')">支持「沭阳说」(<span id="cnt-shuyang">128</span>)</button>
+          <button class="vote-btn" id="vote-qufu" onclick="castVote('qufu')">支持「曲阜说」(<span id="cnt-qufu">43</span>)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tab 3: 寻根·我的家乡 -->
+  <div id="panel-roots" class="view-panel">
+    <div class="scroll-page">
+      <div class="page-title">我的家乡在古代叫什么？</div>
+      <div class="page-sub">选择你所在的现代沭阳乡镇/街道，一键生成专属千年沿革名片（可截图分享）</div>
+
+      <select class="town-select" id="town-selector" onchange="renderTownPoster()">
+        <option value="shucheng">沭城街道（县城核心）</option>
+        <option value="tongyang">潼阳镇（西北古邑方位）</option>
+        <option value="zhaxia">扎下镇（城北厚丘方向）</option>
+        <option value="xianguan">贤官镇（南境古驿道带）</option>
+        <option value="sangxu">桑墟镇（东北古水系带）</option>
+      </select>
+
+      <div id="poster-container"></div>
+    </div>
+  </div>
+
+  <!-- 底部导航 -->
+  <div class="bottom-nav">
+    <div class="nav-item active" id="nav-map" onclick="switchMainTab('map')">
+      <span class="nav-icon">🗺</span><span>沿革沙盘</span>
+    </div>
+    <div class="nav-item" id="nav-debate" onclick="switchMainTab('debate')">
+      <span class="nav-icon">📜</span><span>考据·艺文</span>
+    </div>
+    <div class="nav-item" id="nav-roots" onclick="switchMainTab('roots')">
+      <span class="nav-icon">🧭</span><span>寻根名片</span>
+    </div>
+  </div>
+
+  <!-- 半屏详情抽屉 -->
+  <div class="drawer-mask" id="drawer-mask" onclick="closeDrawer(event)">
+    <div class="drawer" onclick="event.stopPropagation()">
+      <div class="drawer-head">
+        <div>
+          <h3 id="d-title">城址名称</h3>
+          <div class="sub" id="d-sub">现代方位参考</div>
+        </div>
+        <button class="close-btn" onclick="closeDrawer()">×</button>
+      </div>
+      <div class="drawer-tabs">
+        <div class="d-tab active" onclick="switchDrawerTab('intro', this)">白话简史</div>
+        <div class="d-tab" onclick="switchDrawerTab('citations', this)">史料依据</div>
+        <div class="d-tab" onclick="switchDrawerTab('arts', this)">民国志艺文</div>
+      </div>
+      <div class="drawer-body" id="d-body"></div>
+    </div>
+  </div>
+</div>
+
+<!-- 1. 先注入安全密钥，再加载高德 JS API 2.0 -->
+<script>
+  window._AMapSecurityConfig = {
+    securityJsCode: '571171bd6ef4426e8b066cb990c1155a'
+  };
+</script>
+<script src="https://webapi.amap.com/maps?v=2.0&key=27d141378266f7d9b05f1a870f71f8f1"></script>
+
+<script>
+  /* ================= 1. 核心史料结构化数据库 ================= */
+  const SHUYANG_DATA = {
+    eras: [
+      {
+        eraId: 'chunqiu',
+        name: '春秋战国',
+        yearRange: '前770—前221',
+        superior: '初属郯子之国 · 鲁成公九年筑中城 · 战国属楚',
+        capitalSiteId: 'site_zhongcheng',
+        color: '#9e472a',
+        summary: '沭阳建置史的源头与学术交锋主战场，围绕「郯子之国」与「鲁中城」留有历代考据名篇。',
+        activeSites: ['site_zhongcheng'],
+        migrationPath: []
+      },
+      {
+        eraId: 'han',
+        name: '两汉时期',
+        yearRange: '前202—220',
+        superior: '徐州刺史部 · 东海郡（厚丘县 / 建陵侯国）',
+        capitalSiteId: 'site_houqiu',
+        color: '#7a5228',
+        summary: '西汉初境内并置厚丘、建陵二县（景帝封卫绾为建陵侯），东汉省建陵并入厚丘。',
+        activeSites: ['site_zhongcheng', 'site_houqiu'],
+        migrationPath: [[118.60, 34.26], [118.79, 34.30]]
+      },
+      {
+        eraId: 'nanbeichao',
+        name: '魏晋南北朝',
+        yearRange: '220—589',
+        superior: '刘宋置潼县 · 东魏置下城/怀文 · 北周始名「沭阳」',
+        capitalSiteId: 'site_huaiwen',
+        color: '#4c5f6b',
+        summary: '侨置州郡最频繁的动荡期！治所经潼县、下城辗转迁至怀文，北周建德七年因在沭水之北定名「沭阳」。',
+        activeSites: ['site_zhongcheng', 'site_tongxian', 'site_xiacheng', 'site_huaiwen'],
+        migrationPath: [[118.79, 34.30], [118.77, 34.08], [118.77, 34.10], [118.773, 34.129]]
+      },
+      {
+        eraId: 'tangsong',
+        name: '唐宋元',
+        yearRange: '618—1368',
+        superior: '河南道 / 淮南东路 · 海州沭阳县',
+        capitalSiteId: 'site_huaiwen',
+        color: '#5a6b46',
+        summary: '唐初省下城、临渣并入沭阳，五代周显德间县治稳定于今沭城一带，属海州管辖。',
+        activeSites: ['site_huaiwen', 'site_zhongcheng'],
+        migrationPath: [[118.77, 34.10], [118.773, 34.129]]
+      },
+      {
+        eraId: 'mingqing',
+        name: '明清方志期',
+        yearRange: '1368—1911',
+        superior: '南直隶淮安府海州 → 清江南省海州直隶州',
+        capitalSiteId: 'site_huaiwen',
+        color: '#3f5266',
+        summary: '1674年康熙《沭阳县志》问世，奠定现存最早官修方志基线；顾祖禹、江永展开中城大辩论。',
+        activeSites: ['site_huaiwen', 'site_zhongcheng', 'site_houqiu'],
+        migrationPath: []
+      },
+      {
+        eraId: 'modern',
+        name: '民国至今',
+        yearRange: '1912—今',
+        superior: '江苏省 · 民国淮阴/今宿迁市沭阳县',
+        capitalSiteId: 'site_huaiwen',
+        color: '#8c2d19',
+        summary: '1918年民国《重修沭阳县志》成考据集大成；2013年新志及县政府官网确立当代权威历史沿革。',
+        activeSites: ['site_huaiwen', 'site_zhongcheng', 'site_houqiu', 'site_tongxian'],
+        migrationPath: []
+      }
+    ],
+
+    sites: {
+      site_zhongcheng: {
+        id: 'site_zhongcheng',
+        name: '建陵城（古中城）',
+        coord: [118.60, 34.26], // 县西北方位示意（实际请结合新志及高德坐标拾取器微调）
+        precision: 'approximate',
+        radius: 3800,
+        modernRef: '县西北方位考据区（涉及今潼阳镇西北至新沂安峰一带历史沿革）',
+        intro: '《读史方舆纪要》记「在县西北，亦曰中城，属鲁」。汉代置建陵县，汉景帝封卫绾为建陵侯。历来是沭阳历史沿革争议最核心的焦点。',
+        citations: [
+          { type: 'official', tag: '当代权威定论', book: '《沭阳县志（1987—2005）》（2013） & 县政府官网', quote: '鲁成公九年建中城邑。', note: '确立为当代官方沿革主线。' },
+          { type: 'early', tag: '最早官方记忆', book: '康熙《沭阳县志》（1674）', quote: '春秋沭地系于「郯子之国」（不提属鲁）。', note: '态度审慎，用作最初方志记忆基线。' },
+          { type: 'pro', tag: '沭阳说中坚', book: '顾祖禹《读史方舆纪要》（卷二十二）', quote: '建陵城在县西北……亦曰中城，属鲁。', note: '将汉建陵城与春秋鲁中城合一，力挺沭阳说。' },
+          { type: 'dissent', tag: '反对派异说', book: '江永《春秋地理考实》（清）', quote: '鲁国疆域当不能至此，中城应为曲阜内城。', note: '从春秋地理疆域半径提出质疑。' }
+        ],
+        arts: '民国《重修沭阳县志》（1918）将「中城」分见于沿革、古迹、官师、诗、赋五处。可在此处扩充录入该志中咏建陵/中城的古诗赋全文。'
+      },
+      site_houqiu: {
+        id: 'site_houqiu',
+        name: '厚丘故城',
+        coord: [118.79, 34.30], // 县北四十六里方位示意
+        precision: 'approximate',
+        radius: 3000,
+        modernRef: '县北约四十六里古址方位（文献方位推算示意）',
+        intro: '秦汉时期东海郡重要属县，汉代并建陵入厚丘。晋废，刘宋复置后又省。',
+        citations: [
+          { type: 'pro', tag: '舆地考据', book: '顾祖禹《读史方舆纪要》（卷二十二）', quote: '厚丘城，在县北四十六里。汉县，属东海郡。', note: '杜预注《左传》亦以「厚丘县西南有中城」相参证。' }
+        ],
+        arts: '待补充民国《重修沭阳县志》中关于厚丘古迹及历代题咏摘录。'
+      },
+      site_tongxian: {
+        id: 'site_tongxian',
+        name: '潼县故城',
+        coord: [118.77, 34.08], // 县南六里方位示意
+        precision: 'approximate',
+        radius: 1800,
+        modernRef: '古县南六里方位示意（注意区分：此乃刘宋潼县，非今西北潼阳镇）',
+        intro: '南北朝刘宋时期所置潼县治所，见证了南北朝政区频仍迁徙的历史。',
+        citations: [
+          { type: 'pro', tag: '舆地考据', book: '顾祖禹《读史方舆纪要》', quote: '潼县城，县南六里。刘宋置。', note: '反映南北朝淮北战乱频仍下的县治南移。' }
+        ],
+        arts: '待补充古潼阳/潼县相关诗赋与碑刻文献。'
+      },
+      site_xiacheng: {
+        id: 'site_xiacheng',
+        name: '下城废县',
+        coord: [118.77, 34.10],
+        precision: 'approximate',
+        radius: 1500,
+        modernRef: '古县南三里方位示意',
+        intro: '东魏武定七年置下城县，后省入沭阳，是怀文建县前夕的重要过渡治所。',
+        citations: [
+          { type: 'pro', tag: '舆地考据', book: '顾祖禹《读史方舆纪要》', quote: '下城废县，县南三里，东魏置，后废。', note: '唐初省并入沭阳。' }
+        ],
+        arts: '待补充《重修沭阳县志》古迹条对应记述。'
+      },
+      site_huaiwen: {
+        id: 'site_huaiwen',
+        name: '怀文城（今沭城）',
+        coord: [118.773, 34.129],
+        precision: 'exact',
+        radius: 0,
+        modernRef: '今沭阳县城区（沭城街道，沭水之阳）',
+        intro: '东魏置怀文县，北周建德七年改名「沭阳县」，因位于沭水之北（阳）得名，五代后周以来千年县治稳定于此。',
+        citations: [
+          { type: 'official', tag: '官方沿革骨架', book: '沭阳县政府官网 & 《沭阳县志（1987—2005）》', quote: '北周建德七年（578年）改怀文县为沭阳县，县治在今沭城。', note: '「沭阳」之名沿用至今逾1440年。' }
+        ],
+        arts: '可在此挂载民国《重修沭阳县志》中关于圆觉禅林、古沭水、县署胜迹的诗赋名篇。'
+      }
+    },
+
+    debateList: [
+      { tag: '最早官方记忆', cls: '', book: '1. 康熙《沭阳县志》（1674，四卷）', quote: '春秋沭地系于「郯子之国」，不提「属鲁」。', desc: '现存最早沭阳志书，治学谨慎，作为历史记忆的底线坐标。' },
+      { tag: '前代地理溯源', cls: '', book: '2. 王应麟《诗地理考》（宋）', quote: '【待填校对原文：青徐鲁淮疆域考述】', desc: '提供宋代经学地理大框架下的区域参照系。' },
+      { tag: '力挺「沭阳说」', cls: 'pro', book: '3. 顾祖禹《读史方舆纪要》（卷二十二）', quote: '建陵城在县西北……亦曰中城，属鲁。', desc: '舆地考据核心文献，明确将汉建陵城与鲁中城合二为一。' },
+      { tag: '学术反对派', cls: 'dissent', book: '4. 江永《春秋地理考实》（清）', quote: '鲁国疆域「当不能至此」，中城只能是曲阜内城。', desc: '以春秋军事与控制半径立论，构成最有力「异说」一方。' },
+      { tag: '考据集大成', cls: 'pro', book: '5. 民国《重修沭阳县志》（1918）', quote: '论中城最详，写入沿革、古迹、官师、诗、赋五处。', desc: '考据主战场与地方艺文宝库。' },
+      { tag: '当代权威定论', cls: 'official', book: '6&7. 《沭阳县志（1987—2005）》（2013） & 县政府官网', quote: '明载「鲁成公九年建中城邑」。', desc: '当代权威官方口径，全产品时间线主干校准依据。' }
+    ],
+
+    towns: {
+      shucheng: { name: '沭城街道', chunqiu: '郯/鲁边陲活动带', han: '近厚丘故地', nanbeichao: '怀文县 · 沭阳得名始建之地', story: '千年县治核心，因处于古沭水之北（水北为阳）而定名「沭阳」，五代至今文脉未断。' },
+      tongyang: { name: '潼阳镇', chunqiu: '近鲁中城考据焦点区', han: '东海郡建陵侯国一带', nanbeichao: '海州重镇腹地', story: '西北接壤古建陵、中城考据核心带；须知历史上刘宋「潼县」在老县城南六里，与今日潼阳镇名同而治异。' },
+      zhaxia: { name: '扎下镇', chunqiu: '郯国南境水乡', han: '东海郡厚丘县域', nanbeichao: '怀文北郊要冲', story: '位于县城与北部厚丘故城之间，自古扼南北驿道与沭水支流之利。' },
+      xianguan: { name: '贤官镇', chunqiu: '淮夷/徐鲁交汇区', han: '东海郡南境', nanbeichao: '古潼县、下城南缘一带', story: '地处古县治南缘冲要，见证了南北朝至唐宋淮海通道的变迁。' },
+      sangxu: { name: '桑墟镇', chunqiu: '古海岱淮水流域', han: '厚丘东境一带', nanbeichao: '临渣 / 海州属地变迁带', story: '东北部古水系发育地带，历史上受古沭水与黄淮水患改道影响深远。' }
+    }
+  };
+
+  /* ================= 2. 动态生成古风叠加图层（无需外部图片文件即可跑通叠图） ================= */
+  function createEraCanvasOverlay(era) {
+    const canvas = document.createElement('canvas');
+    canvas.width = 900;
+    canvas.height = 700;
+    const ctx = canvas.getContext('2d');
+
+    // 宣纸微黄半透明底
+    ctx.fillStyle = 'rgba(244, 234, 210, 0.72)';
+    ctx.fillRect(0, 0, 900, 700);
+
+    // 仿古舆图经纬方格（计里画方）
+    ctx.strokeStyle = 'rgba(139, 115, 85, 0.16)';
+    ctx.lineWidth = 1;
+    for (let x = 0; x <= 900; x += 90) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 700); ctx.stroke(); }
+    for (let y = 0; y <= 700; y += 90) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(900, y); ctx.stroke(); }
+
+    // 示意古沭水走向（曲线）
+    ctx.strokeStyle = 'rgba(58, 107, 138, 0.52)';
+    ctx.lineWidth = 10;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(220, 60);
+    ctx.bezierCurveTo(360, 220, 440, 340, 560, 430);
+    ctx.bezierCurveTo(640, 490, 720, 580, 820, 660);
+    ctx.stroke();
+
+    // 时代水印大字
+    ctx.fillStyle = era.color + '26';
+    ctx.font = 'bold 76px serif';
+    ctx.fillText(era.name, 55, 620);
+
+    ctx.fillStyle = 'rgba(140, 45, 25, 0.65)';
+    ctx.font = 'bold 20px serif';
+    ctx.fillText('计里画方 · 历史示意舆图层（可替换为手绘PNG）', 55, 655);
+
+    return canvas.toDataURL('image/png');
+  }
+
+  /* ================= 3. 初始化高德地图 ================= */
+  let map = null;
+  let currentImageLayer = null;
+  let overlays = [];
+  let currentEraIndex = 0;
+  let playTimer = null;
+  let activeSite = null;
+
+  function initMap() {
+    map = new AMap.Map('map-container', {
+      center: [118.74, 34.18],
+      zoom: 11,
+      zooms: [9, 15],
+      mapStyle: 'amap://styles/whitesmoke',
+      features: ['bg', 'road', 'water'] // 隐藏商业POI干扰，突出古今水系道路
+    });
+
+    renderTimeline();
+    selectEra(0);
+    renderDebatePage();
+    renderTownPoster();
+  }
+
+  /* ================= 4. 时间线与地图联动逻辑 ================= */
+  function renderTimeline() {
+    const box = document.getElementById('timeline-list');
+    box.innerHTML = SHUYANG_DATA.eras.map((era, idx) => `
+      <div class="era-node ${idx === 0 ? 'active' : ''}" id="era-btn-${idx}" onclick="selectEra(${idx})">
+        <div class="name">${era.name}</div>
+        <div class="year">${era.yearRange}</div>
+      </div>
+    `).join('');
+  }
+
+  function selectEra(idx) {
+    currentEraIndex = idx;
+    const era = SHUYANG_DATA.eras[idx];
+
+    // 更新UI文案
+    document.querySelectorAll('.era-node').forEach((el, i) => el.classList.toggle('active', i === idx));
+    document.getElementById('ui-era-name').textContent = era.name;
+    document.getElementById('ui-era-superior').textContent = era.superior;
+    document.getElementById('ui-era-title').textContent = `${era.name}（${era.yearRange}）`;
+    document.getElementById('ui-era-summary').textContent = era.summary;
+
+    // 滚动时间轴居中
+    const btn = document.getElementById(`era-btn-${idx}`);
+    if (btn) btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+
+    // 更新古地图 ImageLayer
+    const opacity = parseFloat(document.getElementById('opacity-slider').value);
+    if (currentImageLayer) map.remove(currentImageLayer);
+    currentImageLayer = new AMap.ImageLayer({
+      url: createEraCanvasOverlay(era),
+      bounds: new AMap.Bounds([118.38, 33.88], [119.12, 34.48]),
+      zooms: [8, 16],
+      opacity: opacity,
+      zIndex: 5
+    });
+    map.add(currentImageLayer);
+
+    // 清除旧点位和连线
+    if (overlays.length) { map.remove(overlays); overlays = []; }
+
+    // 绘制迁徙虚线
+    if (era.migrationPath && era.migrationPath.length >= 2) {
+      const line = new AMap.Polyline({
+        path: era.migrationPath,
+        strokeColor: '#8c2d19',
+        strokeWeight: 3,
+        strokeStyle: 'dashed',
+        strokeDasharray: [8, 6],
+        zIndex: 12
+      });
+      overlays.push(line);
+    }
+
+    // 绘制该时期活跃城址
+    era.activeSites.forEach(siteId => {
+      const site = SHUYANG_DATA.sites[siteId];
+      const isCapital = siteId === era.capitalSiteId;
+
+      // 模糊文献方位圈
+      if (site.precision === 'approximate' && site.radius > 0) {
+        const circle = new AMap.Circle({
+          center: site.coord,
+          radius: site.radius,
+          strokeColor: isCapital ? '#8c2d19' : '#8b7355',
+          strokeWeight: 1.5,
+          strokeStyle: 'dashed',
+          fillColor: isCapital ? '#8c2d19' : '#a67c37',
+          fillOpacity: 0.14,
+          zIndex: 10
+        });
+        circle.on('click', () => openSiteDrawer(site));
+        overlays.push(circle);
+      }
+
+      // 城址标签 Marker
+      const marker = new AMap.Marker({
+        position: site.coord,
+        offset: new AMap.Pixel(-45, -14),
+        zIndex: isCapital ? 20 : 15,
+        content: `<div class="custom-marker ${isCapital ? 'capital' : ''}"><span class="dot"></span>${site.name}${isCapital ? ' · 治所' : ''}</div>`
+      });
+      marker.on('click', () => openSiteDrawer(site));
+      overlays.push(marker);
+    });
+
+    map.add(overlays);
+  }
+
+  // 叠图透明度实时调节
+  document.getElementById('opacity-slider').addEventListener('input', (e) => {
+    if (currentImageLayer) currentImageLayer.setOpacity(parseFloat(e.target.value));
+  });
+
+  function resetMapCenter() {
+    map.setZoomAndCenter(11, [118.74, 34.18]);
+  }
+
+  function toggleAutoPlay() {
+    const btn = document.getElementById('btn-play');
+    if (playTimer) {
+      clearInterval(playTimer);
+      playTimer = null;
+      btn.textContent = '▶ 沿革漫游';
+      btn.classList.remove('playing');
+    } else {
+      btn.textContent = '⏸ 暂停漫游';
+      btn.classList.add('playing');
+      playTimer = setInterval(() => {
+        const next = (currentEraIndex + 1) % SHUYANG_DATA.eras.length;
+        selectEra(next);
+      }, 2600);
+    }
+  }
+
+  /* ================= 5. 半屏三层详情抽屉 ================= */
+  function openSiteDrawer(site) {
+    activeSite = site;
+    map.panTo(site.coord);
+    document.getElementById('d-title').textContent = site.name;
+    document.getElementById('d-sub').textContent = `${site.precision === 'approximate' ? '【文献方位推算】' : '【今城址坐标】'} ${site.modernRef}`;
+    document.getElementById('drawer-mask').classList.add('open');
+    const firstTab = document.querySelector('.d-tab');
+    switchDrawerTab('intro', firstTab);
+  }
+
+  function closeDrawer(e) {
+    document.getElementById('drawer-mask').classList.remove('open');
+  }
+
+  function switchDrawerTab(tab, el) {
+    document.querySelectorAll('.d-tab').forEach(t => t.classList.remove('active'));
+    if (el) el.classList.add('active');
+    const body = document.getElementById('d-body');
+    if (!activeSite) return;
+
+    if (tab === 'intro') {
+      body.innerHTML = `<p style="font-size:14px;margin-bottom:10px;">${activeSite.intro}</p>
+        <div style="background:#fff;padding:10px;border-radius:8px;border:1px solid var(--border);font-size:12px;color:var(--ink-light);">
+          💡 <strong>空间说明：</strong>${activeSite.modernRef}
+        </div>`;
+    } else if (tab === 'citations') {
+      body.innerHTML = activeSite.citations.map(c => `
+        <div class="cite-card ${c.type}">
+          <span class="cite-tag">${c.tag}</span>
+          <div class="cite-book">${c.book}</div>
+          <div class="cite-quote">“${c.quote}”</div>
+          <div style="font-size:12px;color:var(--ink-light);">${c.note}</div>
+        </div>
+      `).join('');
+    } else {
+      body.innerHTML = `<div class="cite-card">
+        <span class="cite-tag">民国《重修沭阳县志》艺文接口</span>
+        <p>${activeSite.arts}</p>
+      </div>`;
+    }
+  }
+
+  /* ================= 6. Tab 2 考据交锋 & 投票 ================= */
+  function renderDebatePage() {
+    document.getElementById('debate-list').innerHTML = SHUYANG_DATA.debateList.map(d => `
+      <div class="cite-card ${d.cls}">
+        <span class="cite-tag">${d.tag}</span>
+        <div class="cite-book">${d.book}</div>
+        <div class="cite-quote">${d.quote}</div>
+        <div style="font-size:12px;color:var(--ink-light);">${d.desc}</div>
+      </div>
+    `).join('');
+    updateVoteUI();
+  }
+
+  function castVote(side) {
+    if (localStorage.getItem('sy_voted')) return alert('你已经投过票啦！');
+    localStorage.setItem('sy_voted', side);
+    const key = side === 'shuyang' ? 'cnt_shuyang' : 'cnt_qufu';
+    const base = side === 'shuyang' ? 128 : 43;
+    localStorage.setItem(key, base + 1);
+    updateVoteUI();
+  }
+
+  function updateVoteUI() {
+    const voted = localStorage.getItem('sy_voted');
+    document.getElementById('cnt-shuyang').textContent = localStorage.getItem('cnt_shuyang') || 128;
+    document.getElementById('cnt-qufu').textContent = localStorage.getItem('cnt_qufu') || 43;
+    document.getElementById('vote-shuyang').classList.toggle('voted', voted === 'shuyang');
+    document.getElementById('vote-qufu').classList.toggle('voted', voted === 'qufu');
+  }
+
+  /* ================= 7. Tab 3 寻根名片 ================= */
+  function renderTownPoster() {
+    const key = document.getElementById('town-selector').value;
+    const t = SHUYANG_DATA.towns[key];
+    document.getElementById('poster-container').innerHTML = `
+      <div class="poster-card">
+        <div class="poster-stamp">沭阳千年档案</div>
+        <div style="font-size:12px;color:var(--ink-light);">今江苏省宿迁市沭阳县</div>
+        <div class="poster-town">${t.name}</div>
+        <div class="poster-row"><span>春秋战国：</span>${t.chunqiu}</div>
+        <div class="poster-row"><span>秦汉隶属：</span>${t.han}</div>
+        <div class="poster-row"><span>南北朝变迁：</span>${t.nanbeichao}</div>
+        <div class="poster-row"><span>故土印记：</span>${t.story}</div>
+        <div style="margin-top:12px;font-size:11px;color:var(--ink-light);text-align:right;">
+          据康熙志 · 民国重修志 · 2013新志梳理
+        </div>
+      </div>
+    `;
+  }
+
+  /* ================= 8. 主 Tab 切换 ================= */
+  function switchMainTab(tab) {
+    document.querySelectorAll('.view-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    document.getElementById(`panel-${tab}`).classList.add('active');
+    document.getElementById(`nav-${tab}`).classList.add('active');
+    if (tab === 'map' && map) setTimeout(() => map.resize(), 80);
+  }
+
+  window.onload = initMap;
+</script>
+</body>
+</html>
