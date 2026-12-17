@@ -7,7 +7,7 @@ const app = read('src/App.tsx');
 const map = read('src/components/CartographicMap.tsx');
 const insp = read('src/components/SiteInspector.tsx');
 const narr = read('src/components/NarrationPlayer.tsx');
-const roots = read('src/components/RootsCardView.tsx');
+const roots = ['components/RootsCardView.tsx','roots/Footprint.tsx','roots/print.ts','roots/identity.ts','roots/Picker.tsx','components/roots.css'].map(f=>read('src/'+f)).join('\n');
 const css = read('src/index.css');
 
 const checks: { name: string; ok: boolean }[] = [];
@@ -47,7 +47,7 @@ has('比例尺手机隐藏', map, 'pointer-events-none hidden sm:inline-flex');
 has('比例尺收进图层面板', map, '比例尺 · {scaleBar.label}');
 has('点空白关驿道弹窗', map, 'setSelectedRouteWaypoint(null);');
 has('点空白关业态弹窗', map, 'setSelectedCommercialZoneId(null);');
-has('海报预览回沙盘', roots, '                回沙盘');
+has('海报预览回沙盘', roots, '回沙盘');
 has('回沙盘定位意图', roots, "layer: 'evolution',");
 
 // ===== P2：氛围层 =====

@@ -8,7 +8,7 @@ const map = read('src/components/CartographicMap.tsx');
 const insp = read('src/components/SiteInspector.tsx');
 const css = read('src/index.css');
 const story = read('src/data/storyTheaterData.ts');
-const roots = read('src/components/RootsCardView.tsx');
+const roots = ['components/RootsCardView.tsx','roots/Footprint.tsx','roots/print.ts','roots/identity.ts','roots/Picker.tsx','components/roots.css'].map(f=>read('src/'+f)).join('\n');
 const narr = JSON.parse(read('scripts/narration-items.json'));
 const runtimeNarration = read('src/data/narrationManifest.ts');
 
@@ -45,14 +45,14 @@ no('移除静态连线 progressCoords', map, 'activeStoryProgressCoords');
 no('移除静态 dashed route polyline', map, 'strokeDasharray="6 6"');
 has('仅播映时动画转场', map, 'className="story-transition-flow"');
 has('幕次坐标转场', map, 'activeStoryline.acts.map((a) => getEffectiveActCoord(a))');
-// daoshuzhengyi 年份顺序：1953 竣工(act3) 在 1958 配套(act4) 之前
+// daoshuzhengyi 年份顺序：1953 堤防培修(act3) 在 1958 配套(act4) 之前
 const dash = story.slice(story.indexOf("id: 'story_daoshuzhengyi'"));
-const i1953 = dash.indexOf("1953年全线竣工");
+const i1953 = dash.indexOf("1953年堤防培修");
 const i1958 = dash.indexOf('1958—1960年代配套');
 checks.push({ name: '导沭整沂幕次年份递增', ok: i1953 > -1 && i1958 > -1 && i1953 < i1958 });
 const a3 = narr.find((x: any) => x.id === 'story_story_daoshuzhengyi_ds_act_3');
 const a4 = narr.find((x: any) => x.id === 'story_story_daoshuzhengyi_ds_act_4');
-checks.push({ name: '旁白 ds_act_3 = 第三幕 1953', ok: a3 && a3.title.includes('第三幕') && a3.text.includes('1953') });
+checks.push({ name: '旁白 ds_act_3 = 第三幕 1953', ok: a3 && a3.title.includes('第三幕') && a3.text.includes('1953') && a3.text.includes('培修') && !a3.text.includes('桑墟') });
 checks.push({ name: '旁白 ds_act_4 = 第四幕 1958', ok: a4 && a4.title.includes('第四幕') && a4.text.includes('1958') });
 checks.push({
   name: '运行时旁白清单含导沭整沂四幕',
@@ -63,12 +63,12 @@ checks.push({
 // 本轮：桌面常驻预览移除，生成后统一走预览弹窗；县域图只在导出 Canvas 渲染
 no('桌面常驻预览移除', roots, '县域全域高亮：等比例放大铺底');
 no('桌面 CountyHighlightSvg 使用移除', roots, '<CountyHighlightSvg');
-has('导出 Canvas 县域高亮', roots, 'drawCountyHighlight(ctx, town.townshipId');
+has('导出 Canvas 县域高亮', roots, 'drawLocalShuyang3dMap(');
 // 本轮调整：海报不再展示 0/30 图鉴进度条与「尚未打卡镇街」，满 30 才显示达成文案
 no('海报无图鉴进度条', roots, '30 格图鉴进度');
 no('导出海报无进度条', roots, 'const cellW = (w - 128 - gap * (allProfiles.length - 1))');
-has('满 30 达成文案（Canvas）', roots, "ctx.fillText('已打卡沭阳县辖 30/30 镇街'");
-has('满 30 达成文案（DOM）', roots, '已打卡沭阳县辖 30/30 镇街');
+has('满 30 达成文案（Canvas）', roots, "沭阳通 · 足迹三十镇街");
+has('满 30 达成文案（DOM）', roots, '实地到访');
 
 const failed = checks.filter((c) => !c.ok);
 console.log(`本轮断言 ${checks.length - failed.length}/${checks.length} 通过`);

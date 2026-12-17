@@ -83,10 +83,10 @@ ok('吴集不再写作东南乡', !seedText('geo_town_wuji').ancientLineage.incl
 ok('西圩不再写作西境', !seedText('geo_township_xixu').ancientLineage.includes('西境'));
 ok('马厂地标不再写作县城西南', !HISTORICAL_SITES.cult_machang.modernRef.includes('西南'));
 
-// 八庙遗存与百渠九堰渠线整体跟到章集东南真实位置
+// 八庙地名遗存不外推至整条渠线
 const baiqu = SHUYANG_RIVERS.find((r) => r.id === 'river_baiqu_jiuyan')!;
-ok('百渠九堰渠首在县城东南', baiqu.source.coord[0] > 118.79 && baiqu.source.coord[1] < 34.13);
-ok('百渠九堰渠尾落在八庙街', Math.abs(baiqu.mouth.coord[0] - 118.958) < 1e-9 && Math.abs(baiqu.mouth.coord[1] - 34.091) < 1e-9, baiqu.mouth.coord.join(','));
+ok('百渠九堰为单个示意点', baiqu.path.length===1 &&  baiqu.source.coord[0] > 118.79 && baiqu.source.coord[1] < 34.13);
+ok('八庙街定位', Math.abs(baiqu.mouth.coord[0] - 118.958) < 1e-9 && Math.abs(baiqu.mouth.coord[1] - 34.091) < 1e-9, baiqu.mouth.coord.join(','));
 ok('百渠九堰source=path首点', Math.abs(baiqu.source.coord[0] - baiqu.path[0][0]) < 1e-9 && Math.abs(baiqu.source.coord[1] - baiqu.path[0][1]) < 1e-9);
 ok('百渠九堰mouth=path尾点', Math.abs(baiqu.mouth.coord[0] - baiqu.path[baiqu.path.length - 1][0]) < 1e-9 && Math.abs(baiqu.mouth.coord[1] - baiqu.path[baiqu.path.length - 1][1]) < 1e-9);
 ok('沈括遗存站点对齐八庙街', Math.abs(HISTORICAL_SITES.cult_shenkuo.coord[0] - 118.958) < 1e-9 && Math.abs(HISTORICAL_SITES.cult_shenkuo.coord[1] - 34.091) < 1e-9);

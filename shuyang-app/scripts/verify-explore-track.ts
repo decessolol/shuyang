@@ -5,7 +5,7 @@ import { resolve } from 'path';
 const read = (rel: string) => readFileSync(resolve(process.cwd(), rel), 'utf8').replace(/\r\n/g, '\n');
 const ledger = read('src/utils/checkinLedger.ts');
 const app = read('src/App.tsx');
-const roots = read('src/components/RootsCardView.tsx');
+const roots = ['components/RootsCardView.tsx','roots/Footprint.tsx','roots/print.ts','roots/identity.ts','roots/Picker.tsx','components/roots.css'].map(f=>read('src/'+f)).join('\n');
 const map = read('src/components/CartographicMap.tsx');
 
 const checks: { name: string; ok: boolean }[] = [];
@@ -53,13 +53,13 @@ has('已打卡填深绿常量', roots, "const CHECKED_FILL = '#256644';");
 has('未点亮常量', roots, "const UNCHECKED_FILL = '#e8e2d6';");
 has('打卡图双态着色', roots, 'checked ? CHECKED_FILL : UNCHECKED_FILL');
 no('名片图例不含已考据', roots, '已考据');
-has('足迹行只保留到访数', roots, '足迹 {checkedInIds.length}/{allProfiles.length}');
+has('足迹行只保留到访数', roots, '足迹 {visited.length}/{towns.length}');
 has('GPS 打卡走统一入口', roots, 'commitCheckin(target.townshipId);');
 
 // ===== 5. 成就口径：满 30 仍只认到访 =====
-has('成就只认到访集合', roots, 'const allCheckedIn = checkedInIds.length >= allProfiles.length;');
+has('成就只认到访集合', roots, 'visited.length >= towns.length');
 no('成就不混入考据数', roots, 'allCheckedIn = exploredIds');
-has('满 30 文案仍是到访口径', roots, "ctx.fillText('已打卡沭阳县辖 30/30 镇街'");
+has('满 30 文案仍是到访口径', roots, "沭阳通 · 足迹三十镇街");
 
 const failed = checks.filter((c) => !c.ok);
 console.log(`双轨足迹断言 ${checks.length - failed.length}/${checks.length} 通过`);

@@ -2,6 +2,7 @@ import { MAP_W, MAP_H } from './groundWear';
 import * as THREE from 'three';
 import { marketGroups } from './marketCrowd';
 import { retreatFromRoad } from './streetPlan';
+import type { WalkSurface } from './walkSurface';
 import { sampleGroundY } from './archAndLandscape';
 import {
   enhanceDogGaitMaterial,
@@ -121,7 +122,8 @@ function buildStaticInstancedFromSpecs(
     if (animatedSway && mat instanceof THREE.MeshStandardMaterial) {
       // 必须 clone 隔离共享材质（如 M_Eco_Base），避免农夫呼吸/转头动画污染马车车篷等刚体模型
       const clonedMat = mat.clone();
-      enhanceLivingNpcMaterial(clonedMat, windTimeUniform);
+      proto.geometry.computeBoundingBox();
+      enhanceLivingNpcMaterial(clonedMat, windTimeUniform, proto.geometry.boundingBox?.max.y);
       mat = clonedMat;
     }
     const inst = new THREE.InstancedMesh(proto.geometry, mat, count);
@@ -160,6 +162,7 @@ export function mountCharacters1766(
   parentGroup: THREE.Group,
   windTimeUniform: { value: number },
   isSoftwareGl: boolean,
+  surface?: WalkSurface,
 ): Array<{ x: number; y: number; z: number; radius: number }> {
   const byRole = new Map<string, Array<{ x: number; y: number; z: number; yaw: number; scale: number; tint?: string }>>();
   const add = (role: string, x: number, y: number, z: number, yaw: number, scale = 1.0, tint?: string) => {
@@ -220,7 +223,7 @@ export function mountCharacters1766(
   // N-05 沭河/柴米河船夫：南门迎薰桥下码头、东兴桥码头、来佛庵水泊渡口、柴米河沿线
   const boatmanPts: Array<[number, number, number, number]> = [
     [-18, 0, 226, Math.PI], [-2, 0, 228, Math.PI - 0.3], [14, 0, 224, -2.5],
-    [-22, 0, 296, 0.2], [12, 0, 294, -0.3],
+    [-13, 0, 308, 0.2], [-2, 0, 306, -0.3],
     [682, 0, 20, -1.5], [688, 0, -52, 1.6], [622, 0, -238, 0.1],
     [322, 0, 128, Math.PI], [330, 0, 130, Math.PI - 0.2],
     [-695, 0, 66, 0.4], [-820, 0, 64, -0.2],
@@ -234,7 +237,7 @@ export function mountCharacters1766(
     [-13, 0, 132, -Math.PI * 0.5], [-3, 0, 118, Math.PI * 0.5],
     [-14, 0, 82, -1.2], [2, 0, 62, 1.3],
     [32, 0, -14, Math.PI], [86, 0, -8, 0],
-    [-18, 0, 270, -1.4], [5, 0, 282, 1.2],
+    [-11.9, 0, 270, -1.4], [-4.1, 0, 282, 1.2],
     [-780, 0, 56, 0.2], [-860, 0, 68, Math.PI],
   ];
   for (const [vx, vy, vz, vyaw] of vendorPts) {
@@ -362,7 +365,7 @@ export function mountCharacters1766(
       const px = cl.cx + Math.cos(ang) * rad;
       const pz = cl.cz + Math.sin(ang) * rad;
       const faceYaw = Math.atan2(px - cl.cx, pz - cl.cz);
-      add(cl.roles[i], px, sampleGroundY(px, pz), pz, faceYaw, 0.97 + (i % 2) * 0.04);
+      add(cl.roles[i], px, 0, pz, faceYaw, 0.97 + (i % 2) * 0.04);
     }
   }
 
@@ -379,7 +382,7 @@ export function mountCharacters1766(
   const shadows: Array<{ x: number; y: number; z: number; radius: number }> = [];
   for (const [roleKey, list] of byRole.entries()) {
     for (const item of list) {
-      const groundY = sampleGroundY(item.x, item.z);
+      const groundY = (surface?.height(item.x, item.z) ?? sampleGroundY(item.x, item.z)) + .005;
       if (item.y < groundY) item.y = groundY;
     }
     const meshes = collectMeshesByPrefix(charScene, roleKey);
@@ -881,6 +884,7 @@ export interface UpgradedWalkerGroup {
   buf: Float32Array;
   phaseBuf: Float32Array;
   ampBuf: Float32Array;
+  grade?: THREE.InstancedBufferAttribute;
   phaseAttrs: THREE.InstancedBufferAttribute[];
   ampAttrs: THREE.InstancedBufferAttribute[];
 }
@@ -920,6 +924,8 @@ export function buildUpgradedWalkingPeople(
     if (protos.length === 0) continue;
     const phaseBuf = new Float32Array(slotCount);
     const ampBuf = new Float32Array(slotCount).fill(1.0);
+    const grade = new THREE.InstancedBufferAttribute(new Float32Array(slotCount*2), 2);
+    grade.setUsage(THREE.DynamicDrawUsage);
     const phaseAttrs: THREE.InstancedBufferAttribute[] = [];
     const ampAttrs: THREE.InstancedBufferAttribute[] = [];
     const meshes: THREE.InstancedMesh[] = [];
@@ -932,6 +938,7 @@ export function buildUpgradedWalkingPeople(
       ampAttr.setUsage(THREE.DynamicDrawUsage);
       clonedGeo.setAttribute('aWalkPhase', phaseAttr);
       clonedGeo.setAttribute('aWalkAmp', ampAttr);
+      clonedGeo.setAttribute('aWalkGrade', grade);
       phaseAttrs.push(phaseAttr);
       ampAttrs.push(ampAttr);
 
@@ -940,7 +947,8 @@ export function buildUpgradedWalkingPeople(
           ? proto.material.clone()
           : proto.material;
       if (mat instanceof THREE.MeshStandardMaterial) {
-        enhanceWalkingGaitMaterial(mat, _windTimeUniform);
+        clonedGeo.computeBoundingBox();
+        enhanceWalkingGaitMaterial(mat, _windTimeUniform, clonedGeo.boundingBox?.max.y);
       }
 
       const inst = new THREE.InstancedMesh(clonedGeo, mat, slotCount);
@@ -961,6 +969,7 @@ export function buildUpgradedWalkingPeople(
       buf: new Float32Array(slotCount * 16),
       phaseBuf,
       ampBuf,
+      grade,
       phaseAttrs,
       ampAttrs,
     });
@@ -984,6 +993,7 @@ export function syncUpgradedWalkingPeople(
   totalCount: number,
   camera: THREE.Vector3,
   onFootprint?: (x:number, y:number, z:number, yaw:number, width:number, length:number) => void,
+  surface?: WalkSurface,
 ): void {
   for (const g of groups) {
     // Rank only within a role. A slight preference for the previous selection
@@ -1011,11 +1021,6 @@ export function syncUpgradedWalkingPeople(
     for (const i of g.selected) {
       if (i < 0) break;
       const s = i * 16;
-      if (onFootprint) {
-        const scale = allMatrices[s + 5];
-        onFootprint(allMatrices[s+12], allMatrices[s+13], allMatrices[s+14],
-          Math.atan2(allMatrices[s+8], allMatrices[s+10]), scale*.93, scale*1.14);
-      }
       const d = dst * 16;
       g.buf[d] = -allMatrices[s];
       g.buf[d + 1] = allMatrices[s + 1];
@@ -1033,6 +1038,16 @@ export function syncUpgradedWalkingPeople(
       g.buf[d + 13] = allMatrices[s + 13];
       g.buf[d + 14] = allMatrices[s + 14];
       g.buf[d + 15] = 1;
+      if (g.grade && surface) {
+        const grade = surface.footing(g.buf[d+12],g.buf[d+14],g.buf[d+8],g.buf[d+10]);
+        g.grade.setXY(dst,grade.dx,grade.dz);
+        g.buf[d+13] = grade.y;
+      }
+      if (onFootprint) {
+        const scale = g.buf[d+5];
+        onFootprint(g.buf[d+12], g.buf[d+13], g.buf[d+14],
+          Math.atan2(allMatrices[s+8], allMatrices[s+10]), scale*.93, scale*1.14);
+      }
       g.phaseBuf[dst] = walkPhases[i] ?? 0;
       g.ampBuf[dst] = walkAmps[i] ?? 1.0;
       dst++;
@@ -1043,6 +1058,7 @@ export function syncUpgradedWalkingPeople(
       m.instanceMatrix.needsUpdate = true;
     }
     for (const pa of g.phaseAttrs) pa.needsUpdate = true;
+    if (g.grade) g.grade.needsUpdate = true;
     for (const aa of g.ampAttrs) aa.needsUpdate = true;
   }
 }

@@ -1,3 +1,4 @@
+import {riversAt,southAt,osmCredit} from '../data/hydrology';
 import { cityReturn, trackReturn } from '../utils/cityReturn';
 import React, { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -130,6 +131,7 @@ interface CartographicMapProps {
   onChangeShowHydrologyOnRealMap: (value: boolean) => void;
   boatCityToggles: BoatCityPeriodToggles;
   onToggleBoatCityPeriod: (key: keyof BoatCityPeriodToggles) => void;
+  waterYear?: number;
   currentEra: HistoricalEra;
   selectedSiteId: string | null;
   onSelectSite: (site: HistoricalSite) => void;
@@ -234,6 +236,7 @@ const TERRITORY_SITE_IDS = [
   'lm_anfengshan',
   'lm_gaogou',
   'lm_qianji_liuji',
+  'lm_kangxi_south',
 ];
 
 // 历史四至只标方位与界标，不画闭合轮廓（史料本身没有精确闭合线，且与今界交叉）。
@@ -250,8 +253,6 @@ const TERRITORY_BOUNDARY_TICKS: {
   { siteId: 'lm_anfengshan', dir: '北界', from: [118.74, 34.44], to: [118.74, 34.52] },
   // 东：高沟，向外（东）延伸
   { siteId: 'lm_gaogou', dir: '东界', from: [119.13, 34.00], to: [119.21, 33.99] },
-  // 南：北六塘河境内段（钱集—刘集），虚线起点对齐河线（经度118.70处约33.96），向外（南）延伸
-  { siteId: 'lm_qianji_liuji', dir: '南界', from: [118.70, 33.96], to: [118.70, 33.88] },
 ];
 
 // Verified AMap z=16/z=17 GCJ-02 gate anchors aligned along the true WNW->ESE Chengnei—Dongguan axis (~29° S of E)
@@ -550,7 +551,7 @@ const BoatCityVectorSlice = memo<BoatCityVectorSliceProps>(
               strokeOpacity={0.54}
               strokeLinejoin="round"
             />
-            {effectiveZoom >= 13.4 && (
+            {effectiveZoom >= 16.4 && (
               <>
                 <circle
                   cx={lqx}
@@ -599,7 +600,7 @@ const BoatCityVectorSlice = memo<BoatCityVectorSliceProps>(
                     strokeLinecap="round"
                     strokeOpacity={isDongguan ? 0.92 : isChengneiAxis ? 0.82 : 0.5}
                   />
-                  {effectiveZoom >= 13.6 && (
+                  {effectiveZoom >= 16.1 && (
                     <text
                       x={lx}
                       y={ly - 5}
@@ -652,7 +653,7 @@ const BoatCityVectorSlice = memo<BoatCityVectorSliceProps>(
               strokeOpacity={0.28}
               strokeLinejoin="round"
             />
-            {effectiveZoom >= 13.7 && (() => {
+            {effectiveZoom >= 15.9 && (() => {
               const [lfx, lfy] = project(BOAT_CITY_LAIFOAN_FERRY.templeCoord);
               const [wmx, wmy] = project(BOAT_CITY_LAIFOAN_FERRY.wideMoatLabelAt);
               return (
@@ -770,7 +771,7 @@ const BoatCityVectorSlice = memo<BoatCityVectorSliceProps>(
                     strokeOpacity={0.78}
                     strokeLinejoin="round"
                   />
-                  {effectiveZoom >= 13.7 && (
+                  {effectiveZoom >= 15.7 && (
                     <>
                       <text
                         x={lx}
@@ -786,7 +787,7 @@ const BoatCityVectorSlice = memo<BoatCityVectorSliceProps>(
                       >
                         {rp.name}
                       </text>
-                      {effectiveZoom >= 14.3 && (
+                      {effectiveZoom >= 16.6 && (
                         <text
                           x={lx}
                           y={ly + 11}
@@ -807,7 +808,7 @@ const BoatCityVectorSlice = memo<BoatCityVectorSliceProps>(
             })}
 
             {/* 南关水患无土圩说明 */}
-            {effectiveZoom >= 14.1 && (() => {
+            {effectiveZoom >= 16.4 && (() => {
               const [sx, sy] = project([118.7743, 34.1319]);
               return (
                 <text
@@ -843,7 +844,7 @@ const BoatCityVectorSlice = memo<BoatCityVectorSliceProps>(
                       strokeLinecap="round"
                       strokeOpacity={lane.highlight ? 0.78 : 0.68}
                     />
-                    {effectiveZoom >= 14.4 && (
+                    {effectiveZoom >= 16.5 && (
                       <text
                         x={lx}
                         y={ly - 3}
@@ -912,7 +913,7 @@ const BoatCityVectorSlice = memo<BoatCityVectorSliceProps>(
                         />
                       );
                     })}
-                    {effectiveZoom >= 14.8 && (
+                    {effectiveZoom >= 16.7 && (
                       <text
                         x={lx}
                         y={ly + 14}
@@ -1122,7 +1123,7 @@ const BoatCityVectorSlice = memo<BoatCityVectorSliceProps>(
               paintOrder="stroke"
               fontFamily="'Noto Serif SC', serif"
             >
-              北垣无门 · 陆路禁穿（船底防漏水 · 万历砖城 2520 米）
+              北垣无门 · 万历砖城
             </text>
           )}
           {boatCityToggles.wall1512 && (
@@ -1198,6 +1199,7 @@ export const CartographicMap: React.FC<CartographicMapProps> = ({
   onChangeShowHydrologyOnRealMap,
   boatCityToggles,
   onToggleBoatCityPeriod,
+  waterYear,
   currentEra,
   selectedSiteId,
   onSelectSite,
@@ -1447,6 +1449,13 @@ export const CartographicMap: React.FC<CartographicMapProps> = ({
     Boolean(showFourBounds) ||
     layerMode === 'territory' ||
     (layerMode === 'evolution' && adminAreaMode === 'boundaries');
+  const [southComparison,compareSouth]=useState(0);
+  const boundaryYear=showTerritoryBounds&&southComparison ? southComparison : (waterYear??currentEra.endYear??2026);
+  const boundaryIds=useMemo(()=>TERRITORY_SITE_IDS.filter(id=>{
+    if(id==='lm_qianji_liuji')return boundaryYear>=1912&&boundaryYear<=1949;
+    if(id==='lm_kangxi_south')return boundaryYear>=1662&&boundaryYear<=1722;
+    return true;
+  }),[boundaryYear]);
   const isCountyViewUnbounded = layerMode === 'theater' || showTerritoryBounds;
   const clampUserZoom = useCallback(
     (z: number) =>
@@ -2378,7 +2387,7 @@ export const CartographicMap: React.FC<CartographicMapProps> = ({
 
     // 古今四至的四个界标在开启「古今四至」边界时绕过 LOD 过滤，任何缩放层级都强制显示。
     const forcedTerritoryIds =
-      showTerritoryBounds ? new Set<string>(TERRITORY_SITE_IDS) : new Set<string>();
+      showTerritoryBounds ? new Set<string>(boundaryIds) : new Set<string>();
 
     if (isMacroScale) {
       const macroIds = new Set<string>();
@@ -2405,7 +2414,7 @@ export const CartographicMap: React.FC<CartographicMapProps> = ({
         ? BOAT_CITY_SITE_IDS
         : layerMode === 'evolution'
           ? currentEra.activeSites
-          : TERRITORY_SITE_IDS;
+          : boundaryIds;
 
     const baseSet = new Set<string>(baseIds);
     const merged = new Set<string>(baseIds);
@@ -2459,6 +2468,16 @@ export const CartographicMap: React.FC<CartographicMapProps> = ({
       }
     }
 
+    // 全城视野优先辨认城门。放大后依次展开主要古迹和院巷。
+    // 保留用户从搜索、档案或专题选中的点和主动打开的叠加图层。
+    if (layerMode === 'boatcity' && effectiveZoom < 16.1) {
+      for (const id of BOAT_CITY_SITE_IDS) {
+        const site = HISTORICAL_SITES[id];
+        if (!site || site.category === 'gate' || id === selectedSiteId || forcedTerritoryIds.has(id)) continue;
+        if (effectiveZoom >= 15.55 && ['relic_xianshu','relic_dachengdian','relic_ziyangguan'].includes(id)) continue;
+        merged.delete(id);
+      }
+    }
     return { visiblePointIds: Array.from(merged), basePointSet: baseSet };
   }, [
     layerMode,
@@ -2470,7 +2489,7 @@ export const CartographicMap: React.FC<CartographicMapProps> = ({
     currentEra.endYear,
     selectedSiteId,
     overlays.culturalLandmarks,
-    showTerritoryBounds,
+    showTerritoryBounds, boundaryIds,
   ]);
 
   // Priority-sorted 4-direction screen-space label collision layout
@@ -2491,6 +2510,7 @@ export const CartographicMap: React.FC<CartographicMapProps> = ({
     for (const siteId of visiblePointIds) {
       const site = HISTORICAL_SITES[siteId];
       if (!site) continue;
+      if(waterYear && layerMode==='evolution' && !overlays.culturalLandmarks && !showTerritoryBounds && siteId!==selectedSiteId && siteId!==currentEra.capitalSiteId)continue;
       const [x, y] = project(getEffectiveSiteCoord(site));
       if (x < -80 || x > size.width + 80 || y < -60 || y > size.height + 60) continue;
 
@@ -2515,7 +2535,7 @@ export const CartographicMap: React.FC<CartographicMapProps> = ({
 
       const labelText =
         layerMode === 'evolution' && siteId === currentEra.capitalSiteId
-          ? `${site.shortName} · 治所`
+          ? waterYear ? site.shortName.split(' · ')[0] : `${site.shortName} · 治所`
           : site.shortName;
 
       candidates.push({
@@ -2543,7 +2563,7 @@ export const CartographicMap: React.FC<CartographicMapProps> = ({
     return candidates.map((c) => {
       const w = estimateLabelWidth(c.labelText);
       const h = 19;
-      const gap = c.isCapital || c.isSelected ? 11 : 9;
+      const gap = c.isCapital || c.site.category === 'gate' ? 15 : 13;
 
       const preferredSides: LabelSide[] =
         c.site.id === 'gate_xuanyi'
@@ -2612,7 +2632,7 @@ export const CartographicMap: React.FC<CartographicMapProps> = ({
     selectedSiteId,
     isRotationMode,
     calibratingGateId,
-    hoveredFeature,
+    hoveredFeature,waterYear,showTerritoryBounds,overlays.culturalLandmarks,
   ]);
 
   // Scale bar computation
@@ -2658,24 +2678,28 @@ export const CartographicMap: React.FC<CartographicMapProps> = ({
     waterYearLimit: number;
   } => {
     if (layerMode === 'evolution') {
-      const endY = currentEra.endYear ?? 2026;
+      const endY = waterYear ?? currentEra.endYear ?? 2026;
       // 统一走年代边界表：民国期 endYear=1949 < 1950，正确归入夺淮期而非今水系
       return { waterPhase: phaseFromEraEnd(endY), waterYearLimit: endY };
     }
     if (layerMode === 'theater') {
       if (activeStoryline.id === 'story_shenkuo' || activeStoryline.id === 'story_songjiang') {
-        return { waterPhase: 'ancient', waterYearLimit: 1121 };
+        return { waterPhase: 'ancient', waterYearLimit: activeStoryline.id === 'story_shenkuo'?1054:1121 };
       }
       if (activeStoryline.id === 'story_yuanmei') {
         return { waterPhase: 'yellow_river_1128', waterYearLimit: 1766 };
       }
+      if(activeStoryline.id==='story_daoshuzhengyi'){
+        const y=[1949,1950,1953,1958][storyActIndex]??1958;
+        return {waterPhase:phaseFromEraEnd(y),waterYearLimit:y};
+      }
       return { waterPhase: 'modern_1950', waterYearLimit: 2026 };
     }
     if (layerMode === 'boatcity' || (layerMode === 'prosperity' && prosperityEraId !== 'modern')) {
-      return { waterPhase: 'yellow_river_1128', waterYearLimit: 1948 };
+      return { waterPhase: 'yellow_river_1128', waterYearLimit: layerMode==='boatcity'?1766:1948 };
     }
     return { waterPhase: 'modern_1950', waterYearLimit: 2026 };
-  }, [layerMode, currentEra, activeStoryline.id, prosperityEraId]);
+  }, [layerMode, currentEra, waterYear, storyActIndex, activeStoryline.id, prosperityEraId]);
 
   // 手动切换优先于朝代推导；compare 三代并列时河道全集显示，湖泊用古湖盛期作底态。
   const effectiveWaterPhase = waterViewMode === 'auto' ? eraWaterPhase : waterViewMode;
@@ -2692,28 +2716,12 @@ export const CartographicMap: React.FC<CartographicMapProps> = ({
     return WATER_PHASE_YEAR_LIMIT[waterViewMode];
   })();
 
-  const visibleRivers = useMemo(() => {
-    const phase = effectiveWaterPhase;
-    const withinYear = (river: (typeof SHUYANG_RIVERS)[number]) =>
-      !river.startYear || effectiveYearLimit >= river.startYear;
-    if (waterViewMode === 'compare') return SHUYANG_RIVERS;
-    if (phase === 'ancient')
-      return SHUYANG_RIVERS.filter((r) => r.epoch === 'ancient' && withinYear(r));
-    if (phase === 'yellow_river_1128')
-      return SHUYANG_RIVERS.filter(
-        (r) => (r.epoch === 'ancient' || r.epoch === 'yellow_river_1128') && withinYear(r),
-      );
-    // 今水系只显示 1950 后人工河与仍在使用的自然河道；古沂水/古沭河/古渠退回历史年代视图
-    return SHUYANG_RIVERS.filter(
-      (r) => (r.epoch === 'modern_1950' || r.persistsToday) && withinYear(r),
-    );
-  }, [waterViewMode, effectiveWaterPhase, effectiveYearLimit]);
-
-  const activeWaterPhase = waterViewMode === 'compare' ? ('compare' as const) : effectiveWaterPhase;
-  const visibleCrossingMarks = useMemo(
-    () => WATER_CROSSING_MARKS.filter((m) => m.views.includes(activeWaterPhase)),
-    [activeWaterPhase],
-  );
+  const visibleRivers=useMemo(()=>waterViewMode==='compare'
+    ? SHUYANG_RIVERS.filter(r=>[1054,1766,1922,2026].some(y=>y>=(r.startYear??-5000)&&y<=r.endYear))
+    : riversAt(effectiveYearLimit),[waterViewMode,effectiveYearLimit]);
+  const south=southAt(showTerritoryBounds?boundaryYear:effectiveYearLimit);
+  const visibleCrossingMarks=effectiveYearLimit<1958?[]:WATER_CROSSING_MARKS.filter(m=>effectiveYearLimit>=2022||!m.id.endsWith('qiangwei'));
+  useEffect(()=>{clearMapCards()},[waterViewMode,effectiveYearLimit,clearMapCards]);
   // 图例随当前视图动态生成，避免一段百字长文在小屏过载
   const waterLegendText = (() => {
     const phase = lakeWaterPhase;
@@ -2731,7 +2739,7 @@ export const CartographicMap: React.FC<CartographicMapProps> = ({
           : phase === 'yellow_river_1128'
             ? '赭黄＝1128 夺淮后至 1949 的淤淀期水系'
             : '蓝＝1950 导沭整沂后的人工河与在用河道';
-    return `${colorLine}。${lakeLine}。涵洞符号表示两河交叉而不汇流。`;
+    return `${colorLine}。${lakeLine}。虚线为示意，涵洞处上下分流。${south?.note??''}`;
   })();
 
   const lakePaths = useMemo(
@@ -2751,7 +2759,7 @@ export const CartographicMap: React.FC<CartographicMapProps> = ({
 
   const renderHydrology = () => {
     const shuheDynamicWidth = Math.max(4.5, Math.min(26, metersToPixels(36)));
-    const [chengneiWaterX, chengneiWaterY] = project([118.7768, 34.1319]);
+
     const [qingShuoBridgeA1x, qingShuoBridgeA1y] = project([119.062, 34.338]);
     const [qingShuoBridgeA2x, qingShuoBridgeA2y] = project([119.077, 34.339]);
     const [qingShuoBridgeB1x, qingShuoBridgeB1y] = project([119.056, 34.284]);
@@ -2777,185 +2785,18 @@ export const CartographicMap: React.FC<CartographicMapProps> = ({
       }
     };
 
-    const renderRiverEndCap = (
-      kind: 'true-source' | 'branch-tap' | 'confluence' | 'lake-mouth' | 'border-continue' | 'weir-end' | undefined,
-      pt: [number, number],
-      outDir: [number, number],
-      isStart: boolean,
-      strokeColor: string,
-      strokeW: number,
-      active: boolean,
-      continueLabel: string | undefined,
-      titleText: string,
-      onClick: (e: React.MouseEvent) => void,
-    ) => {
-      const [px, py] = pt;
-      const [ox, oy] = outDir;
-      const inView = px >= -30 && px <= size.width + 30 && py >= -30 && py <= size.height + 30;
-      if (!inView) return null;
-
-      if (kind === 'border-continue') {
-        // 跨境续延端：3 段渐隐虚线尾迹 + 流向小箭头 + 简洁去向注记，彻底消除断头感
-        const segs = [
-          { d0: 3, d1: 11, op: 0.68 },
-          { d0: 14, d1: 21, op: 0.42 },
-          { d0: 24, d1: 30, op: 0.18 },
-        ];
-        // 流向向量：起点处水流从外指向内（-outDir），终点处水流从内指向外（+outDir）
-        const flowDx = isStart ? -ox : ox;
-        const flowDy = isStart ? -oy : oy;
-        const perpX = -flowDy;
-        const perpY = flowDx;
-        const tipDist = 15;
-        const tipX = px + ox * tipDist + flowDx * 3.2;
-        const tipY = py + oy * tipDist + flowDy * 3.2;
-        const baseX = px + ox * tipDist - flowDx * 3.2;
-        const baseY = py + oy * tipDist - flowDy * 3.2;
-        const arrowPts = `${tipX.toFixed(1)},${tipY.toFixed(1)} ${(baseX + perpX * 3.1).toFixed(1)},${(baseY + perpY * 3.1).toFixed(1)} ${(baseX - perpX * 3.1).toFixed(1)},${(baseY - perpY * 3.1).toFixed(1)}`;
-        const labelX = px + ox * 24;
-        const labelY = py + oy * 24 + (oy >= 0 ? 10 : -5);
-        const anchor = ox > 0.28 ? 'start' : ox < -0.28 ? 'end' : 'middle';
-
-        return (
-          <g style={{ pointerEvents: 'auto', cursor: 'pointer' }} onClick={onClick}>
-            <title>{titleText}</title>
-            {segs.map((s, idx) => (
-              <line
-                key={idx}
-                x1={px + ox * s.d0}
-                y1={py + oy * s.d0}
-                x2={px + ox * s.d1}
-                y2={py + oy * s.d1}
-                stroke={strokeColor}
-                strokeWidth={Math.max(1.4, strokeW * (0.85 - idx * 0.18))}
-                strokeLinecap="round"
-                strokeOpacity={s.op}
-              />
-            ))}
-            <polygon points={arrowPts} fill={strokeColor} fillOpacity={0.82} />
-            {continueLabel && !isMicroScale && !isMacroScale && (
-              <text
-                x={labelX}
-                y={labelY}
-                textAnchor={anchor}
-                fontSize={8.5}
-                fontWeight={500}
-                fill={strokeColor}
-                stroke="#f7f4ee"
-                strokeWidth={2.4}
-                paintOrder="stroke"
-                fontFamily="'Noto Sans SC', sans-serif"
-              >
-                {continueLabel}
-              </text>
-            )}
-          </g>
-        );
-      }
-
-      if (kind === 'lake-mouth') {
-        // 入湖 / 出湖尾闾：沿切线向湖内探出柔和渐隐水舌，自然没入湖面
-        const x1 = px + ox * 5.5;
-        const y1 = py + oy * 5.5;
-        const x2 = px + ox * 11;
-        const y2 = py + oy * 11;
-        return (
-          <g style={{ pointerEvents: 'auto', cursor: 'pointer' }} onClick={onClick}>
-            <title>{titleText}</title>
-            <line
-              x1={px}
-              y1={py}
-              x2={x1}
-              y2={y1}
-              stroke={strokeColor}
-              strokeWidth={Math.max(1.8, strokeW * 1.15)}
-              strokeLinecap="round"
-              strokeOpacity={0.42}
-            />
-            <line
-              x1={x1}
-              y1={y1}
-              x2={x2}
-              y2={y2}
-              stroke={strokeColor}
-              strokeWidth={Math.max(2.4, strokeW * 1.55)}
-              strokeLinecap="round"
-              strokeOpacity={0.18}
-            />
-          </g>
-        );
-      }
-
-      if (kind === 'weir-end') {
-        // 古堰终点（如八庙街第九堰）：垂直于河道的精巧拦水堰标
-        const perpX = -oy;
-        const perpY = ox;
-        return (
-          <g style={{ pointerEvents: 'auto', cursor: 'pointer' }} onClick={onClick}>
-            <title>{titleText}</title>
-            <line
-              x1={px - perpX * 5.5}
-              y1={py - perpY * 5.5}
-              x2={px + perpX * 5.5}
-              y2={py + perpY * 5.5}
-              stroke="#fcfaf6"
-              strokeWidth={3.6}
-              strokeLinecap="round"
-            />
-            <line
-              x1={px - perpX * 5}
-              y1={py - perpY * 5}
-              x2={px + perpX * 5}
-              y2={py + perpY * 5}
-              stroke={strokeColor}
-              strokeWidth={1.8}
-              strokeLinecap="round"
-            />
-            <circle cx={px} cy={py} r={active ? 3.5 : 2.3} fill={strokeColor} />
-          </g>
-        );
-      }
-
-      if (kind === 'branch-tap' || kind === 'confluence') {
-        // 干流分水口 / 汇入口：紧贴干流的小巧接驳环，无悬空感
-        return (
-          <g style={{ pointerEvents: 'auto', cursor: 'pointer' }} onClick={onClick}>
-            <title>{titleText}</title>
-            <circle
-              cx={px}
-              cy={py}
-              r={active ? 4.8 : 3.2}
-              fill="#fcfaf6"
-              stroke={strokeColor}
-              strokeWidth={1.4}
-            />
-            <circle cx={px} cy={py} r={active ? 2.2 : 1.5} fill={strokeColor} />
-          </g>
-        );
-      }
-
-      // 默认真源头（true-source）：同心水源标识
-      return (
-        <g style={{ pointerEvents: 'auto', cursor: 'pointer' }} onClick={onClick}>
-          <title>{titleText}</title>
-          <circle
-            cx={px}
-            cy={py}
-            r={active ? 6.2 : 4.6}
-            fill="#fcfaf6"
-            stroke={strokeColor}
-            strokeWidth={1.6}
-          />
-          <circle cx={px} cy={py} r={active ? 3.1 : 2.2} fill={strokeColor} />
-        </g>
-      );
+    const labels:[number,number,number][]=[];
+    const canLabel=(x:number,y:number,text:string)=>{
+      const half=text.length*6+8;
+      if(x<0||x>size.width||y<0||y>size.height||labels.some(([u,v,w])=>Math.abs(x-u)<half+w&&Math.abs(y-v)<19))return false;
+      labels.push([x,y,half]);return true;
     };
-
     return (
       <>
         {!isMicroScale &&
           lakePaths.map(({ lake, d, labelPos, islands }) => {
             const isAncientPair = lake.lakeEvolution === 'ancient_pair';
+            if(waterYear && isAncientPair && lakeWaterPhase==='modern_1950')return null;
             const isLuomaAncient =
               lake.lakeEvolution === 'post_1128' && lakeWaterPhase === 'ancient';
 
@@ -3092,9 +2933,9 @@ export const CartographicMap: React.FC<CartographicMapProps> = ({
                   paintOrder="stroke"
                   fontFamily="'Noto Serif SC', serif"
                 >
-                  {lake.name}
+                  {waterYear||size.width<650?lake.name.split('（')[0]+(isAncientPair&&lakeWaterPhase!=='ancient'?'故址':''):lake.name}
                 </text>
-                {dynamicSubLabel && !isMacroScale && (lake.id === 'lake_luoma' || isAncientPair) && (
+                {dynamicSubLabel && !isMacroScale && effectiveZoom >= 11.4 && (lake.id === 'lake_luoma' || isAncientPair) && (
                   <text
                     x={labelPos[0]}
                     y={labelPos[1] + 13}
@@ -3142,12 +2983,12 @@ export const CartographicMap: React.FC<CartographicMapProps> = ({
 
         {visibleRivers.map((river, riverIdx) => {
           const projectedPts = river.path.map(project);
-          const riverPathD = smoothOpenPolylinePath(projectedPts);
+          const riverPathD = 'M'+projectedPts.map(p=>p.join(' ')).join('L');
           const [lx, ly] = project(river.labelAt);
           const isMainRiver =
             river.id === 'river_yihe' ||
             river.id === 'river_shuhe' ||
-            river.id === 'river_xinyihe';
+            river.id === 'river_xinyihe' || river.width >= 3.7;
           const isCanal1950 = river.kind === 'canal-1950';
           const isSelectedRiver = selectedRiverId === river.id;
           const strokeColor =
@@ -3159,23 +3000,17 @@ export const CartographicMap: React.FC<CartographicMapProps> = ({
                   ? '#3e7791'
                   : '#5b8ea6';
           const strokeW =
-            isMicroScale && river.id === 'river_shuhe'
+            isMicroScale && river.id === 'river_front'
               ? shuheDynamicWidth
               : river.width * 0.9;
 
-          const startPt = projectedPts[0];
-          const endPt = projectedPts[projectedPts.length - 1];
-          const unitDir = (from: [number, number], to: [number, number]): [number, number] => {
-            const dx = to[0] - from[0];
-            const dy = to[1] - from[1];
-            const m = Math.hypot(dx, dy) || 1;
-            return [dx / m, dy / m];
-          };
-          const startOutDir = unitDir(projectedPts[1] ?? startPt, startPt);
-          const endOutDir = unitDir(projectedPts[projectedPts.length - 2] ?? endPt, endPt);
-
+          if(river.geometry==='area')return <g key={river.id} data-water={river.id} transform={'translate('+lx+' '+ly+')'} style={{pointerEvents:'auto',cursor:'pointer'}} onClick={e=>openRiverCard(e,river.id,river.labelAt)}>
+            <circle r="13" stroke="#9a542b" strokeDasharray="3 3" fill="#cc995833"/><circle r="3" fill="#923c1f"/>
+            <text x="16" y="4" fontSize="11" fill="#763b1f" stroke="#fff8df" strokeWidth="3" paintOrder="stroke">八庙 · 治水线索</text>
+          </g>;
           return (
-            <g key={river.id}>
+            <g key={river.id} data-water={river.id}>
+              {river.width>=4 && !river.dashed && <path d={riverPathD} fill="none" stroke="#839673" strokeWidth={strokeW+Math.min(13,metersToPixels(130)+3)} strokeOpacity=".25" strokeLinejoin="round"/>}
               {/* 柔和河岸浅晕（选中时转为暖朱砂高亮外描边） */}
               <path
                 d={riverPathD}
@@ -3186,7 +3021,7 @@ export const CartographicMap: React.FC<CartographicMapProps> = ({
                 strokeLinejoin="round"
                 strokeOpacity={isSelectedRiver ? 0.34 : usesRasterTiles ? 0.48 : 0.62}
               />
-              {/* 河道主体平滑贝塞尔曲线 */}
+              {/* 保留采样折点，涵洞与分汊处不做曲线插值。 */}
               <path
                 d={riverPathD}
                 fill="none"
@@ -3205,7 +3040,7 @@ export const CartographicMap: React.FC<CartographicMapProps> = ({
                 strokeWidth={Math.max(0.85, strokeW * 0.24)}
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                strokeOpacity={0.56}
+                strokeOpacity={river.dashed ? 0 : 0.56}
               />
               {/* 水向光带：沿平滑 path 顺序（源→尾闾）循环推进的短亮段，示意水流方向；
                   无恒定流向的季节性浸灌水道（flowDirectional=false）不显示光带，避免误导。 */}
@@ -3235,37 +3070,10 @@ export const CartographicMap: React.FC<CartographicMapProps> = ({
                 style={{ pointerEvents: 'stroke', cursor: 'pointer' }}
                 onClick={(e) => openRiverCard(e, river.id, river.labelAt)}
               >
-                <title>{`${river.name}（点击查看源头→尾闾与历代流向考据）`}</title>
+                <title>{`${river.name}（查看河段与史料）`}</title>
               </path>
 
-              {/* 起点与终点语义化收口：区分真源、干流接驳、入湖渐隐、古堰与跨境续延 */}
-              {renderRiverEndCap(
-                river.startCap ?? 'true-source',
-                startPt,
-                startOutDir,
-                true,
-                strokeColor,
-                strokeW,
-                isSelectedRiver,
-                river.startContinueLabel,
-                `${river.name} · 源头：${river.source.name}`,
-                (e) => openRiverCard(e, river.id, river.source.coord),
-              )}
-              {river.endCap &&
-                renderRiverEndCap(
-                  river.endCap,
-                  endPt,
-                  endOutDir,
-                  false,
-                  strokeColor,
-                  strokeW,
-                  isSelectedRiver,
-                  river.endContinueLabel,
-                  `${river.name} · 尾闾：${river.mouth.name}`,
-                  (e) => openRiverCard(e, river.id, river.mouth.coord),
-                )}
-
-              {!isMicroScale && (
+              {!isMicroScale && (isMainRiver || isCanal1950 || isSelectedRiver || effectiveZoom >= 11.25) && (isSelectedRiver||canLabel(lx,ly,river.name)) && (
                 <text
                   x={lx}
                   y={ly}
@@ -3282,22 +3090,6 @@ export const CartographicMap: React.FC<CartographicMapProps> = ({
                   {waterViewMode === 'compare'
                     ? `〔${WATER_EPOCH_TAGS[river.epoch || 'ancient']}〕${river.name}`
                     : river.name}
-                </text>
-              )}
-              {isMicroScale && river.id === 'river_shuhe' && effectiveZoom >= 13.8 && (
-                <text
-                  x={chengneiWaterX}
-                  y={chengneiWaterY + 14}
-                  textAnchor="middle"
-                  fontSize={10}
-                  fontWeight={600}
-                  fill="#1e4a61"
-                  stroke="#f7f4ee"
-                  strokeWidth={2.8}
-                  paintOrder="stroke"
-                  fontFamily="'Noto Serif SC', serif"
-                >
-                  前沭河（今老沭河）
                 </text>
               )}
             </g>
@@ -3350,16 +3142,17 @@ export const CartographicMap: React.FC<CartographicMapProps> = ({
                 </>
               ) : (
                 <>
-                  <circle
+                  <circle cx={mx} cy={my} r={12} fill="transparent"/>
+                  {mark.kind==='underpass'?<rect x={mx-radius} y={my-radius} width={2*radius} height={2*radius} rx="1" fill="#fff3de" stroke={stroke} strokeWidth="1.6"/>:<circle
                     cx={mx}
                     cy={my}
                     r={radius + 1}
-                    fill="#fffdf8"
+                    fill="#fffdf8" 
                     stroke={stroke}
                     strokeWidth={1.6}
-                  />
+                  />}
                   <circle cx={mx} cy={my} r={1.8} fill={stroke} />
-                  {!isMicroScale && (
+                  {!isMicroScale && (size.width>540 || effectiveZoom>10.5 || mark.id.includes('beiliutang')) && (
                     <text
                       x={mx + radius + 4}
                       y={my - radius - 1}
@@ -3869,6 +3662,14 @@ export const CartographicMap: React.FC<CartographicMapProps> = ({
             {showTerritoryBounds && <Check className="w-3 h-3" />}
           </span>
         </button>
+        {showTerritoryBounds&&<div className="mt-2 space-y-1">
+          <label className="flex items-center justify-between text-xs text-[#754027]">南境对照
+            <select aria-label="南境对照" className="bg-white rounded border p-2" value={southComparison} onChange={e=>compareSouth(+e.target.value)}>
+              <option value="0">随当前朝代</option><option value="1700">康熙志河界</option><option value="1922">民国曲界</option>
+            </select>
+          </label>
+          <p className="text-[11px] leading-relaxed">{south?.note??'本期未画南界。可另选康熙志或民国作对照，河道年代保持不变。'}</p>
+        </div>}
       </div>
 
       {/* Section 3: Independent Semantic Overlays（默认收起） */}
@@ -4218,6 +4019,7 @@ export const CartographicMap: React.FC<CartographicMapProps> = ({
         )}
 
         {/* TIER 1 + TIER 2: L2 County Boundaries & Soft-Bordered 6 Modern Subdistricts (10 <= Zoom <= 13) */}
+        {showTerritoryBounds && territoryTickPaths.map(tick=><path key={tick.siteId} d={tick.d} stroke="#965432" strokeWidth="1.6" strokeDasharray="4 4" fill="none" pointerEvents="none"/>)}
         {lodTier === 'L2' && showTerritoryBounds && (
           <g>
             {/* Modern County Boundary (Desaturated Slate-Blue Long-Dash Hairline + Subtle 2.5D Plinth) */}
@@ -4274,7 +4076,7 @@ export const CartographicMap: React.FC<CartographicMapProps> = ({
                       paintOrder="stroke"
                       fontFamily="'Noto Serif SC', serif"
                     >
-                      四至界标点：西建陵山·北安峰山·东高沟·南六塘河（非闭合边界）
+                      {south?.name??'西建陵山 · 北安峰山 · 东高沟 · 南境依年代另考'}（非闭合边界）
                     </text>
                   </g>
                 );
@@ -4382,7 +4184,7 @@ export const CartographicMap: React.FC<CartographicMapProps> = ({
                 isHovered ||
                 (!isMicroScale &&
                   labelLayout?.visible === true &&
-                  ((!isStreet && effectiveZoom >= 10.2) ||
+                  ((!isStreet && effectiveZoom >= 11.05) ||
                     (isStreet && effectiveZoom >= 11.4)));
 
               return (
@@ -4527,8 +4329,8 @@ export const CartographicMap: React.FC<CartographicMapProps> = ({
             {!isMacroScale &&
               MING_QING_GEOMORPHIC_POINTS.map((pt) => {
                 if (pt.id === 'geo_zhangshan' && effectiveWaterPhase !== 'modern_1950') return null;
-                if (pt.id === 'geo_bamiao' && waterYearLimit < 1054) return null;
-                if (pt.kind === 'wetland' && !isMicroScale) return null;
+                if (pt.id === 'geo_bamiao' || (pt.kind==='wetland' && effectiveYearLimit>=1950) || (waterYear&&pt.kind==='hill'&&effectiveZoom<11)) return null;
+                if (pt.kind === 'wetland' && effectiveZoom < 11.6) return null;
                 if (pt.kind !== 'wetland' && isMicroScale) return null;
                 const [gx, gy] = project(pt.coord);
 
@@ -4639,6 +4441,8 @@ export const CartographicMap: React.FC<CartographicMapProps> = ({
               })}
           </g>
         )}
+
+        {south && (showTerritoryBounds||overlays.hydrologyAndRoads) && <path data-south={south.name} d={'M'+south.path.map(p=>project(p).join(' ')).join('L')} stroke="#ad4223" fill="none" strokeWidth="3" strokeDasharray="8 5" pointerEvents="none"><title>{south.note}</title></path>}
 
         {/* LAND ROUTE LAYER: 官驿（赭实线）/ 商贸（橄榄绿）/ 近郊（灰褐虚线），四门进出不穿北垣 */}
         {overlays.historicRoutes &&
@@ -5670,12 +5474,12 @@ export const CartographicMap: React.FC<CartographicMapProps> = ({
       {!isImmersive &&
         selectedRiverId &&
         (() => {
-          const river = SHUYANG_RIVERS.find((r) => r.id === selectedRiverId);
+          const river = visibleRivers.find((r) => r.id === selectedRiverId);
           if (!river) return null;
           const [sx, sy] = selectedRiverAnchor ?? project(river.labelAt);
           const cardW = Math.min(300, size.width - 24);
           const left = Math.max(12, Math.min(size.width - cardW - 12, sx - cardW / 2));
-          const top = Math.max(58, Math.min(size.height - 210, sy > size.height / 2 ? sy - 190 : sy + 18));
+          const top = Math.max(58, Math.min(size.height - 264, sy > size.height / 2 ? sy - 250 : sy + 18));
           const epochTag = WATER_EPOCH_TAGS[river.epoch || 'ancient'];
           return (
             <div
@@ -5699,25 +5503,25 @@ export const CartographicMap: React.FC<CartographicMapProps> = ({
               </div>
               <div className="space-y-1.5">
                 <p className="text-[11.5px] text-[#3b332a] leading-relaxed">
-                  <span className="font-semibold text-[#2f6c8c]">源头　</span>
+                  <span className="font-semibold text-[#2f6c8c]">图起　</span>
                   <span className="font-medium">{river.source.name}</span>　{river.source.note}
                 </p>
                 <p className="text-[11.5px] text-[#3b332a] leading-relaxed">
-                  <span className="font-semibold text-[#2f6c8c]">尾闾　</span>
+                  <span className="font-semibold text-[#2f6c8c]">图止　</span>
                   <span className="font-medium">{river.mouth.name}</span>　{river.mouth.note}
                 </p>
                 <p className="text-[11.5px] text-[#3b332a] leading-relaxed">
-                  <span className="font-semibold text-[#2f6c8c]">流向　</span>
-                  {river.flowNote}
+                  <span className="font-semibold text-[#2f6c8c]">考据　</span>
+                  {river.role}
                 </p>
               </div>
               {river.flowDirectional === false ? (
                 <p className="text-[10px] text-[#9c907f] border-t border-[#ede7dc] pt-1.5 italic">
-                  此水道无恒定流向，未呈现单向流动动画。
+                  {river.sourceRef} · 不推定固定流向
                 </p>
               ) : (
                 <p className="text-[10px] text-[#9c907f] border-t border-[#ede7dc] pt-1.5 italic">
-                  光带自源头向尾闾推进，示意流向。
+                  {river.sourceRef} · 光带示意流向
                 </p>
               )}
             </div>
@@ -5896,19 +5700,24 @@ export const CartographicMap: React.FC<CartographicMapProps> = ({
           onPointerMove={handleSwipePointerMove}
           onPointerUp={handleSwipePointerUp}
           onPointerCancel={handleSwipePointerUp}
-          style={{ left: `${swipePercent}%` }}
-          className="absolute top-0 bottom-0 -translate-x-1/2 w-10 z-25 flex items-center justify-center cursor-ew-resize touch-none group focus-visible:outline-none"
+          style={{ left: `calc(${swipePercent}% - 20px)` }}
+          className="absolute top-0 bottom-0 w-10 pointer-events-none cursor-ew-resize touch-none group focus-visible:outline-none"
         >
-          <div className="w-[1.5px] h-full bg-[#8c2d19]/85 shadow-[0_0_8px_rgba(31,27,22,0.3)]" />
-          <div className="absolute top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-[#8c2d19] text-[#fcfaf6] border-2 border-[#fcfaf6] shadow-md flex items-center justify-center group-hover:scale-105 transition-transform">
-            <MoveHorizontal className="w-4 h-4" />
+          {/* 轨道位于地图标记下方，滑块单独置顶，避免遮挡居中的迎薰门。 */}
+          <div className="absolute inset-0 z-10 pointer-events-auto flex justify-center">
+            <div className="w-[1.5px] h-full bg-[#8c2d19]/85 shadow-[0_0_8px_rgba(31,27,22,0.3)]" />
+          </div>
+          <div className="absolute top-[28%] left-1/2 -translate-x-1/2 -translate-y-1/2 z-[31] pointer-events-auto w-11 h-11 flex items-center justify-center">
+            <div className="w-9 h-9 rounded-full bg-[#8c2d19] text-[#fcfaf6] border-2 border-[#fcfaf6] shadow-md flex items-center justify-center group-hover:scale-105 group-focus-visible:ring-2 group-focus-visible:ring-[#8c2d19] transition-transform">
+              <MoveHorizontal className="w-4 h-4" />
+            </div>
           </div>
           {!isImmersive && !isFocus && (
             <>
-              <span className="pointer-events-none absolute bottom-16 right-[calc(50%+12px)] px-2 py-1 rounded bg-[#fcfaf6]/92 border border-[#cfc4b0] text-[10.5px] font-medium text-[#732312] whitespace-nowrap shadow-xs">
+              <span className="pointer-events-none absolute z-[25] bottom-16 right-[calc(50%+12px)] px-2 py-1 rounded bg-[#fcfaf6]/92 border border-[#cfc4b0] text-[10.5px] font-medium text-[#732312] whitespace-nowrap shadow-xs">
                 古 · 线绘舆图
               </span>
-              <span className="pointer-events-none absolute bottom-16 left-[calc(50%+12px)] px-2 py-1 rounded bg-[#1f1b16]/88 text-[#fcfaf6] text-[10.5px] font-medium whitespace-nowrap shadow-xs">
+              <span className="pointer-events-none absolute z-[25] bottom-16 left-[calc(50%+12px)] px-2 py-1 rounded bg-[#1f1b16]/88 text-[#fcfaf6] text-[10.5px] font-medium whitespace-nowrap shadow-xs">
                 {isUsingGoogleTiles
                   ? GOOGLE_MAP_TYPE_META[googleMapType].swipeLabel
                   : '今 · 高德地图'}
@@ -6359,6 +6168,11 @@ export const CartographicMap: React.FC<CartographicMapProps> = ({
                 <span>{scaleBar.label}</span>
               </div>
 
+              {(overlays.hydrologyAndRoads||showTerritoryBounds)&&<div className="text-[10px] leading-tight bg-[#fcfaf6dd] rounded px-1 pointer-events-auto" data-map-control="true">
+                {waterYear && <div>{waterViewMode==='compare'?'古今叠图':effectiveYearLimit+' 年 · 水系'}</div>}
+                {south&&<div className="text-[#903c21]">朱线 · {south.name}</div>}
+                {overlays.hydrologyAndRoads&&effectiveYearLimit>=1950&&<a href={osmCredit} target="_blank" rel="noreferrer">© OpenStreetMap 贡献者</a>}
+              </div>}
               {/* Google Map Tiles API 官方版权归属（仅在 Google 瓦片激活时展示，遵循服务条款） */}
               {isUsingGoogleTiles && (
                 <div

@@ -14,6 +14,7 @@ import { SHUYANG_30_TOWNSHIP_SEEDS } from '../data/shuyangTownshipsGeoJson';
 export interface GlobalQuickSearchProps {
   open: boolean;
   onClose: () => void;
+  onChoose?: () => void;
   onSelectSite2D: (site: HistoricalSite) => void;
   onSelectTownship: (townshipId: string) => void;
   onSelectBajing: (item: ShuyangBajingItem) => void;
@@ -60,6 +61,7 @@ const KIND_BADGE: Record<SearchHitKind, { label: string; cls: string }> = {
 export const GlobalQuickSearch: React.FC<GlobalQuickSearchProps> = ({
   open,
   onClose,
+  onChoose,
   onSelectSite2D,
   onSelectTownship,
   onSelectBajing,
@@ -253,7 +255,7 @@ export const GlobalQuickSearch: React.FC<GlobalQuickSearchProps> = ({
             results.map((hit) => {
               const badge = KIND_BADGE[hit.kind];
               const handlePrimaryClick = () => {
-                onClose();
+                (onChoose ?? onClose)();
                 if (hit.kind === 'site' && hit.site) {
                   onSelectSite2D(hit.site);
                 } else if ((hit.kind === 'township' || hit.kind === 'legacy') && hit.townshipId) {

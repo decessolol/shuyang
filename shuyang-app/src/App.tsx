@@ -1,3 +1,5 @@
+import { Navigation, isGate, readerBack, setLocal, type ReaderRequest, type Page } from './volume/navigation';
+import { SHUYANG_BAJING } from './data/bajingData';
 import { cityReturn, trackReturn } from './utils/cityReturn';
 /**
  * @license
@@ -100,31 +102,39 @@ import { HISTORICAL_STORYLINES } from './data/storyTheaterData';
 
 type MainTab = 'map' | 'debate' | 'gazetteer' | 'roots';
 
-const NAV_ITEMS: {
-  id: MainTab;
-  label: string;
-  icon: React.ComponentType<{ className?: string }>;
-}[] = [
-  { id: 'map', label: '沿革沙盘', icon: MapIcon },
-  { id: 'debate', label: '考据专题', icon: ScrollText },
-  { id: 'gazetteer', label: '县志人文', icon: BookOpen },
-  { id: 'roots', label: '寻根名片', icon: Compass },
-];
+const panelTitles = {map:'地图',roots:'家乡名片',debate:'考据专题',gazetteer:'县志人文'};
+const books: GazetteerTargetTab[] = ['admin','figures','monuments','culture','data','bajing'];
 
-const resume = cityReturn.panel && cityReturn.panel.eraIndex < SHUYANG_ERAS.length ? cityReturn.panel : undefined;
-
-export default function App() {
-  const [activeTab, setActiveTab] = useState<MainTab>(resume?.activeTab ?? 'map');
+export default function App({entry}: {entry: ReaderRequest}) {
+  const resume = cityReturn.panel && cityReturn.panel.eraIndex < SHUYANG_ERAS.length ? cityReturn.panel : undefined;
+  const {mode,id} = entry;
+  const [back,backLabel] = readerBack(entry);
+  const town = BUILTIN_TOWNSHIPS_GEOJSON.features.find(f=>f.properties.id===id)?.properties;
+  const area = mode==='location' ? town : undefined;
+  const site = (mode==='city' || mode==='compare') && isGate(id) ? HISTORICAL_SITES[id] : undefined;
+  const storyEntry = HISTORICAL_STORYLINES.find(s=>s.id===id) ?? HISTORICAL_STORYLINES[0];
+  const startTab = mode==='roots'||mode==='debate'||mode==='gazetteer' ? mode : 'map';
+  const startLayer = mode==='story' ? 'theater' : site ? 'boatcity' : 'evolution';
+  const openFile = mode==='city' && !!site;
+  const scene = SHUYANG_BAJING.find(b=>b.id===id);
+  const [entryModal, setEntryModal] = useState(!resume && (mode==='scenes'||mode==='search'));
+  const closeModal = () => {
+    setQuickSearchOpen(false);
+    setBajingModalOpen(false);
+    if (entryModal) location.hash=back;
+  };
+  const [activeTab, setActiveTab] = useState<MainTab>(resume?.activeTab ?? startTab);
   // 桌面档案栏折叠：档案面板停靠沙盘左侧，可整栏收起让沙盘占满宽度
-  const [inspectorCollapsed, setInspectorCollapsed] = useState(resume?.inspectorCollapsed ?? false);
-  const [layerMode, setLayerMode] = useState<MapLayerMode>(resume?.layerMode ?? 'evolution');
-  const [baseMap, setBaseMap] = useState<BaseMapStyle>(resume?.baseMap ?? 'swipe');
+  const [inspectorCollapsed, setInspectorCollapsed] = useState(resume?.inspectorCollapsed ?? (!openFile && !area));
+  const [layerMode, setLayerMode] = useState<MapLayerMode>(resume?.layerMode ?? startLayer);
+  const [baseMap, setBaseMap] = useState<BaseMapStyle>(resume?.baseMap ?? (mode==='compare' ? 'swipe' : 'vector'));
   const [adminAreaMode, setAdminAreaMode] = useState<AdminAreaMode>(resume?.adminAreaMode ?? 'townships');
   const [showFourBounds, setShowFourBounds] = useState<boolean>(resume?.showFourBounds ?? false);
   const [overlays, setOverlays] = useState<MapOverlayToggles>(resume?.overlays ?? {
     hydrologyAndRoads: true,
-    culturalLandmarks: true,
-    historicRoutes: true,
+    // 先看治所与城门，其他专题可在图层面板单独打开。
+    culturalLandmarks: mode!=='map' && mode!=='compare' && mode!=='water',
+    historicRoutes: false,
     knowledgeLinks: false,
   });
   // 沂沭古水系默认只在矢量古图部分显示；勾选后矢量古图与高德实景上同时显示
@@ -139,7 +149,7 @@ export default function App() {
   });
 
   // Evolution timeline state
-  const [eraIndex, setEraIndex] = useState<number>(resume?.eraIndex ?? 0);
+  const [eraIndex, setEraIndex] = useState<number>(resume?.eraIndex ?? Math.max(0, SHUYANG_ERAS.findIndex(e=> mode==='water' ? (e.startYear??-5000)<=Number(id) && (e.endYear??2026)>=Number(id) : e.name==='清代')));
   const [eraMenuOpen, setEraMenuOpen] = useState<boolean>(false);
 
   // Commercial prosperity heatmap era state（已合并入 2D 船城视图，按需叠开关展示）
@@ -147,8 +157,8 @@ export default function App() {
   const [prosperityEraId, setProsperityEraId] = useState<CommercialEraId>('qing');
 
   // Story Theater state
-  const [storylineId, setStorylineId] = useState<string>(resume?.storylineId ?? HISTORICAL_STORYLINES[0].id);
-  const [storyActIndex, setStoryActIndex] = useState<number>(resume?.storyActIndex ?? 0);
+  const [storylineId, setStorylineId] = useState<string>(resume?.storylineId ?? storyEntry.id);
+  const [storyActIndex, setStoryActIndex] = useState<number>(resume?.storyActIndex ?? (Number.isInteger(entry.act) && storyEntry.acts[entry.act] ? entry.act : 0));
   const [theaterOverviewNonce, setTheaterOverviewNonce] = useState<number>(0);
   const prevNonTheaterLayerRef = useRef<MapLayerMode>('evolution');
 
@@ -163,11 +173,12 @@ export default function App() {
     stopNarration();
     setIsAutoPlaying(false);
     setLayerMode(prevNonTheaterLayerRef.current || 'evolution');
-  }, []);
+    if (mode==='story') location.hash=back;
+  }, [mode, back]);
 
   // Built-in 30-Township GeoJSON state (consumer-facing, no import/export clutter)
   const townshipCollection = BUILTIN_TOWNSHIPS_GEOJSON;
-  const [selectedTownshipId, setSelectedTownshipId] = useState<string | null>(resume?.selectedTownshipId ?? null);
+  const [selectedTownshipId, setSelectedTownshipId] = useState<string | null>(resume?.selectedTownshipId ?? area?.id ?? null);
 
   // 双轨足迹：到访(GPS)实心绿 / 考据(沙盘点选)浅绿，任一处写入都联动沙盘填色
   const [visitedIds, setVisitedIds] = useState<string[]>(() => getVisitedIds());
@@ -182,10 +193,10 @@ export default function App() {
   );
 
   // Cross-tab deep-link targets for Roots Card View & Gazetteer View
-  const [rootsTargetTownshipId, setRootsTargetTownshipId] = useState<string | null>(null);
-  const [bajingModalOpen, setBajingModalOpen] = useState<boolean>(false);
-  const [bajingInitialId, setBajingInitialId] = useState<string | null>(null);
-  const [quickSearchOpen, setQuickSearchOpen] = useState<boolean>(resume?.quickSearchOpen ?? false);
+  const [rootsTargetTownshipId, setRootsTargetTownshipId] = useState<string | null>(town?.id ?? null);
+  const [bajingModalOpen, setBajingModalOpen] = useState<boolean>(mode==='scenes');
+  const [bajingInitialId, setBajingInitialId] = useState<string | null>(scene?.id ?? null);
+  const [quickSearchOpen, setQuickSearchOpen] = useState<boolean>(resume?.quickSearchOpen ?? (mode==='search'));
 
   // 全局 Ctrl/Cmd + K 唤起古今地名一键搜索
   useEffect(() => {
@@ -202,18 +213,18 @@ export default function App() {
     tab: GazetteerTargetTab;
     itemId?: string;
     nonce: number;
-  } | null>(null);
+  } | null>(mode==='gazetteer' ? { tab: books.find(b=>b===id) ?? 'figures', nonce:1 } : null);
 
   const [overlayOpacity, setOverlayOpacity] = useState<number>(0.68);
-  const [selectedSiteId, setSelectedSiteId] = useState<string | null>(resume?.selectedSiteId ?? null);
-  const [mobileSheetOpen, setMobileSheetOpen] = useState<boolean>(resume?.mobileSheetOpen ?? false);
+  const [selectedSiteId, setSelectedSiteId] = useState<string | null>(resume?.selectedSiteId ?? (openFile ? id : null));
+  const [mobileSheetOpen, setMobileSheetOpen] = useState<boolean>(resume?.mobileSheetOpen ?? (openFile || !!area));
   // 桌面端右侧联动面板：默认分屏对照（自动互斥收起左档案栏），可一键切宽屏深读
   const [rightDrawerWide, setRightDrawerWide] = useState<boolean>(false);
   // 沙盘展示密度：full=常规界面 / immersive=移动端全屏沉浸（移除易误触的 focus 档 3 秒隐藏顶栏）
   type ViewDensity = 'full' | 'immersive';
   const [viewDensity, setViewDensity] = useState<ViewDensity>('full');
   const isImmersive = viewDensity === 'immersive';
-  const [dockCollapsed, setDockCollapsed] = useState(resume?.dockCollapsed ?? false);
+  const [dockCollapsed, setDockCollapsed] = useState(resume?.dockCollapsed ?? (startLayer!=='theater'));
   const [isAutoPlaying, setIsAutoPlaying] = useState<boolean>(false);
   // 商贸片区选中态：与地图 pin / 档案卡闭环
   const [selectedCommercialZoneId, setSelectedCommercialZoneId] = useState<string | null>(null);
@@ -223,7 +234,21 @@ export default function App() {
     coord: [number, number];
     zoom: number;
     nonce: number;
-  } | null>(null);
+  } | null>(()=> {
+    if(resume) return null;
+    if(site) return {coord:site.coord, zoom:openFile ? 15.6 : 15, nonce:1};
+    if(mode==='water') return {coord:[118.825,34.15],zoom:window.innerWidth<768?9.35:10.25,nonce:1};
+    if(area) return {coord:area.center, zoom:area.kind==='street'?12.6:11.4, nonce:1};
+    return null;
+  });
+
+  useEffect(()=>()=>{
+    stopNarration();
+    if(resume) { delete cityReturn.panel; delete cityReturn.view; delete cityReturn.query; }
+  },[]);
+  useEffect(()=>{
+    if(layerMode==='theater' && activeTab==='map') setLocal('last','story/'+storylineId+'/'+storyActIndex);
+  },[layerMode,activeTab,storylineId,storyActIndex]);
 
   // 解说跟随：全局开关，顶栏 / 导览抽屉 / 剧场控制条共用同一状态
   const { autoFollow, playing: narrationPlaying } = useNarrationState();
@@ -438,6 +463,7 @@ export default function App() {
     if (focusSite && HISTORICAL_SITES[focusSite]) {
       setActiveTab('map');
       setLayerMode('boatcity');
+      setInspectorCollapsed(false);
       setSelectedSiteId(focusSite);
       setSelectedTownshipId(null);
       setFocusRequest({
@@ -663,6 +689,9 @@ export default function App() {
   const hasOverlayLayer =
     quickSearchOpen || bajingModalOpen || mobileSheetOpen || activeTab !== 'map';
   const navDepthRef = useRef<number>(0);
+  // Keep a deep link as a single history entry. Only overlays opened within it add a back step.
+  const wasOpen = useRef(hasOverlayLayer);
+  const readerHash = useRef(location.hash);
   const backCloseRef = useRef<() => void>(() => {});
   backCloseRef.current = () => {
     if (quickSearchOpen) {
@@ -678,16 +707,18 @@ export default function App() {
   };
   useEffect(() => {
     if (typeof window === 'undefined') return;
-    if (hasOverlayLayer && navDepthRef.current === 0) {
+    if (hasOverlayLayer && !wasOpen.current && navDepthRef.current === 0) {
       navDepthRef.current = 1;
       window.history.pushState({ shuyangLayer: true }, '');
     } else if (!hasOverlayLayer && navDepthRef.current > 0) {
       navDepthRef.current = 0;
     }
+    wasOpen.current = hasOverlayLayer;
   }, [hasOverlayLayer]);
   useEffect(() => {
     if (typeof window === 'undefined') return;
     const onPopState = () => {
+      if (readerHash.current !== location.hash) return;
       if (navDepthRef.current > 0) {
         navDepthRef.current = 0;
         backCloseRef.current();
@@ -784,6 +815,7 @@ export default function App() {
   }, []);
 
   const handleSelectSite = (site: HistoricalSite) => {
+    setInspectorCollapsed(false);
     setSelectedTownshipId(null);
     setSelectedSiteId(site.id);
     setMobileSheetOpen(true);
@@ -791,6 +823,7 @@ export default function App() {
   };
 
   const handleSelectSiteById = (siteId: string) => {
+    setInspectorCollapsed(false);
     const site = HISTORICAL_SITES[siteId];
     if (!site) return;
     setSelectedTownshipId(null);
@@ -807,6 +840,7 @@ export default function App() {
   };
 
   const handleSelectTownship = (feature: TownshipGeoJsonFeature) => {
+    setInspectorCollapsed(false);
     setSelectedSiteId(null);
     setSelectedTownshipId(feature.properties.id);
     // 沙盘点选记为「考据足迹」：与 GPS 到访分开，不计次数、不触成就
@@ -881,6 +915,7 @@ export default function App() {
 
   // 商贸片区点选闭环：App 持有选中态，移动端展开档案；解说仍走 zone_<id>_<era>
   const handleSelectCommercialZone = (zoneId: string) => {
+    setInspectorCollapsed(false);
     setSelectedCommercialZoneId(zoneId);
     setSelectedSiteId(null);
     setSelectedTownshipId(null);
@@ -889,6 +924,7 @@ export default function App() {
   };
 
   const handleOpenOnMap = (intent: MapJumpIntent) => {
+    setInspectorCollapsed(false);
     setActiveTab('map');
     setIsAutoPlaying(false);
     setSelectedTownshipId(null);
@@ -1011,6 +1047,7 @@ export default function App() {
     COMMERCIAL_PROSPERITY_ERAS[1];
 
   const theaterOpen = activeTab === 'map' && layerMode === 'theater' && !!currentStoryAct;
+  const currentPage:Page = activeTab==='map'?'read/map':activeTab==='roots'?'towns':'library';
   const modalOpen = theaterOpen || quickSearchOpen || bajingModalOpen;
   return (
     <div
@@ -1024,36 +1061,12 @@ export default function App() {
       <header inert={modalOpen} className="hidden lg:flex items-center justify-between gap-8 h-14 px-6 paper-glass-bar border-b border-[#d6c9b4] shadow-[0_2px_12px_rgba(44,34,22,0.06)] shrink-0 z-30">
         <button
           type="button"
-          onClick={() => setActiveTab('map')}
-          className="inline-flex items-center gap-2 text-lg font-bold font-editorial tracking-wide text-[#1f1b16] hover:text-[#8c2d19] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+          onClick={() => {location.hash=back}}
+          className="vol-brand" title={'返回'+backLabel}
         >
-          <span className="seal-badge w-6 h-6 text-[11px] rounded-[4px]" aria-hidden="true">
-            沭
-          </span>
-          <span>沭阳时空舆图</span>
+          <span>沭</span>{backLabel==='首页'?'沭阳风物长卷':'返回'+backLabel}
         </button>
-
-        <nav aria-label="主导航" className="flex items-center gap-7">
-          {NAV_ITEMS.map((item) => {
-            const active = activeTab === item.id;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => setActiveTab(item.id)}
-                className={`relative py-4 text-sm font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
-                  active ? 'text-[#8c2d19]' : 'text-[#574e44] hover:text-[#1f1b16]'
-                }`}
-              >
-                {item.label}
-                {active && (
-                  <span className="absolute left-0 right-0 bottom-0 h-0.5 bg-[#8c2d19]" />
-                )}
-              </button>
-            );
-          })}
-        </nav>
-
+        <Navigation current={currentPage}/>
         <div className="flex items-center gap-2 shrink-0">
           <button
             type="button"
@@ -1083,9 +1096,7 @@ export default function App() {
       {/* Mobile & Tablet Compact Top Bar (< 1024px) */}
       {!isImmersive && (
       <header inert={modalOpen} className="lg:hidden flex items-center justify-between gap-2 h-12 px-3 sm:px-4 border-b border-[#d6c9b4] shrink-0 z-30 paper-glass-bar shadow-[0_2px_10px_rgba(44,34,22,0.06)]">
-        <span className="text-sm sm:text-base font-bold font-editorial tracking-wide text-[#1f1b16] whitespace-nowrap truncate">
-          沭阳舆图
-        </span>
+        <a className="vol-reader-back" href={back}><ChevronLeft size={16}/>{backLabel}</a>
         <div className="flex items-center gap-1.5 shrink-0">
           <button
             type="button"
@@ -1128,7 +1139,7 @@ export default function App() {
               className="min-h-[40px] px-2 text-xs font-medium text-[#8c2d19] inline-flex items-center gap-1 whitespace-nowrap shrink-0"
             >
               <MapIcon className="w-4 h-4" />
-              <span>回沙盘</span>
+              <span>回地图</span>
             </button>
           )}
         </div>
@@ -1161,6 +1172,7 @@ export default function App() {
                   boatCityToggles={boatCityToggles}
                   onToggleBoatCityPeriod={handleToggleBoatCityPeriod}
                   currentEra={currentEra}
+                  waterYear={mode==='water' && (currentEra.startYear??-5000)<=Number(id) && (currentEra.endYear??2026)>=Number(id)?Number(id):undefined}
                   selectedSiteId={selectedSiteId}
                   onSelectSite={handleSelectSite}
                   townshipCollection={townshipCollection}
@@ -1810,15 +1822,15 @@ export default function App() {
         {/* 桌面端右侧联动面板：打开时自动互斥收起沙盘档案栏，绝不三栏挤扁地图；支持一键宽屏深读 */}
         <aside
           className={`${
-            activeTab !== 'map' ? 'hidden lg:flex' : 'hidden'
+            activeTab === 'roots' ? 'flex w-full' : activeTab !== 'map' ? 'hidden lg:flex' : 'hidden'
           } ${
-            rightDrawerWide ? 'lg:fixed lg:inset-0 lg:top-[52px] lg:z-30 lg:w-full' : 'w-[540px] xl:w-[600px] shrink-0'
+            rightDrawerWide ? 'lg:fixed lg:inset-0 lg:top-[52px] lg:z-30 lg:w-full' : 'lg:w-[540px] xl:w-[600px] shrink-0'
           } flex-col border-l border-[#dfd7c8] bg-[#f7f4ee] min-h-0`}
         >
-          <div className="shrink-0 h-11 px-4 flex items-center justify-between gap-2 border-b border-[#dfd7c8] bg-[#fcfaf6]">
+          <div className="shrink-0 h-11 px-4 hidden lg:flex items-center justify-between gap-2 border-b border-[#dfd7c8] bg-[#fcfaf6]">
             <div className="flex items-center gap-2 min-w-0">
               <span className="text-sm font-semibold font-editorial text-[#1f1b16] truncate">
-                {NAV_ITEMS.find((n) => n.id === activeTab)?.label}
+                {panelTitles[activeTab]}
               </span>
               <span className="text-[11px] text-[#8c8070] whitespace-nowrap hidden xl:inline">
                 {rightDrawerWide ? '宽屏深读态' : '舆图联动分屏'}
@@ -1852,7 +1864,7 @@ export default function App() {
           <div className={`desktop-linked-panel flex-1 min-h-0 overflow-y-auto overflow-x-hidden ${rightDrawerWide ? 'is-expanded' : ''}`}>
             <Suspense fallback={<TabPanelFallback />}>
               {activeTab === 'debate' && (
-                <DebateAndTopicsView
+                <DebateAndTopicsView initialTopic={isGate(id)?'boatcity':id}
                   onOpenOnMap={(intent) => {
                     setRightDrawerWide(false);
                     handlePanelOpenOnMap(intent);
@@ -1882,56 +1894,26 @@ export default function App() {
         </aside>
 
         {/* 手机端仍为整页切换 */}
-        <div className={activeTab !== 'map' ? 'block lg:hidden h-full overflow-y-auto' : 'hidden'}>
+        <div className={activeTab !== 'map' && activeTab !== 'roots' ? 'block lg:hidden h-full overflow-y-auto' : 'hidden'}>
           <Suspense fallback={<TabPanelFallback />}>
-            {activeTab === 'debate' && <DebateAndTopicsView onOpenOnMap={handleOpenOnMap} />}
+            {activeTab === 'debate' && <DebateAndTopicsView initialTopic={isGate(id)?'boatcity':id} onOpenOnMap={handleOpenOnMap} />}
             {activeTab === 'gazetteer' && (
               <GazetteerView onLocateOnMap={handleOpenOnMap} initialTarget={gazetteerTarget} />
             )}
-            {activeTab === 'roots' && (
-              <RootsCardView
-                onLocateTownOnMap={handleOpenOnMap}
-                initialTownshipId={rootsTargetTownshipId}
-              />
-            )}
+
           </Suspense>
         </div>
       </main>
 
-      {/* Mobile & Tablet Fixed Bottom Tab Bar (< 1024px) */}
-      {!isImmersive && (
-      <nav
-        inert={modalOpen}
-        aria-label="移动端底部导航"
-        className="lg:hidden grid grid-cols-4 h-14 pb-safe border-t border-[#dfd7c8] shrink-0 z-30 bg-[#fcfaf6]/95 backdrop-blur-sm"
-      >
-        {NAV_ITEMS.map((item) => {
-          const Icon = item.icon;
-          const active = activeTab === item.id;
-          return (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => setActiveTab(item.id)}
-              className={`min-h-[44px] flex flex-col items-center justify-center gap-0.5 transition-colors ${
-                active ? 'text-[#8c2d19] font-semibold' : 'text-[#6b6054]'
-              }`}
-              aria-current={active ? 'page' : undefined}
-            >
-              <Icon className="w-[20px] h-[20px]" />
-              <span className="text-[11px] leading-none whitespace-nowrap">{item.label}</span>
-            </button>
-          );
-        })}
-      </nav>
-      )}
+      {!isImmersive && !modalOpen && <Navigation current={currentPage} mobile/>}
 
       {bajingModalOpen && (
         <Suspense fallback={null}>
           <BajingScrollModal
             open={bajingModalOpen}
             initialId={bajingInitialId}
-            onClose={() => setBajingModalOpen(false)}
+            onClose={closeModal}
+            onChoose={()=>{setEntryModal(false);setBajingModalOpen(false)}}
             onLocate2D={(scene) => {
               setActiveTab('map');
               setMobileSheetOpen(false);
@@ -1954,7 +1936,8 @@ export default function App() {
         <Suspense fallback={null}>
           <GlobalQuickSearch
             open={quickSearchOpen}
-            onClose={() => setQuickSearchOpen(false)}
+            onClose={closeModal}
+            onChoose={()=>{setEntryModal(false);setQuickSearchOpen(false)}}
             onSelectSite2D={(site) => {
               setActiveTab('map');
               setLayerMode(site.category === 'gate' || site.category === 'wall-relic' ? 'boatcity' : 'evolution');

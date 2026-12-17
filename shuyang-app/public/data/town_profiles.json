@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "updatedAt": "2026-12-06",
+  "updatedAt": "2026-12-17",
   "towns": [
     {
       "townCode": "shucheng",
@@ -48,7 +48,7 @@
       "name": "七雄街道",
       "category": "街道",
       "welcomeTitle": "来自【七雄街道】的修志行卷人",
-      "welcomeSubtitle": "古城西北近郊平原，接连马陵山麓来水与西北乡野古道。",
+      "welcomeSubtitle": "从县城往东走，北临新沂河、南邻章集的这一片就是七雄。",
       "highlightCheckinIds": ["checkin_zhongcheng_debate", "checkin_eight_views_scenic"],
       "wechatKeyword": "七雄"
     },
@@ -68,7 +68,7 @@
       "name": "潼阳镇",
       "category": "镇",
       "welcomeTitle": "来自【潼阳镇】的修志行卷人",
-      "welcomeSubtitle": "潼阳古城池遗址所在，与鲁南中城地望之辩及马陵古道紧密相连。",
+      "welcomeSubtitle": "潼阳镇的驻地阴平街，至今保留着古阴平的地名。",
       "highlightCheckinIds": ["checkin_zhongcheng_debate", "checkin_bronze_yi_and_houqiu"],
       "wechatKeyword": "潼阳"
     },
@@ -108,7 +108,7 @@
       "name": "庙头镇",
       "category": "镇",
       "welcomeTitle": "来自【庙头镇】的修志行卷人",
-      "welcomeSubtitle": "阴平古城故地，汉代建制遗风与新沂河水运交汇于此。",
+      "welcomeSubtitle": "沭阳西北的庙头，集市上薄薄的千张承载着一门地方手艺。",
       "highlightCheckinIds": ["checkin_bronze_yi_and_houqiu", "checkin_zhongcheng_debate"],
       "wechatKeyword": "庙头"
     },
@@ -128,8 +128,8 @@
       "name": "贤官镇",
       "category": "镇",
       "welcomeTitle": "来自【贤官镇】的修志行卷人",
-      "welcomeSubtitle": "秦汉厚丘故县望地，传世「厚丘之印」与崇文尚教风气延续至今。",
-      "highlightCheckinIds": ["checkin_bronze_yi_and_houqiu", "checkin_figures_shenkuo_and_migration"],
+      "welcomeSubtitle": "从万北遗址的史前文化遗存，读到今天沭北的木业小镇。",
+      "highlightCheckinIds": ["checkin_wanbei_site", "checkin_figures_shenkuo_and_migration"],
       "wechatKeyword": "贤官"
     },
     {
@@ -138,7 +138,7 @@
       "name": "韩山镇",
       "category": "镇",
       "welcomeTitle": "来自【韩山镇】的修志行卷人",
-      "welcomeSubtitle": "马陵余脉韩山所在，传韩信遗踪并守沭阳西北高地门户。",
+      "welcomeSubtitle": "县城东北，韩山从平原上隆起，山中蕴藏着蓝晶石。",
       "highlightCheckinIds": ["checkin_zhongcheng_debate", "checkin_wanbei_site"],
       "wechatKeyword": "韩山"
     },
@@ -168,7 +168,7 @@
       "name": "青伊湖镇",
       "category": "镇",
       "welcomeTitle": "来自【青伊湖镇】的修志行卷人",
-      "welcomeSubtitle": "「青伊湖光」八景实址所在，古大湖浸灌与夺淮淤垦沧桑留痕。",
+      "welcomeSubtitle": "从滥洪到青伊湖，老地名里留着湖荡与村庄的记忆。",
       "highlightCheckinIds": ["checkin_eight_views_scenic", "checkin_bronze_yi_and_houqiu"],
       "wechatKeyword": "青伊湖"
     },
@@ -178,8 +178,8 @@
       "name": "桑墟镇",
       "category": "镇",
       "welcomeTitle": "来自【桑墟镇】的修志行卷人",
-      "welcomeSubtitle": "「桑墟晚照」八景所咏古水乡，曾为青伊湖水源并连万北先秦遗存。",
-      "highlightCheckinIds": ["checkin_eight_views_scenic", "checkin_wanbei_site"],
+      "welcomeSubtitle": "县北的桑墟，厚邱村留下古厚丘县治的线索。",
+      "highlightCheckinIds": ["checkin_eight_views_scenic", "checkin_bronze_yi_and_houqiu"],
       "wechatKeyword": "桑墟"
     },
     {
@@ -228,7 +228,7 @@
       "name": "吴集镇",
       "category": "镇",
       "welcomeTitle": "来自【吴集镇】的修志行卷人",
-      "welcomeSubtitle": "老沭河南岸水陆商埠，串联东郊迎恩桥与东南水乡市集。",
+      "welcomeSubtitle": "新沂河北岸，吴集与韩山隔河相望，粉丝和蔬菜都是本地特产。",
       "highlightCheckinIds": ["checkin_yingen_bridge_road", "checkin_eight_views_scenic"],
       "wechatKeyword": "吴集"
     },
@@ -258,7 +258,7 @@
       "name": "胡集镇",
       "category": "镇",
       "welcomeTitle": "来自【胡集镇】的修志行卷人",
-      "welcomeSubtitle": "西南古沟渠与沭阳闸（25孔）上游邻境，见证现代导沭整沂水利重塑。",
+      "welcomeSubtitle": "县城东南的胡集，老街旧称半边店，今天仍是通淮路上的一站。",
       "highlightCheckinIds": ["checkin_bronze_yi_and_houqiu", "checkin_figures_shenkuo_and_migration"],
       "wechatKeyword": "胡集"
     },
@@ -268,7 +268,7 @@
       "name": "马厂镇",
       "category": "镇",
       "welcomeTitle": "来自【马厂镇】的修志行卷人",
-      "welcomeSubtitle": "古驿传饲马旧址意象留存，居县西通往宿迁、海州要冲。",
+      "welcomeSubtitle": "县城以东，沿新老 326 省道，可以走进马厂镇。",
       "highlightCheckinIds": ["checkin_yingen_bridge_road", "checkin_zhongcheng_debate"],
       "wechatKeyword": "马厂"
     },
@@ -298,7 +298,7 @@
       "name": "西圩乡",
       "category": "乡",
       "welcomeTitle": "来自【西圩乡】的修志行卷人",
-      "welcomeSubtitle": "沭阳现行唯一建制乡，居柴米河西畔，保留原汁原味的古圩田聚落风貌。",
+      "welcomeSubtitle": "沭阳东北的西圩，保留着古泊河南侧的圩田地名。",
       "highlightCheckinIds": ["checkin_eight_views_scenic", "checkin_bronze_yi_and_houqiu"],
       "wechatKeyword": "西圩"
     }

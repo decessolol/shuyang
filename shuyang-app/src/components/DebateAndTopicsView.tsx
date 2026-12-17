@@ -24,13 +24,14 @@ import {
 } from '../data/shuyangData';
 
 interface DebateAndTopicsViewProps {
+  initialTopic?: string;
   onOpenOnMap: (intent: MapJumpIntent) => void;
 }
 
 type TopicTab = 'zhongcheng' | 'boatcity' | 'wallcompare' | 'songjiang';
 
-export const DebateAndTopicsView: React.FC<DebateAndTopicsViewProps> = ({ onOpenOnMap }) => {
-  const [topic, setTopic] = useState<TopicTab>('zhongcheng');
+export const DebateAndTopicsView: React.FC<DebateAndTopicsViewProps> = ({ onOpenOnMap, initialTopic }) => {
+  const [topic, setTopic] = useState<TopicTab>(initialTopic==='boatcity'||initialTopic==='wallcompare'||initialTopic==='songjiang'?initialTopic:'zhongcheng');
   // 中城之辩证据链视图：两派并排 / 只看沭阳说 / 只看曲阜说
   const [debateView, setDebateView] = useState<'both' | 'shuyang' | 'qufu'>('both');
 

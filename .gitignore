@@ -35,3 +35,8 @@ Thumbs.db
 PROJECT_HANDOVER.md
 **/docs/agent-harness/TEAM_HQ.md
 **/docs/agent-harness/archive/
+
+# Internal hometown illustrations and source packages
+/shuyang-app/src/roots/paintings/*.webp
+/gemini-delivery/hometown-v2/
+/antigravity-delivery/hometown-v2/

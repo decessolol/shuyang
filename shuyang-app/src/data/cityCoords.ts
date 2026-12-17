@@ -781,11 +781,6 @@ export function resolveOfflinePlace(coord: [number, number]): ResolvedPlace {
     const d = haversineKm(coord, [c.lng, c.lat]);
     if (d < nearestKm) { nearestKm = d; nearest = c; }
   }
-  const [lng, lat] = coord;
-  const inChina = lng >= 73 && lng <= 136 && lat >= 18 && lat <= 54;
-  if (nearest && nearestKm <= 180) return { label: nearest.name, level: 'city' };
-  if (inChina) return { label: nearest?.province ?? '中国', level: 'province' };
-
   // 境外优先匹配全球高频都市（返回如「美国纽约」「日本东京」）
   let nearestCity: CityCoord | undefined;
   let nearestCityKm = Infinity;
@@ -793,10 +788,11 @@ export function resolveOfflinePlace(coord: [number, number]): ResolvedPlace {
     const d = haversineKm(coord, [oc.lng, oc.lat]);
     if (d < nearestCityKm) { nearestCityKm = d; nearestCity = oc; }
   }
-  if (nearestCity && nearestCityKm <= 160) {
+  if (nearestCity && nearestCityKm <= 100 && nearestCityKm < nearestKm) {
     return { label: nearestCity.name, level: 'city' };
   }
 
+  if (nearest && nearestKm <= 100) return { label: nearest.name, level: 'city' };
   // 未中城市时匹配就近国家名（避免笼统「境外」）
   let nearestCountry: CityCoord | undefined;
   let nearestCountryKm = Infinity;
@@ -805,9 +801,9 @@ export function resolveOfflinePlace(coord: [number, number]): ResolvedPlace {
     const d = haversineKm(coord, [oc.lng, oc.lat]);
     if (d < nearestCountryKm) { nearestCountryKm = d; nearestCountry = oc; }
   }
-  if (nearestCountry && nearestCountryKm <= 950) {
+  if (nearestCountry && nearestCountryKm <= 250 && nearestCountryKm < nearestKm) {
     return { label: nearestCountry.name, level: 'country' };
   }
 
-  return { label: '境外', level: 'country' };
+  return { label: '请手动确认', level: 'country' };
 }

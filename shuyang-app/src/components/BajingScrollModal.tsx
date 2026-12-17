@@ -22,6 +22,7 @@ export interface BajingScrollModalProps {
   open: boolean;
   initialId?: string | null;
   onClose: () => void;
+  onChoose?: () => void;
   /** 穿景直达 2D 舆图精确坐标 */
   onLocate2D: (item: ShuyangBajingItem) => void;
 }
@@ -34,6 +35,7 @@ export const BajingScrollModal: React.FC<BajingScrollModalProps> = ({
   open,
   initialId,
   onClose,
+  onChoose,
   onLocate2D,
 }) => {
   const [activeIdx, setActiveIdx] = useState<number>(0);
@@ -384,7 +386,7 @@ export const BajingScrollModal: React.FC<BajingScrollModalProps> = ({
               <button
                 type="button"
                 onClick={() => {
-                  onClose();
+                  (onChoose ?? onClose)();
                   onLocate2D(current);
                 }}
                 className="w-full min-h-[42px] flex items-center justify-center gap-1.5 rounded-lg border border-[#cfc4b0] bg-[#f7f4ee] px-3 py-2 text-xs font-medium text-[#1f1b16] hover:bg-[#ede7dc] transition-colors cursor-pointer"

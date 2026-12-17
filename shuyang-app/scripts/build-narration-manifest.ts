@@ -5,6 +5,7 @@
  * - scripts/narration-items.json（音频生成脚本使用的完整文本）
  */
 import fs from 'node:fs';
+import {waterReadings} from '../src/data/waterReadings.ts';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
@@ -289,6 +290,10 @@ SHUYANG_BAJING.forEach((scene) => {
     ]),
   });
 });
+
+waterReadings.forEach(({year,name,text})=>add({
+  id:'water_'+year, category:'水系变迁',title:name+' · '+year, text
+}));
 
 const voice = 'zh-CN-YunyangNeural';
 const narrations = items.map((item) => ({

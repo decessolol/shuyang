@@ -298,6 +298,7 @@ export function drawLocalShuyang3dMap(
   boxH: number,
   accent: string,
   checkedIds: string[] = [],
+  hereId?:string,
 ) {
   const b = getRingsBounds(UNIFIED_COUNTY_OUTER_RINGS);
   const centerLng = (b.minLng + b.maxLng) / 2;
@@ -367,8 +368,7 @@ export function drawLocalShuyang3dMap(
   }
 
   // R1 极简母亲河：仅绘「古沭河（老沭河）」单条水脉，青黛工笔水墨 + 两端渐隐
-  const motherRiver = SHUYANG_RIVERS.find((r) => r.id === 'river_shuhe');
-  if (motherRiver && motherRiver.path.length >= 2) {
+  for(const motherRiver of SHUYANG_RIVERS.filter(r=>r.epoch==='modern_1950' && r.endYear>=2026 && r.width>=4)){
     ctx.save();
     traceRingsAtElevation(ctx, UNIFIED_COUNTY_OUTER_RINGS, project, countyThickness);
     ctx.clip('evenodd');
@@ -446,6 +446,8 @@ export function drawLocalShuyang3dMap(
     draw3dPin(ctx, project, tLng, tLat, countyThickness + townLift, accent, 12, 3.9, true);
   }
 
+  const here=hereId && BUILTIN_TOWNSHIPS_GEOJSON.features.find(f=>f.properties.id===hereId);
+  if(here)draw3dPin(ctx,project,here.properties.center[0],here.properties.center[1],countyThickness+5,'#11665c',11,4,true);
   // 无框古典四方位极淡气韵字（自然散落在四极，无方框）
   ctx.fillStyle = 'rgba(118, 94, 60, 0.48)';
   ctx.font = '500 10.5px "Noto Serif SC", serif';
@@ -454,6 +456,8 @@ export function drawLocalShuyang3dMap(
   ctx.fillText('北', boxX + boxW / 2, boxY + 12);
   ctx.fillText('南', boxX + boxW / 2, boxY + boxH - 8);
   ctx.fillText('西', boxX + 12, boxY + boxH * 0.52);
+  ctx.save();ctx.font='10px sans-serif';ctx.textAlign='left';ctx.fillText('© OpenStreetMap 贡献者 · ODbL',boxX+3,boxY+boxH-3);
+  ctx.restore();
   ctx.fillText('東', boxX + boxW - 12, boxY + boxH * 0.52);
 
   ctx.restore();
@@ -1076,6 +1080,7 @@ export function drawRemoteScale3dMap(
   const distY = Math.max(boxY + 24, midPt[1] - (closePoints ? 22 : 16));
   const dtx = distCenterX - dtw / 2;
   ctx.fillStyle = 'rgba(252, 246, 234, 0.90)';
+  if(distanceText){
   ctx.fillRect(dtx - 8, distY - 15, dtw + 16, 22);
   ctx.strokeStyle = 'rgba(181, 147, 91, 0.58)';
   ctx.lineWidth = 0.9;
@@ -1083,6 +1088,7 @@ export function drawRemoteScale3dMap(
   ctx.moveTo(dtx - 6, distY + 7);
   ctx.lineTo(dtx + dtw + 6, distY + 7);
   ctx.stroke();
+  }
   ctx.restore();
 
   // 智能方向避让绘制地名（兼顾近距纵排如北京↔沭阳与斜排如苏州↔沭阳，绝不与距离牌重叠）
@@ -1121,13 +1127,13 @@ export function drawRemoteScale3dMap(
   const fromAlign: CanvasTextAlign = closeHoriz ? (fromLeftOfTo ? 'right' : 'left') : 'center';
   const fromLblX = fromAlign === 'right' ? fTopX - 12 : fromAlign === 'left' ? fTopX + 12 : fTopX;
   const fromLblY = closeHoriz ? (fTopY < tTopY ? fTopY + 5 : fTopY + 14) : (fTopY > tTopY ? fTopY + 20 : fTopY - 10);
-  drawLabelTag(fromLabel, fromLblX, fromLblY, fromAlign, '#5a3d24', '600 15px "Noto Sans SC", sans-serif');
+  drawLabelTag(fromLabel, fromLblX, fromLblY, fromAlign, '#5a3d24', '600 22px "Noto Sans SC", sans-serif');
 
   // 沭阳家乡标注
   const toAlign: CanvasTextAlign = closeHoriz ? (fromLeftOfTo ? 'left' : 'right') : 'center';
   const toLblX = toAlign === 'left' ? tTopX + 12 : toAlign === 'right' ? tTopX - 12 : tTopX;
   const toLblY = closeHoriz ? (tTopY > fTopY ? tTopY + 16 : tTopY - 8) : (tTopY <= fTopY ? tTopY - 12 : tTopY + 22);
-  drawLabelTag(toLabel, toLblX, toLblY, toAlign, textColor, '600 15px "Noto Serif SC", serif');
+  drawLabelTag(toLabel, toLblX, toLblY, toAlign, textColor, '600 22px "Noto Serif SC", serif');
 
   ctx.restore();
   return { dtx, distanceY: distY + 1 };

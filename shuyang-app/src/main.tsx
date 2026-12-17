@@ -1,5 +1,5 @@
 import {createRoot} from 'react-dom/client';
-import App from './App.tsx';
+import Volume from './volume/Volume';
 import './index.css';
 
 // Ignore uncaught errors injected by third-party browser extensions (e.g. video sniffers
@@ -34,4 +34,4 @@ window.addEventListener(
   true,
 );
 
-createRoot(document.getElementById('root')!).render(<App />);
+createRoot(document.getElementById('root')!).render(<Volume />);

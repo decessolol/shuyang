@@ -1,3 +1,4 @@
+import {riversAt,southAt} from '../src/data/hydrology';
 import { MODERN_COUNTY_POLYGON, SHUYANG_RIVERS, WATER_CROSSING_MARKS } from '../src/data/shuyangData';
 import { BUILTIN_TOWNSHIPS_GEOJSON } from '../src/data/shuyangTownshipsGeoJson';
 
@@ -14,32 +15,30 @@ ok('县界东界达119.17', Math.max(...lngs) > 119.15, `max=${Math.max(...lngs)
 ok('县界南界达33.885', Math.min(...lats) < 33.90, `min=${Math.min(...lats)}`);
 ok('县界无相邻重复点', MODERN_COUNTY_POLYGON.every((p,i,a)=> i===0 || (p[0]!==a[i-1][0]||p[1]!==a[i-1][1])));
 
-// 2. 北六塘河：只画沭阳境内段（约39km），不再把整条58.8km干流塞进县境
-const blt = SHUYANG_RIVERS.find(r=>r.id==='river_beiliutang')!;
-const rad = (x:number)=>x*Math.PI/180;
-let bltKm = 0;
-for (let i=1;i<blt.path.length;i++) {
-  const a=blt.path[i-1], b=blt.path[i];
-  const dlat=rad(b[1]-a[1]), dlng=rad(b[0]-a[0]);
-  const h=Math.sin(dlat/2)**2+Math.cos(rad(a[1]))*Math.cos(rad(b[1]))*Math.sin(dlng/2)**2;
-  bltKm += 2*6371*Math.asin(Math.sqrt(h));
+// 2. 河线与拓扑。整段含县外上下游，不能以县志统计长度代替空间校核。
+const get=(id:string)=>SHUYANG_RIVERS.find(r=>r.id==='river_'+id)!;
+const has=(id:string,y:number)=>riversAt(y).includes(get(id));
+const north=get('beiliutang'),huai=get('huaishu');
+ok('钱集南弯与东北向下游',north.path.length>=100&&north.path.some(([x,y])=>x>118.88&&x<118.92&&y<33.894)&&north.path.some(([x,y])=>x>119.07&&y>33.98));
+ok('南北六塘河分列',get('nanliutang').source.coord[0]>119&&north.source.coord[0]<118.9);
+const same=(a:number[],b:number[])=>a.every((v,i)=>Math.abs(v-b[i])<1e-7);
+for(const r of SHUYANG_RIVERS){
+  ok(r.name+' · 图起、图止、标注及出处',!!r.sourceRef&&!!r.flowNote&&same(r.path[0],r.source.coord)&&same(r.path.at(-1)!,r.mouth.coord)&&r.path.includes(r.labelAt)&&r.path.every(p=>p.every(Number.isFinite)));
 }
-ok('北六塘河境内段约39km', bltKm >= 36 && bltKm <= 43, `实际${bltKm.toFixed(1)}km`);
-ok('北六塘河不再是20点长线', blt.path.length >= 7 && blt.path.length <= 15, `实际${blt.path.length}`);
-ok('北六塘河东端在县界内', Math.max(...blt.path.map(p=>p[0])) <= Math.max(...lngs));
-ok('北六塘河不再贴最南U形弯', Math.min(...blt.path.map(p=>p[1])) > Math.min(...lats)+0.03);
-ok('北六塘河考据含干流58.8km', blt.flowNote.includes('58.8') && blt.flowNote.includes('39'));
-ok('北六塘河源头为钱集入境', blt.source.name.includes('钱集'));
-ok('北六塘河尾闾为沂涛新沟', blt.mouth.name.includes('沂涛'));
-
-// 3. 9条河源头字段齐全
-ok('9条河', SHUYANG_RIVERS.length === 9);
-ok('全部有source', SHUYANG_RIVERS.every(r=>r.source?.name && r.source.coord));
-ok('全部有mouth', SHUYANG_RIVERS.every(r=>r.mouth?.name && r.mouth.coord));
-ok('全部有flowNote', SHUYANG_RIVERS.every(r=>r.flowNote && r.flowNote.length>6));
-ok('仅浸灌水道非定向', SHUYANG_RIVERS.filter(r=>r.flowDirectional===false).map(r=>r.id).join()==='river_qingyi_link');
-ok('source.coord==path首点', SHUYANG_RIVERS.every(r=>{const a=r.source.coord,b=r.path[0];return Math.abs(a[0]-b[0])<1e-6&&Math.abs(a[1]-b[1])<1e-6;}));
-ok('mouth.coord==path尾点', SHUYANG_RIVERS.every(r=>{const a=r.mouth.coord,b=r.path[r.path.length-1];return Math.abs(a[0]-b[0])<1e-6&&Math.abs(a[1]-b[1])<1e-6;}));
+for(const m of WATER_CROSSING_MARKS){
+  const lines=riversAt(2026).filter(r=>r.path.some(p=>same(p,m.at)));
+  ok(m.label+' · 交叉点落在相关河线上',lines.length>=2,lines.map(r=>r.name).join(','));
+}
+ok('两涵共用节点',huai.path.some(p=>same(p,north.source.coord))&&huai.path.some(p=>same(p,get('chaimihe').source.coord))&&same(get('dajian').mouth.coord,get('chaimihe').source.coord));
+ok('淮沭河、沭新河分列两岸',!same(huai.mouth.coord,get('shuxin').source.coord)&&get('shuxin').mouth.coord[1]>34.36);
+ok('南界分期且不闭合',[1700,1922].every(y=>{const p=southAt(y)!.path;return p.length>4&&!same(p[0],p.at(-1)!);})&&!southAt(1766)&&!southAt(2026)&&southAt(1700)!.path!==southAt(1922)!.path);
+// 3. 工程、地名与历史水道分别验证
+for(const [id,year] of [['baiqu_jiuyan',1054],['chai_old',1760],['xinyihe',1950],['chainan',1951],['shuxin',1958],['huaishu',1958]] as const)
+  ok(id+' 年份切换',!has(id,year-1)&&has(id,year));
+ok('百渠九堰仅为地名线索',get('baiqu_jiuyan').geometry==='area'&&!get('baiqu_jiuyan').flowDirectional);
+ok('前沭河两说均无动画',['front_e','front_s'].every(id=>!get(id).flowDirectional&&get(id).dashed));
+ok('旧河退场且不提前出现涵洞',!has('shuhe',1950)&&has('chai_transition',1950)&&!has('chai_transition',1958)&&!has('chaimihe',1950));
+ok('今图至少25条，编号唯一',riversAt(2026).length>=25&&new Set(SHUYANG_RIVERS.map(r=>r.id)).size===SHUYANG_RIVERS.length);
 
 // 4. 30镇街在新县界下重算无越界
 const feats = BUILTIN_TOWNSHIPS_GEOJSON.features;

@@ -60,8 +60,8 @@ ok('桑墟名片挂古桑墟湖与厚丘故城', profile('sangxu').landmarkNote.
   && profile('sangxu').landmarkNote.includes('厚丘故城'));
 ok('潼阳名片保留阴平城址', profile('tongyang').landmarkNote.includes('阴平城址'));
 
-// 6. 南界标点位明确为河线点，避免与钱集镇区混读
-ok('南界标注明点位取河线非镇区', HISTORICAL_SITES.lm_qianji_liuji.modernRef.includes('取河线非镇区'));
+// 6. 民国曲界单独标识，避免与钱集镇区混读
+ok('民国曲界点位与康熙河界分开', HISTORICAL_SITES.lm_qianji_liuji.modernRef.includes('曲界示意点') && HISTORICAL_SITES.lm_kangxi_south.eraLabel==='康熙年间');
 
 // 7. 县内遗址坐标不得越出县域包围盒（县外历史州军/界标除外）
 const OUTSIDE = new Set(['sj_huaiyang', 'sj_haizhou', 'lm_jianlingshan', 'lm_anfengshan', 'lm_gaogou', 'lm_qianji_liuji']);

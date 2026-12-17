@@ -1,7 +1,8 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, LogOut, Maximize2, Pause, Play, X } from 'lucide-react';
 import type { HistoricalStoryline } from '../data/storyTheaterData';
-import { MODERN_COUNTY_POLYGON, SHUYANG_RIVERS } from '../data/shuyangData';
+import {riversAt} from '../data/hydrology';
+import { MODERN_COUNTY_POLYGON } from '../data/shuyangData';
 
 export interface StoryTheaterStageProps {
   storylines: HistoricalStoryline[];
@@ -365,12 +366,9 @@ export const StoryTheaterStage: React.FC<StoryTheaterStageProps> = ({
         ? `${countyPts.map(([x, y], i) => `${i === 0 ? 'M' : 'L'} ${x.toFixed(1)} ${y.toFixed(1)}`).join(' ')} Z`
         : '';
 
-    const coreRiverIds = isIntraCity
-      ? ['river_shuhe', 'river_baiqu_jiuyan']
-      : ['river_shuhe', 'river_xinyihe', 'river_huaishu', 'river_chaimihe', 'river_baiqu_jiuyan'];
-    const riverPaths = SHUYANG_RIVERS.filter((r) => coreRiverIds.includes(r.id)).map((r) => {
-      const step = isIntraCity ? 1 : Math.max(1, Math.floor(r.path.length / 26));
-      const sampled = r.path.filter((_, i) => i === 0 || i === r.path.length - 1 || i % step === 0);
+    const year=activeStoryline.id==='story_daoshuzhengyi'?[1949,1950,1953,1958][actIndex]??1958:activeStoryline.id==='story_yuanmei'?1766:1054;
+    const riverPaths = riversAt(year).filter(r=>r.width>=3.7).map((r) => {
+      const sampled=r.path;
       const d = sampled
         .map(project)
         .map(([x, y], i) => `${i === 0 ? 'M' : 'L'} ${x.toFixed(1)} ${y.toFixed(1)}`)
@@ -498,6 +496,7 @@ export const StoryTheaterStage: React.FC<StoryTheaterStageProps> = ({
             strokeDasharray="3 2"
           />
         )}
+        {miniMapData.riverPaths.some(r=>r.id==='river_xinyihe')&&<text x="5" y="10" fontSize="7" fill="#504b40">© OpenStreetMap 贡献者</text>}
         {miniMapData.riverPaths.map((rp) => (
           <path
             key={rp.id}

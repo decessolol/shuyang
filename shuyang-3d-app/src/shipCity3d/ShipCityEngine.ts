@@ -15,6 +15,8 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
+import { restoreGateStairs } from './gateStairs';
+import { restoreBridgeDecks, WalkSurface } from './walkSurface';
 import {
   ATMOSPHERE_CONFIGS,
   CITY_CAMERA_PRESETS,
@@ -321,6 +323,7 @@ export class ShipCityEngine {
   private animTracks: PolylineTrack[] = [];
   private animBridges: BridgeSpanSpec[] = [];
   private animWaterY = -1.29;
+  private walkSurface?: WalkSurface;
   private animPeopleSpecs: AnimatedAgentSpec[] = [];
   private animPeopleMeshes: THREE.InstancedMesh[] = [];
   private animCartSpecs: AnimatedAgentSpec[] = [];
@@ -638,6 +641,9 @@ export class ShipCityEngine {
       performance.mark('shipcity:core-decoded');
       const routes=traceLanes(layout.instances.KIT_crenellation);
       layLanes(twGltf.scene,routes);
+      restoreGateStairs(lmGltf.scene);
+      restoreBridgeDecks(twGltf.scene, layout.animated?.bridges ?? []);
+      this.walkSurface = new WalkSurface(twGltf.scene, lmGltf.scene);
       this.groundWear=makeGroundWear(twGltf.scene,lmGltf.scene);
       this.soil=topsoil();
       this.customTextures.push(this.groundWear,this.soil);
@@ -757,6 +763,7 @@ export class ShipCityEngine {
                 this.staticLivingGroup,
                 this.windTimeUniform,
                 this.isSoftwareGl,
+                this.walkSurface,
               );
               const feet = mountContactShadows(people, this.staticLivingGroup, this.customTextures);
               if (feet) feet.userData.__v22SmallProp = true;
@@ -1098,6 +1105,11 @@ export class ShipCityEngine {
         return [x < CROSS_STREET.x ? -15.9 : -.1,4.25,80.45,0,.92];
       return lamp;
     });
+    // Keep the Jukui stair foot and the Xuanyi secondary arch unobstructed.
+    instancesMap.KIT_stall_canopy = (instancesMap.KIT_stall_canopy ?? []).map(site =>
+      Math.hypot(site[0]-331.9,site[2]-88)<.5 ? [339,site[1],80,site[3],site[4]] : site);
+    instancesMap.KIT_wheelbarrow = (instancesMap.KIT_wheelbarrow ?? []).map(site =>
+      Math.hypot(site[0]+641.1,site[2]-67.7)<.5 ? [-627,site[1],67,site[3],site[4]] : site);
     plan?.clearPassage(instancesMap);
     plan?.reserve(instancesMap);
     if (archVariantScene) {
@@ -1847,7 +1859,7 @@ export class ShipCityEngine {
       // Shadow stays on the road as feet lift. Never cast a flat quad across a sloping bridge.
       if (y > 0.22) return;
       _tMat4.makeRotationY(yaw).scale(_tScale.set(width, 1, length));
-      _tMat4.setPosition(x, Math.max(y, sampleGroundY(x, z)) + 0.018, z);
+      _tMat4.setPosition(x, (this.walkSurface?.height(x, z, y) ?? y) + 0.018, z);
       shadows.setMatrixAt(shadowCount++, _tMat4);
     };
     const stepGroup = (
@@ -1905,7 +1917,7 @@ export class ShipCityEngine {
           ? projectAgentOntoBridge(rawX, rawZ, baseY, yaw, this.animBridges)
           : { x: rawX, y: baseY, z: rawZ, pitch: 0 };
         const y =
-          (isWalkers ? Math.max(projected.y, sampleGroundY(projected.x, projected.z)) : projected.y) + (bobAmp > 0 ? Math.abs(Math.sin(this.elapsed * bobFreq + sp.phase)) * bobAmp : 0);
+          projected.y + (bobAmp > 0 ? Math.abs(Math.sin(this.elapsed * bobFreq + sp.phase)) * bobAmp : 0);
         const sc = sp.scale;
         const cy = Math.cos(yaw);
         const sy = Math.sin(yaw);
@@ -1949,6 +1961,7 @@ export class ShipCityEngine {
         this.animPeopleSpecs.length,
         this.camera.position,
         footprint,
+        this.walkSurface,
       );
     }
     if (this.articulatedCarts && this.animCartSpecs.length > 0) {

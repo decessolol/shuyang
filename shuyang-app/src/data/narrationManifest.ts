@@ -246,7 +246,7 @@ export const NARRATION_ITEMS: NarrationItem[] = [
     "id": "site_relic_xianshu",
     "category": "历史遗址",
     "title": "旧县署遗址 · 紫藤花园（袁枚手植藤）",
-    "subtitle": "明清县治中枢 · 今沭城街道紫藤花园小区内（高德 z=16 实景直标「紫藤花园」正中：118.7746°E, 34.1351°N，位于迎薰门北侧、城内大街北畔）",
+    "subtitle": "明清县治中枢 · 今沭城街道紫藤花园小区（城内大街155号北侧、公园西路南侧）",
     "file": "/audio/narration/site_relic_xianshu.mp3",
     "voice": "zh-CN-YunyangNeural"
   },
@@ -261,8 +261,8 @@ export const NARRATION_ITEMS: NarrationItem[] = [
   {
     "id": "site_relic_dachengdian",
     "category": "历史遗址",
-    "title": "沭阳文庙 · 大成殿旧址",
-    "subtitle": "明清县学礼制中枢 · 城内大街中东段北侧、政园小区—城北公园南侧儒学片区（文献推算旧址）",
+    "title": "沭阳文庙与儒学（大成殿旧址）",
+    "subtitle": "明洪武三年（1370）草创 · 前庙后学礼制中枢 · 城内大街与四老巷交汇处东侧（扬州路北侧、老沭河北岸、聚奎门北侧一带，1948建陵小学旧址）",
     "file": "/audio/narration/site_relic_dachengdian.mp3",
     "voice": "zh-CN-YunyangNeural"
   },
@@ -395,10 +395,18 @@ export const NARRATION_ITEMS: NarrationItem[] = [
     "voice": "zh-CN-YunyangNeural"
   },
   {
+    "id": "site_lm_kangxi_south",
+    "category": "历史遗址",
+    "title": "康熙志南界 · 北六塘河",
+    "subtitle": "康熙年间 · 钱集以南河弯一带，定位仅供读图",
+    "file": "/audio/narration/site_lm_kangxi_south.mp3",
+    "voice": "zh-CN-YunyangNeural"
+  },
+  {
     "id": "site_lm_qianji_liuji",
     "category": "历史遗址",
-    "title": "北六塘河 · 钱集—刘集（南界线）",
-    "subtitle": "康熙/民国南界 · 北六塘河境内段（自钱集西南入境，经刘集北境东去），接泗阳界；点位取河线非镇区（历史示意）",
+    "title": "民国南界 · 刘集至钱集",
+    "subtitle": "民国 · 刘集与钱集之间，取曲界示意点，非河道或镇区坐标",
     "file": "/audio/narration/site_lm_qianji_liuji.mp3",
     "voice": "zh-CN-YunyangNeural"
   },
@@ -462,7 +470,7 @@ export const NARRATION_ITEMS: NarrationItem[] = [
     "id": "site_cult_shenkuo",
     "category": "历史遗址",
     "title": "沈括治水与八庙（百渠九堰）遗存",
-    "subtitle": "北宋至和元年（1054） · 今章集街道八庙街（沈括百渠九堰第八堰生祠旧址）；梦溪街道以沈括之号命名",
+    "subtitle": "北宋至和元年（1054） · 今章集街道八庙街（沈括治水地名线索）；梦溪街道以沈括之号命名",
     "file": "/audio/narration/site_cult_shenkuo.mp3",
     "voice": "zh-CN-YunyangNeural"
   },
@@ -552,6 +560,102 @@ export const NARRATION_ITEMS: NarrationItem[] = [
     "title": "沭阳清真寺",
     "subtitle": "清末民初 · 市级文物保护单位 · 沭城街道公园西路 14 号一带（老城北隅、城北公园西侧）",
     "file": "/audio/narration/site_relic_qingzhensi.mp3",
+    "voice": "zh-CN-YunyangNeural"
+  },
+  {
+    "id": "site_relic_chenghuangmiao",
+    "category": "历史遗址",
+    "title": "沭阳城隍庙旧址",
+    "subtitle": "明洪武初定制 · 官祀主庙 · 城内大街中段南侧（县治南半里、原老沭城派出所及老公安局驻地一带，西侧及后方即吕府与四老巷片区）",
+    "file": "/audio/narration/site_relic_chenghuangmiao.mp3",
+    "voice": "zh-CN-YunyangNeural"
+  },
+  {
+    "id": "site_relic_shejitan",
+    "category": "历史遗址",
+    "title": "社稷坛旧址（右社）",
+    "subtitle": "明洪武初定制 · 左庙右社 · 县治西三里、宣义门（柴沂北路与城内大街交汇处西侧）外西郊西关片区（方志方位推定）",
+    "file": "/audio/narration/site_relic_shejitan.mp3",
+    "voice": "zh-CN-YunyangNeural"
+  },
+  {
+    "id": "site_relic_shanchuantan",
+    "category": "历史遗址",
+    "title": "风云雷雨山川坛（南坛）",
+    "subtitle": "明洪武初建 · 南坛 · 县治西南半里（迎薰门西南老沭河南岸一带，方志方位推定）",
+    "file": "/audio/narration/site_relic_shanchuantan.mp3",
+    "voice": "zh-CN-YunyangNeural"
+  },
+  {
+    "id": "site_relic_yilitan",
+    "category": "历史遗址",
+    "title": "沭阳邑厉坛旧址",
+    "subtitle": "明洪武九年（1376）陈本立建 · 老城北郊/治西一里（方志并载「治北半里」与「县治西一里」，文献方位推定）",
+    "file": "/audio/narration/site_relic_yilitan.mp3",
+    "voice": "zh-CN-YunyangNeural"
+  },
+  {
+    "id": "site_relic_qingyuan",
+    "category": "历史遗址",
+    "title": "清源真君庙旧址",
+    "subtitle": "明清官民水神古祠 · 县治西六十余步（今紫藤花园小区西侧城内街区，文献推定）",
+    "file": "/audio/narration/site_relic_qingyuan.mp3",
+    "voice": "zh-CN-YunyangNeural"
+  },
+  {
+    "id": "site_relic_guandi",
+    "category": "历史遗址",
+    "title": "沭阳关帝庙旧址",
+    "subtitle": "明清武庙官祀 · 城内东北草巷口街北（老城东北部，1997县志亦列「城区古建筑」）",
+    "file": "/audio/narration/site_relic_guandi.mp3",
+    "voice": "zh-CN-YunyangNeural"
+  },
+  {
+    "id": "site_relic_bala",
+    "category": "历史遗址",
+    "title": "𧈢蜡庙（八蜡庙）旧址",
+    "subtitle": "明清岁末农神官方祀庙 · 老城南东农桑郊野一带（遗址无存，文献意象锚点）",
+    "file": "/audio/narration/site_relic_bala.mp3",
+    "voice": "zh-CN-YunyangNeural"
+  },
+  {
+    "id": "site_relic_longwangmiao",
+    "category": "历史遗址",
+    "title": "张家沟龙王庙旧址",
+    "subtitle": "明清沭水分流处祈雨古庙 · 县治西五里张家沟（今沭城街道西郊老沭水分流带，文献方位推定）",
+    "file": "/audio/narration/site_relic_longwangmiao.mp3",
+    "voice": "zh-CN-YunyangNeural"
+  },
+  {
+    "id": "site_relic_chuwangmiao",
+    "category": "历史遗址",
+    "title": "韩山楚王庙旧址",
+    "subtitle": "汉时建 · 明永乐九年（1411）重修 · 今韩山镇韩山下（方志载「县治东北六十里韩山下」）",
+    "file": "/audio/narration/site_relic_chuwangmiao.mp3",
+    "voice": "zh-CN-YunyangNeural"
+  },
+  {
+    "id": "site_relic_dongyuemiao",
+    "category": "历史遗址",
+    "title": "阴平东岳庙及四境东岳祠体系",
+    "subtitle": "元明以来四境东岳祀庙 · 旧志记阴平镇在县治西北四十里，庙址今地待考；方志另载治西北九十里（元建）、城南里许（明建）、治东北五里东流镇共四处",
+    "file": "/audio/narration/site_relic_dongyuemiao.mp3",
+    "voice": "zh-CN-YunyangNeural"
+  },
+  {
+    "id": "site_relic_taishanxinggong",
+    "category": "历史遗址",
+    "title": "北九十里泰山行宫",
+    "subtitle": "明清鲁南香道古行宫 · 东岳庙体系以北九十里处（今青伊湖—桑墟—高墟北疆九十里古道一带推定）",
+    "file": "/audio/narration/site_relic_taishanxinggong.mp3",
+    "voice": "zh-CN-YunyangNeural"
+  },
+  {
+    "id": "site_relic_sanguanmiao",
+    "category": "历史遗址",
+    "title": "三官庙（三官殿）旧址",
+    "subtitle": "明清三元水陆古庙 · 沭城街道及县境水乡聚落（1997县志亦载明万历三十五年三官殿铁钟遗存）",
+    "file": "/audio/narration/site_relic_sanguanmiao.mp3",
     "voice": "zh-CN-YunyangNeural"
   },
   {
@@ -742,7 +846,7 @@ export const NARRATION_ITEMS: NarrationItem[] = [
     "id": "heritage_SY-C-11",
     "category": "文化遗产",
     "title": "“袁公藤”与沭阳旧县衙遗迹",
-    "subtitle": "县级文物保护单位 / 古树名木保护对象 · 清代乾隆年间（1742—1744）",
+    "subtitle": "宿迁市重点文物保护单位 / 古树名木保护对象 · 清乾隆八年（1743年，任期乾隆八至十年）",
     "file": "/audio/narration/heritage_SY-C-11.mp3",
     "voice": "zh-CN-YunyangNeural"
   },
@@ -797,8 +901,8 @@ export const NARRATION_ITEMS: NarrationItem[] = [
   {
     "id": "heritage_SY-C-18",
     "category": "文化遗产",
-    "title": "招德寺、紫阳观与沭阳历史宗教建筑群",
-    "subtitle": "地方历史名刹与宗教场所 · 北宋至元大德二年（1298年）、明清",
+    "title": "招德寺、城隍庙、紫阳观与明清十八处坛庙祠祀",
+    "subtitle": "地方历史名刹与明清礼制坛庙 · 北宋至元大德二年（1298年）、明洪武定制及清代重修",
     "file": "/audio/narration/heritage_SY-C-18.mp3",
     "voice": "zh-CN-YunyangNeural"
   },
@@ -806,7 +910,7 @@ export const NARRATION_ITEMS: NarrationItem[] = [
     "id": "heritage_SY-C-19",
     "category": "文化遗产",
     "title": "沭阳学宫（儒学）、怀文书院与明代社学体系",
-    "subtitle": "地方核心文教史迹 · 宋代始建，明洪武三年（1370年）重建，清乾隆至道光鼎盛",
+    "subtitle": "地方核心文教史迹 · 明洪武三年（1370年）草创，嘉靖四年（1525）入城、万历三十三年（1605）复城南，清康熙十二年（1673）至道光鼎盛",
     "file": "/audio/narration/heritage_SY-C-19.mp3",
     "voice": "zh-CN-YunyangNeural"
   },
@@ -1086,7 +1190,7 @@ export const NARRATION_ITEMS: NarrationItem[] = [
     "id": "township_geo_town_hanshan",
     "category": "镇街沿革",
     "title": "韩山镇",
-    "subtitle": "蕴藏亚洲著名蓝晶石矿床，沭新河沿境东流",
+    "subtitle": "蕴藏亚洲著名蓝晶石矿床，旧港河经韩山一带北行",
     "file": "/audio/narration/township_geo_town_hanshan.mp3",
     "voice": "zh-CN-YunyangNeural"
   },
@@ -1094,7 +1198,7 @@ export const NARRATION_ITEMS: NarrationItem[] = [
     "id": "township_geo_town_huachong",
     "category": "镇街沿革",
     "title": "华冲镇",
-    "subtitle": "沭新河穿镇而过，县东北部商贸与木材加工重镇",
+    "subtitle": "古泊河沿线，县东北部商贸与木材加工重镇",
     "file": "/audio/narration/township_geo_town_huachong.mp3",
     "voice": "zh-CN-YunyangNeural"
   },
@@ -1118,7 +1222,7 @@ export const NARRATION_ITEMS: NarrationItem[] = [
     "id": "township_geo_town_sangxu",
     "category": "镇街沿革",
     "title": "桑墟镇",
-    "subtitle": "新沂河出境门户，全县重要木材家具与板材制造重镇",
+    "subtitle": "地处县北，厚邱村一带留有古厚丘县治的线索",
     "file": "/audio/narration/township_geo_town_sangxu.mp3",
     "voice": "zh-CN-YunyangNeural"
   },
@@ -1126,7 +1230,7 @@ export const NARRATION_ITEMS: NarrationItem[] = [
     "id": "township_geo_town_gaoxu",
     "category": "镇街沿革",
     "title": "高墟镇",
-    "subtitle": "县东北端农业与特色水产大镇，紧邻新沂河与连云港界",
+    "subtitle": "县东北部农业与特色水产大镇，邻古泊河与连云港界",
     "file": "/audio/narration/township_geo_town_gaoxu.mp3",
     "voice": "zh-CN-YunyangNeural"
   },
@@ -1198,7 +1302,7 @@ export const NARRATION_ITEMS: NarrationItem[] = [
     "id": "township_geo_town_liuji",
     "category": "镇街沿革",
     "title": "刘集镇",
-    "subtitle": "县西南部现代农业与食品加工重镇，临近北六塘河",
+    "subtitle": "县西南部现代农业与食品加工重镇，大涧河流经一带",
     "file": "/audio/narration/township_geo_town_liuji.mp3",
     "voice": "zh-CN-YunyangNeural"
   },
@@ -1246,7 +1350,7 @@ export const NARRATION_ITEMS: NarrationItem[] = [
     "id": "roots_zhaxia",
     "category": "寻根名片",
     "title": "扎下镇",
-    "subtitle": "花木重镇 · 厚丘故城文脉带",
+    "subtitle": "花木重镇 · 周沟盆景人家",
     "file": "/audio/narration/roots_zhaxia.mp3",
     "voice": "zh-CN-YunyangNeural"
   },
@@ -1262,7 +1366,7 @@ export const NARRATION_ITEMS: NarrationItem[] = [
     "id": "roots_sangxu",
     "category": "寻根名片",
     "title": "桑墟镇",
-    "subtitle": "东南水乡门户 · 1121年宋江夺船处",
+    "subtitle": "沭北古镇 · 厚丘故城所在",
     "file": "/audio/narration/roots_sangxu.mp3",
     "voice": "zh-CN-YunyangNeural"
   },
@@ -1709,8 +1813,8 @@ export const NARRATION_ITEMS: NarrationItem[] = [
   {
     "id": "monument_mon_dachengdian",
     "category": "文物古迹",
-    "title": "沭阳文庙 · 大成殿（儒学礼制核心）",
-    "subtitle": "宋元肇基 · 明清屡修 · 城内大街中东段北侧原儒学片区（聚奎门以北、政园小区一带，约 118.7778°E, 34.1336°N 推算旧址）",
+    "title": "沭阳文庙 · 大成殿与儒学（前庙后学 · 左庙）",
+    "subtitle": "明洪武三年（1370）草创 · 清康熙十二年（1673）鼎建 · 城内大街与四老巷交汇处东侧（扬州路北侧、老沭河北岸、聚奎门以北，1948建陵小学旧址）",
     "file": "/audio/narration/monument_mon_dachengdian.mp3",
     "voice": "zh-CN-YunyangNeural"
   },
@@ -1718,7 +1822,7 @@ export const NARRATION_ITEMS: NarrationItem[] = [
     "id": "monument_mon_xianshu",
     "category": "文物古迹",
     "title": "清代沭阳县衙旧址 · 紫藤花园（袁枚手植藤）",
-    "subtitle": "隋唐县治相承 · 清乾隆八—十年（1743—1745）袁枚主政 · 今沭城街道城内大街北侧紫藤花园小区内（118.7746°E, 34.1351°N，位于老城内、迎薰门正北偏东约140米）",
+    "subtitle": "元明清县治相承 · 清乾隆八年（1743）袁枚植藤 · 今沭城街道紫藤花园小区（城内大街155号北侧、公园西路南侧，老城中轴偏北坐北朝南）",
     "file": "/audio/narration/monument_mon_xianshu.mp3",
     "voice": "zh-CN-YunyangNeural"
   },
@@ -1814,7 +1918,7 @@ export const NARRATION_ITEMS: NarrationItem[] = [
     "id": "story_story_songjiang_sj_act_3",
     "category": "时空剧场",
     "title": "宋江战报 · 第三幕：溃走桑墟，仓皇夺船东遁",
-    "subtitle": "宣和三年（1121）四月 · 沭阳东境 · 桑墟镇",
+    "subtitle": "宣和三年（1121）四月 · 沭阳北部 · 桑墟湖一带",
     "file": "/audio/narration/story_story_songjiang_sj_act_3.mp3",
     "voice": "zh-CN-YunyangNeural"
   },
@@ -1837,16 +1941,16 @@ export const NARRATION_ITEMS: NarrationItem[] = [
   {
     "id": "story_story_daoshuzhengyi_ds_act_2",
     "category": "时空剧场",
-    "title": "导沭整沂 · 第二幕：十万民工肩挑背扛，筑就千里长堤",
-    "subtitle": "1950年春—1951年 · 新沂河沭阳西段（新河镇—扎下）",
+    "title": "导沭整沂 · 第二幕：拓旧河，筑长堤",
+    "subtitle": "1950年春 · 新沂河沭阳西段（新河镇—扎下）",
     "file": "/audio/narration/story_story_daoshuzhengyi_ds_act_2.mp3",
     "voice": "zh-CN-YunyangNeural"
   },
   {
     "id": "story_story_daoshuzhengyi_ds_act_3",
     "category": "时空剧场",
-    "title": "导沭整沂 · 第三幕：洪波安澜东入海，开启现代沭阳新篇",
-    "subtitle": "1953年全线竣工 · 桑墟东出境 · 直趋燕尾港入海",
+    "title": "导沭整沂 · 第三幕：河道通了，堤还要守",
+    "subtitle": "1953年堤防培修 · 新沂河东段 · 灌河口方向",
     "file": "/audio/narration/story_story_daoshuzhengyi_ds_act_3.mp3",
     "voice": "zh-CN-YunyangNeural"
   },
@@ -1854,7 +1958,7 @@ export const NARRATION_ITEMS: NarrationItem[] = [
     "id": "story_story_daoshuzhengyi_ds_act_4",
     "category": "时空剧场",
     "title": "导沭整沂 · 第四幕：纵横成网，变水害为水利",
-    "subtitle": "1958—1960年代配套 · 县城西北 · 淮沭新河与沭新河枢纽",
+    "subtitle": "1958—1960年代配套 · 城西汇入口与扎下渠首",
     "file": "/audio/narration/story_story_daoshuzhengyi_ds_act_4.mp3",
     "voice": "zh-CN-YunyangNeural"
   },
@@ -2011,6 +2115,76 @@ export const NARRATION_ITEMS: NarrationItem[] = [
     "title": "古沭八景 · 昭德晓钟",
     "subtitle": "老城东郊元代昭德寺旧址（今虞姬生态园附近）",
     "file": "/audio/narration/bajing_zhaode.mp3",
+    "voice": "zh-CN-YunyangNeural"
+  },
+  {
+    "id": "water_1000",
+    "category": "水系变迁",
+    "title": "古水系 · 1000",
+    "file": "/audio/narration/water_1000.mp3",
+    "voice": "zh-CN-YunyangNeural"
+  },
+  {
+    "id": "water_1054",
+    "category": "水系变迁",
+    "title": "北宋 · 1054",
+    "file": "/audio/narration/water_1054.mp3",
+    "voice": "zh-CN-YunyangNeural"
+  },
+  {
+    "id": "water_1128",
+    "category": "水系变迁",
+    "title": "夺淮 · 1128",
+    "file": "/audio/narration/water_1128.mp3",
+    "voice": "zh-CN-YunyangNeural"
+  },
+  {
+    "id": "water_1616",
+    "category": "水系变迁",
+    "title": "明代 · 1616",
+    "file": "/audio/narration/water_1616.mp3",
+    "voice": "zh-CN-YunyangNeural"
+  },
+  {
+    "id": "water_1700",
+    "category": "水系变迁",
+    "title": "康熙 · 1700",
+    "file": "/audio/narration/water_1700.mp3",
+    "voice": "zh-CN-YunyangNeural"
+  },
+  {
+    "id": "water_1766",
+    "category": "水系变迁",
+    "title": "乾隆 · 1766",
+    "file": "/audio/narration/water_1766.mp3",
+    "voice": "zh-CN-YunyangNeural"
+  },
+  {
+    "id": "water_1922",
+    "category": "水系变迁",
+    "title": "民国 · 1922",
+    "file": "/audio/narration/water_1922.mp3",
+    "voice": "zh-CN-YunyangNeural"
+  },
+  {
+    "id": "water_1950",
+    "category": "水系变迁",
+    "title": "导沭 · 1950",
+    "file": "/audio/narration/water_1950.mp3",
+    "voice": "zh-CN-YunyangNeural"
+  },
+  {
+    "id": "water_1958",
+    "category": "水系变迁",
+    "title": "开河 · 1958",
+    "file": "/audio/narration/water_1958.mp3",
+    "voice": "zh-CN-YunyangNeural"
+  },
+  {
+    "id": "water_2026",
+    "category": "水系变迁",
+    "title": "今日 · 2026",
+    "file": "/audio/narration/water_2026.mp3",
     "voice": "zh-CN-YunyangNeural"
   }
 ];

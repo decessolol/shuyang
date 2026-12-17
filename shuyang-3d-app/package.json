@@ -8,7 +8,7 @@
     "build": "vite build",
     "preview": "vite preview --port=4174 --host=0.0.0.0",
     "lint": "tsc --noEmit",
-    "verify": "tsx scripts/verify-shipcity-sandbox.ts && npm run verify:scenery && tsx scripts/verify-city-visibility.ts && tsx scripts/verify-near-props.ts && tsx scripts/verify-street-plan.ts && tsx scripts/verify-house-fabric.ts && tsx scripts/verify-hamlets.ts",
+    "verify": "tsx scripts/verify-shipcity-sandbox.ts && npm run verify:scenery && tsx scripts/verify-city-visibility.ts && tsx scripts/verify-near-props.ts && tsx scripts/verify-street-plan.ts && tsx scripts/verify-house-fabric.ts && tsx scripts/verify-hamlets.ts && tsx scripts/verify-walkers.ts",
     "verify:scenery": "tsx scripts/verify-city-scenery.ts"
   },
   "dependencies": {

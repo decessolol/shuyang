@@ -1914,17 +1914,20 @@ export function createWisteriaPetalsAssets(windTimeUniform: { value: number }): 
 export function enhanceLivingNpcMaterial(
   mat: THREE.MeshStandardMaterial,
   windTimeUniform: { value: number },
+  stature = 1.70,
 ): void {
   if (mat.userData.__npcLivingEnhanced) return;
   mat.userData.__npcLivingEnhanced = true;
 
   mat.onBeforeCompile = (shader) => {
+    shader.uniforms.uStature = { value: stature };
     shader.uniforms.uWindTime = windTimeUniform;
     shader.vertexShader = shader.vertexShader
       .replace(
         '#include <common>',
         `#include <common>
-        uniform float uWindTime;`,
+        uniform float uWindTime;
+        uniform float uStature;`,
       )
       .replace(
         '#include <begin_vertex>',
@@ -1936,19 +1939,19 @@ export function enhanceLivingNpcMaterial(
           seed = fract(sin(dot(instanceMatrix[3].xz, vec2(12.9898, 78.233))) * 43758.5453) * 6.2831;
           idleType = fract(sin(dot(instanceMatrix[3].xz, vec2(39.346, 11.135))) * 24634.6345);
         #endif
-        float chestMask = smoothstep(0.90, 1.15, position.y) * (1.0 - smoothstep(1.32, 1.48, position.y));
+        float chestMask = smoothstep(0.90, 1.15, position.y) * (1.0 - smoothstep(0.70, 0.79, position.y / uStature));
         transformed.z += sin(uWindTime * 1.75 + seed) * 0.012 * chestMask;
 
         float upperMask = smoothstep(0.65, 1.15, position.y);
         transformed.x += sin(uWindTime * 0.62 + seed * 1.7) * 0.024 * upperMask;
 
-        float headMask = smoothstep(1.40, 1.50, position.y);
+        float headMask = smoothstep(0.72, 0.795, position.y / uStature);
         float gazeRaw = sin(uWindTime * 0.42 + seed * 2.3);
-        float headYaw = (smoothstep(-0.28, 0.28, gazeRaw) * 2.0 - 1.0) * 0.36;
+        float headYaw = (smoothstep(-0.28, 0.28, gazeRaw) * 2.0 - 1.0) * 0.22;
         float headNod = sin(uWindTime * 2.1 + seed) * 0.03 * step(0.55, sin(uWindTime * 0.35 + seed));
         float cy = cos(headYaw * headMask), sy = sin(headYaw * headMask);
         transformed.xz = mat2(cy, -sy, sy, cy) * transformed.xz;
-        transformed.z += (position.y - 1.45) * headNod * headMask;
+        transformed.z += (position.y - 0.79 * uStature) * headNod * headMask;
 
         float armMask = smoothstep(0.14, 0.24, abs(position.x)) * smoothstep(0.75, 1.05, position.y) * (1.0 - smoothstep(1.25, 1.38, position.y));
         float gesture = sin(uWindTime * 2.6 + seed) * step(0.45, idleType);
@@ -1959,7 +1962,7 @@ export function enhanceLivingNpcMaterial(
         transformed.x += sin(uWindTime * 2.2 + seed * 1.3) * 0.018 * hemMask;`,
       );
   };
-  mat.customProgramCacheKey = () => 'shipcity-npc-living-v2';
+  mat.customProgramCacheKey = () => 'shipcity-npc-living-v3';
   mat.needsUpdate = true;
 }
 
@@ -2211,19 +2214,23 @@ export function enhanceWindowInteriorMaterial(
 export function enhanceWalkingGaitMaterial(
   mat: THREE.MeshStandardMaterial,
   windTimeUniform?: { value: number },
+  stature = 1.70,
 ): void {
   if (mat.userData.__walkGaitEnhanced) return;
   mat.userData.__walkGaitEnhanced = true;
 
   mat.onBeforeCompile = (shader) => {
+    shader.uniforms.uStature = { value: stature };
     shader.uniforms.uWindTime = windTimeUniform || { value: 0 };
     shader.vertexShader = shader.vertexShader
       .replace(
         '#include <common>',
         `#include <common>
         uniform float uWindTime;
+        uniform float uStature;
         attribute float aWalkPhase;
-        attribute float aWalkAmp;`,
+        attribute float aWalkAmp;
+        attribute vec2 aWalkGrade;`,
       )
       .replace(
         '#include <begin_vertex>',
@@ -2237,21 +2244,21 @@ export function enhanceWalkingGaitMaterial(
         #endif
 
         // 1. 胸腔呼吸（行走与待机全时段生效）
-        float chestMask = smoothstep(0.90, 1.15, position.y) * (1.0 - smoothstep(1.32, 1.48, position.y));
+        float chestMask = smoothstep(0.90, 1.15, position.y) * (1.0 - smoothstep(0.70, 0.79, position.y / uStature));
         transformed.z += sin(uWindTime * 1.75 + seed) * 0.012 * chestMask;
 
         // 2. 行走步态（解耦于待机权重）
         if (walkW > 0.001) {
           float phase = aWalkPhase;
           float legSide = position.x >= 0.0 ? 1.0 : -1.0;
-          float legMask = smoothstep(0.86, 0.62, position.y);
+          float legMask = 1.0 - smoothstep(0.62, 0.86, position.y);
           float legAng = sin(phase) * 0.42 * walkAmp * legSide;
           float pivotDist = max(0.0, 0.85 - position.y);
           transformed.z += sin(legAng) * pivotDist * legMask * walkW;
-          float footLift = max(0.0, sin(phase) * legSide) * 0.055 * walkAmp * smoothstep(0.45, 0.05, position.y);
-          transformed.y += ((cos(legAng) - 1.0) * pivotDist * 0.52 * legMask + footLift) * walkW;
+          float footLift = max(0.0, -cos(phase) * legSide) * 0.075 * walkAmp * (1.0 - smoothstep(0.05, 0.45, position.y));
+          transformed.y += footLift * walkW;
 
-          float armMask = smoothstep(0.82, 0.96, position.y) * smoothstep(1.44, 1.32, position.y) * smoothstep(0.13, 0.21, abs(position.x));
+          float armMask = smoothstep(0.82, 0.96, position.y) * (1.0 - smoothstep(1.32, 1.44, position.y)) * smoothstep(0.13, 0.21, abs(position.x));
           float armSide = position.x >= 0.0 ? 1.0 : -1.0;
           float armAng = -sin(phase) * 0.30 * walkAmp * armSide;
           transformed.z += sin(armAng) * max(0.0, 1.38 - position.y) * armMask * walkW;
@@ -2266,13 +2273,13 @@ export function enhanceWalkingGaitMaterial(
           float upperMask = smoothstep(0.65, 1.15, position.y);
           transformed.x += sin(uWindTime * 0.62 + seed * 1.7) * 0.024 * upperMask * idleW;
 
-          float headMask = smoothstep(1.40, 1.50, position.y);
+          float headMask = smoothstep(0.72, 0.795, position.y / uStature);
           float gazeRaw = sin(uWindTime * 0.42 + seed * 2.3);
-          float headYaw = (smoothstep(-0.28, 0.28, gazeRaw) * 2.0 - 1.0) * 0.38 * idleW;
+          float headYaw = (smoothstep(-0.28, 0.28, gazeRaw) * 2.0 - 1.0) * 0.22 * idleW;
           float headNod = sin(uWindTime * 2.1 + seed) * 0.03 * step(0.6, sin(uWindTime * 0.35 + seed)) * idleW;
           float cy = cos(headYaw * headMask), sy = sin(headYaw * headMask);
           transformed.xz = mat2(cy, -sy, sy, cy) * transformed.xz;
-          transformed.z += (position.y - 1.45) * headNod * headMask;
+          transformed.z += (position.y - 0.79 * uStature) * headNod * headMask;
 
           float idleArmMask = smoothstep(0.14, 0.24, abs(position.x)) * smoothstep(0.75, 1.05, position.y) * (1.0 - smoothstep(1.25, 1.38, position.y));
           float gesture = sin(uWindTime * 2.6 + seed) * step(0.5, fract(seed)) * idleW;
@@ -2280,10 +2287,14 @@ export function enhanceWalkingGaitMaterial(
           transformed.z += gesture * 0.035 * idleArmMask;
         }
         float hemMask = smoothstep(0.05, 0.18, position.y) * (1.0 - smoothstep(0.45, 0.62, position.y));
-        transformed.x += sin(uWindTime * 2.2 + seed) * 0.018 * hemMask;`,
+        transformed.x += sin(uWindTime * 2.2 + seed) * 0.018 * hemMask;
+        #ifdef USE_INSTANCING
+          vec2 offset = (mat3(instanceMatrix) * vec3(transformed.x, 0.0, transformed.z)).xz;
+          transformed.y += dot(aWalkGrade, offset) * (1.0 - smoothstep(0.06, 0.70, position.y)) / instanceMatrix[1].y;
+        #endif`,
       );
   };
-  mat.customProgramCacheKey = () => 'shipcity-walk-gait-v2';
+  mat.customProgramCacheKey = () => 'shipcity-walk-gait-v3';
   mat.needsUpdate = true;
 }
 

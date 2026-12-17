@@ -917,7 +917,7 @@ export const SiteInspector: React.FC<SiteInspectorProps> = ({
             {layerMode === 'boatcity'
               ? '万历砖城与今沭城街道已拆为两个独立图层，可分别开关，也可同时勾选叠合对照；四城门与上海北路、北京北路、柴沂北路的对应关系一目了然。点击文峰塔、大成殿、紫藤花园等坐标可弹出轶事并直达县志考据。'
               : adminAreaMode === 'boundaries'
-                ? `${currentEra.summary} 左下角或长卷顶部可切换「30镇街 / 古今四至」，叠观建陵山、安峰山、高沟、北六塘河四至界标与当代县域对照。`
+                ? `${currentEra.summary} 左下角或长卷顶部可切换「30镇街 / 古今四至」，叠观建陵山、安峰山、高沟与分期南境线索与当代县域对照。`
                 : currentEra.summary}
           </p>
           {layerMode === 'evolution' && onJumpToGazetteer && (

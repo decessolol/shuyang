@@ -15,8 +15,8 @@ export default defineConfig(() => {
         includeAssets: ['favicon.ico', 'apple-touch-icon.png', 'icon.svg'],
         manifest: {
           id: '/',
-          name: '沭阳历史沿革 · 时空舆图',
-          short_name: '沭阳舆图',
+          name: '沭阳风物长卷 · 船城与家乡',
+          short_name: '沭阳风物长卷',
           description:
             '基于《沭阳县志》与历代方志文献打造的沭阳历史沿革时空舆图，支持古今卷帘、明清船城切片、时空剧场与手机GPS实景定位。',
           theme_color: '#8c2d19',
@@ -50,9 +50,10 @@ export default defineConfig(() => {
           cleanupOutdatedCaches: true,
           skipWaiting: true,
           clientsClaim: true,
-          globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2,wav}'],
+          globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2,wav}', 'assets/ship-city-scroll.webp'],
           // 知识库 59 张配图、图纸与原始 JSON/GeoJSON 按需加载，不纳入首次 PWA 预缓存
           globIgnores: [
+            'art/ship-city-scroll-original.png', // 仅在读者打开大图时加载原分辨率 PNG
             '3d/**',
             'theater/**',
             'kb-media/**',
@@ -106,11 +107,11 @@ export default defineConfig(() => {
               },
             },
             {
-              // 旁白音频（public/audio/*.mp3）按需缓存，避免预缓存全部 217 个文件拖慢安装体积
+              // 旁白音频（public/audio/*.mp3）按需缓存，避免预缓存全部讲解文件拖慢安装体积
               urlPattern: /\/audio\/.*\.mp3$/i,
               handler: 'CacheFirst',
               options: {
-                cacheName: 'narration-audio-cache',
+                cacheName: 'narration-audio-cache-20261217',
                 expiration: {
                   maxEntries: 60,
                   maxAgeSeconds: 60 * 60 * 24 * 30,
@@ -118,6 +119,16 @@ export default defineConfig(() => {
                 cacheableResponse: {
                   statuses: [200],
                 },
+              },
+            },
+            {
+              // 仅缓存读者打开过的本地风物画。图片 URL 携带内容哈希。
+              urlPattern: ({url, sameOrigin}) => sameOrigin && /^\/assets\/[a-z]+-[\w-]+\.webp$/.test(url.pathname),
+              handler: 'CacheFirst',
+              options: {
+                cacheName: 'hometown-paintings-v1',
+                expiration: {maxEntries: 30, maxAgeSeconds: 60 * 60 * 24 * 30},
+                cacheableResponse: {statuses: [200]},
               },
             },
             {

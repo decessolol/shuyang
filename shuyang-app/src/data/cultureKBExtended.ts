@@ -634,7 +634,7 @@ export const CULTURE_LANDMARKS: CultureLandmark[] = [
           "role": "黄昏光线与材质色调",
           "verified": "已核（沭阳迎薰门实景/图纸）",
           "sourcePage": "http://baijiahao.baidu.com/s?id=1686575827182816455&amp;wfr=spider&amp;for=pc",
-          "originalUrl": ""
+          "originalUrl": "https://pics4.baidu.com/feed/b999a9014c086e062a05f9e2339fbff30bd1cb0d.jpeg&s=17945F85485302C001951D14030080E0"
         },
         {
           "file": "media/迎薰门/正面实景/A08_正面雾景_1000x750.jpg",
@@ -658,7 +658,7 @@ export const CULTURE_LANDMARKS: CultureLandmark[] = [
           "role": "近景砖墙细节",
           "verified": "已核（沭阳迎薰门实景/图纸）",
           "sourcePage": "http://baijiahao.baidu.com/s?id=1686575827182816455&amp;wfr=spider&amp;for=pc",
-          "originalUrl": ""
+          "originalUrl": "https://pics1.baidu.com/feed/d52a2834349b033b9b9468962559f2d4d439bdf9.jpeg&s=56D65685D872CECE589FA89103004089"
         },
         {
           "file": "media/迎薰门/正面实景/A11_正面道路视角_600x357.jpg",
@@ -786,7 +786,7 @@ export const CULTURE_LANDMARKS: CultureLandmark[] = [
           "role": "位置示意",
           "verified": "已核（沭阳迎薰门实景/图纸）",
           "sourcePage": "https://baijiahao.baidu.com/s?id=1638197096382503548",
-          "originalUrl": ""
+          "originalUrl": "https://pics3.baidu.com/feed/7c1ed21b0ef41bd59087c9e73ecc94ce38db3de3.jpeg&s=E6D0EC3249C35D471AE1D0DA0100C0B3"
         },
         {
           "file": "media/迎薰门/图纸与规划/C08_三城门位置示意图2_600x357.jpg",
@@ -1991,7 +1991,7 @@ export const CULTURE_LANDMARKS: CultureLandmark[] = [
           "role": "《沭阳县志》1997 插页 p16：紫藤藤蔓覆盖整座花厅屋顶，旁为砖木二层建筑",
           "verified": "已核（县志图注明确为\"清代袁枚手植紫藤\"）",
           "sourcePage": "《沭阳县志》(1997)，江苏科学技术出版社，插页照片",
-          "originalUrl": "本地扫描件（未公开）"
+          "originalUrl": "本地扫描件 沭阳县志.pdf"
         },
         {
           "file": "media/袁枚手植紫藤/Z01_盘曲古藤.jpg",
@@ -2084,7 +2084,7 @@ export const CULTURE_LANDMARKS: CultureLandmark[] = [
           "role": "《沭阳县志》1997 插页 p8：多孔闸全景，可见闸墩、启闭机房、桥面与上下游水位差",
           "verified": "已核（县志图注明确为\"沭阳闸\"）",
           "sourcePage": "《沭阳县志》(1997)，江苏科学技术出版社，插页照片",
-          "originalUrl": "本地扫描件（未公开）"
+          "originalUrl": "本地扫描件 沭阳县志.pdf"
         }
       ]
     },
@@ -2180,7 +2180,7 @@ export const CULTURE_LANDMARKS: CultureLandmark[] = [
           "role": "《沭阳县志》1997 插页 p14：多孔混凝土拱桥跨越新沂河，桥面有行人与旗杆",
           "verified": "已核（县志图注明确为\"沭阳新沂河大桥\"）",
           "sourcePage": "《沭阳县志》(1997)，江苏科学技术出版社，插页照片",
-          "originalUrl": "本地扫描件（未公开）"
+          "originalUrl": "本地扫描件 沭阳县志.pdf"
         }
       ]
     },
@@ -2640,7 +2640,7 @@ export const CULTURE_LANDMARKS: CultureLandmark[] = [
           "role": "《沭阳县志》1997 插页 p12：五层平顶白墙，水平带窗，底层临街商铺",
           "verified": "已核（县志图注明确为\"县百货大楼\"）",
           "sourcePage": "《沭阳县志》(1997)，江苏科学技术出版社，插页照片",
-          "originalUrl": "本地扫描件（未公开）"
+          "originalUrl": "本地扫描件 沭阳县志.pdf"
         }
       ]
     },
