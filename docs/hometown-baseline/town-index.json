@@ -1,0 +1,184 @@
+{
+  "towns": [
+    {
+      "townCode": "shucheng",
+      "geoId": "geo_sub_shucheng",
+      "name": "沭城街道",
+      "category": "街道"
+    },
+    {
+      "townCode": "mengxi",
+      "geoId": "geo_sub_mengxi",
+      "name": "梦溪街道",
+      "category": "街道"
+    },
+    {
+      "townCode": "nanhu",
+      "geoId": "geo_sub_nanhu",
+      "name": "南湖街道",
+      "category": "街道"
+    },
+    {
+      "townCode": "shizi",
+      "geoId": "geo_sub_shizi",
+      "name": "十字街道",
+      "category": "街道"
+    },
+    {
+      "townCode": "qixiong",
+      "geoId": "geo_sub_qixiong",
+      "name": "七雄街道",
+      "category": "街道"
+    },
+    {
+      "townCode": "zhangji",
+      "geoId": "geo_sub_zhangji",
+      "name": "章集街道",
+      "category": "街道"
+    },
+    {
+      "townCode": "tongyang",
+      "geoId": "geo_town_tongyang",
+      "name": "潼阳镇",
+      "category": "镇"
+    },
+    {
+      "townCode": "yanji",
+      "geoId": "geo_town_yanji",
+      "name": "颜集镇",
+      "category": "镇"
+    },
+    {
+      "townCode": "xinhe",
+      "geoId": "geo_town_xinhe",
+      "name": "新河镇",
+      "category": "镇"
+    },
+    {
+      "townCode": "zhaxia",
+      "geoId": "geo_town_zhaxia",
+      "name": "扎下镇",
+      "category": "镇"
+    },
+    {
+      "townCode": "miaotou",
+      "geoId": "geo_town_miaotou",
+      "name": "庙头镇",
+      "category": "镇"
+    },
+    {
+      "townCode": "longmiao",
+      "geoId": "geo_town_longmiao",
+      "name": "龙庙镇",
+      "category": "镇"
+    },
+    {
+      "townCode": "xianguan",
+      "geoId": "geo_town_xianguan",
+      "name": "贤官镇",
+      "category": "镇"
+    },
+    {
+      "townCode": "hanshan",
+      "geoId": "geo_town_hanshan",
+      "name": "韩山镇",
+      "category": "镇"
+    },
+    {
+      "townCode": "huachong",
+      "geoId": "geo_town_huachong",
+      "name": "华冲镇",
+      "category": "镇"
+    },
+    {
+      "townCode": "yuelai",
+      "geoId": "geo_town_yuelai",
+      "name": "悦来镇",
+      "category": "镇"
+    },
+    {
+      "townCode": "qingyihu",
+      "geoId": "geo_town_qingyihu",
+      "name": "青伊湖镇",
+      "category": "镇"
+    },
+    {
+      "townCode": "sangxu",
+      "geoId": "geo_town_sangxu",
+      "name": "桑墟镇",
+      "category": "镇"
+    },
+    {
+      "townCode": "gaoxu",
+      "geoId": "geo_town_gaoxu",
+      "name": "高墟镇",
+      "category": "镇"
+    },
+    {
+      "townCode": "liheng",
+      "geoId": "geo_town_liheng",
+      "name": "李恒镇",
+      "category": "镇"
+    },
+    {
+      "townCode": "gengxu",
+      "geoId": "geo_town_gengxu",
+      "name": "耿圩镇",
+      "category": "镇"
+    },
+    {
+      "townCode": "yitao",
+      "geoId": "geo_town_yitao",
+      "name": "沂涛镇",
+      "category": "镇"
+    },
+    {
+      "townCode": "wuji",
+      "geoId": "geo_town_wuji",
+      "name": "吴集镇",
+      "category": "镇"
+    },
+    {
+      "townCode": "qianji",
+      "geoId": "geo_town_qianji",
+      "name": "钱集镇",
+      "category": "镇"
+    },
+    {
+      "townCode": "tanggou",
+      "geoId": "geo_town_tanggou",
+      "name": "塘沟镇",
+      "category": "镇"
+    },
+    {
+      "townCode": "huji",
+      "geoId": "geo_town_huji",
+      "name": "胡集镇",
+      "category": "镇"
+    },
+    {
+      "townCode": "machang",
+      "geoId": "geo_town_machang",
+      "name": "马厂镇",
+      "category": "镇"
+    },
+    {
+      "townCode": "liuji",
+      "geoId": "geo_town_liuji",
+      "name": "刘集镇",
+      "category": "镇"
+    },
+    {
+      "townCode": "longji",
+      "geoId": "geo_town_longji",
+      "name": "陇集镇",
+      "category": "镇"
+    },
+    {
+      "townCode": "xixu",
+      "geoId": "geo_township_xixu",
+      "name": "西圩乡",
+      "category": "乡"
+    }
+  ]
+}

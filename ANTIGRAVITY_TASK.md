@@ -1,31 +1,16 @@
-# 反重力协作任务 · 30 镇街家乡内容
+# 反重力任务书 · 沭阳家乡名片史地与地名
+从 collab/antigravity-2d-hometown 含本任务书的提交新建分支 collab/hometown-sources-v2，PR 回原协作分支。只写 antigravity-delivery/hometown-v2/。不动 main、正式工程、其他交付目录。仅交付可公开资料，不含私有路径、凭据、未授权扫描件或个人信息。
 
-本次授权反重力完成 2D「找家乡」的内容整理、视觉策划与可用素材盘点。Codex 负责史料复核、产品设计和代码集成。项目已有内容用作查找线索，缺少素材的地方可提出全新创意。
+## 底稿
+以 docs/hometown-baseline/ 内 water-v4.md、hydrology.ts、jiangsuWater.json、waterReadings.ts、hometownReading.ts、canonicalFacts.ts、town-index.json 为本轮核对快照。旧版 antigravity-delivery/2d-hometown/ 仅作参考。引用记录数不等于独立来源数，保留已校正的来源类别。发现冲突列差异和依据，不直接覆盖。
 
-**请只在 [antigravity-delivery/2d-hometown/](antigravity-delivery/2d-hometown/) 中交付。** 不改正式数据、源代码、依赖、工作流、默认分支或 3D 模型。这里是公开仓库，不要上传未授权照片、私密资料、本地目录、网盘链接、录音原件、账号信息、凭据或联系方式。无需开通付费服务或使用云 GPU。
+## 一次性交付
+1. towns.json。30 条，按 townCode、geoId 双键关联。每镇给一句短句、40–80 字短文、地标、风物、来源编号及分级。依据水系 V4 核对刘集大涧河、钱集、华冲与高墟古泊河、吴集港河等，分列康熙志南境、民国曲界与当代河道。地理邻近不能推断隶属。
+2. historical_names.json、administrative_timeline.json。记录旧称、类别、可证起讫年、承接候选、关系、证据和未知项。先核12个已有旧区划入口，再核1949前后、历次公社更名及撤并。无据留空，支持只保留原名。
+3. name_disambiguation.json。合并20组线索及14组旧稿，去重。每项给输入名、候选原名、现属geoId或空、区分提示、来源。重点复测沭城镇、南关、张圩、仲湾、马厂、周集、黄军营等。一对多不默认选中。
+4. art_briefs.json。每镇核心风物、标志物、人物活动、自然环境、主色、时代，另列证据、地域禁忌、画面不可断言内容。对照 GEMINI_TASK.md 的顺序，纠错另列。
+5. sources.json、assets.csv。查1674康熙志卷页及1997版县志等，分别记版次、印页、PDF页、原文定位、公开链接、授权状态。原文、转载、百科分开。无依据不补页码。
+6. FACT_CHECK.md、REPORT.md。列校正表、待核项、数据校验结果、版本和后续独立复核清单。有整合版后复核导出文案与画面。
 
-## 可直接使用的资料
-
-- [30 镇街待办清单](antigravity-delivery/2d-hometown/town-index.json)由项目现行数据导出。列表只含标识和名称，尚未完成内容编写。
-- [现行镇街](shuyang-app/public/data/town_profiles.json)提供 townCode、geoId 与法定名称。[地理索引](shuyang-app/src/data/shuyangTownshipsGeoJson.ts)记录地理对象。按 geoId 和 id 对齐，不能用简称或拼音猜测匹配关系。
-- [地名与撤并沿革](shuyang-app/src/data/canonicalFacts.ts)、[史地资料](shuyang-app/src/data/shuyangData.ts)、[项目知识库](shuyang-app/public/data/shuyang_history_culture_kb.json)、[素材目录](shuyang-app/public/kb-media/)可用于核查线索。项目内二次转述不当作多条独立史料。
-- [2D 产品与内容方案](docs/2d/product-plan.md)说明家乡模块定位。[工作约定](AGENTS.md)和[历史口径](shuyang-app/docs/agent-harness/acceptance.md)说明核对方法。
-
-## 工作内容
-
-1. 覆盖 6 个街道、23 个镇、1 个乡。每处先写一句让本地人认出家乡的介绍，再选一件具体的地方故事。核对历史沿革、地名来历、旧称、地方特色、人物与遗迹。确实缺少资料的项保留空值并写明待查内容。
-2. 旧称、简称、古地名、同名异地与行政撤并分开记录。标明使用时期和指向范围。一对多的旧地名列出候选今地，不自动认定为一个镇。
-3. 为每个镇街分别写一份主画构想，至少说明观察位置、主体、生活细节和有待采集的参考。另提一条可采访的方言、手艺或口述选题。想象的场景明确标为艺术设计，不能伪造口述或方言录音。
-4. 盘点可识别的照片、旧地图、方志等素材。记录仓库相对路径或可公开核对的原始来源、年代、所涉地点、使用授权状态、缺口及建议补拍位置。尚未确认权利时只记检索线索。
-
-## 交付物
-
-- `towns.json` 用 UTF-8 无 BOM，顶层为含 `towns` 数组的对象。每条保留清单中的 `townCode`、`geoId`、`name`，添加 `intro`、`facts`、`oldNames`、`story`、`artBrief`、`oralTopic`、`sources`、`gaps`。每个事实或故事关联本条的来源编号。来源给出书名和卷页、公开原文网址或项目相对路径及具体条目。不得编造页码、引文或 kbId。
-- `assets.csv` 每行包含 townCode、主题、素材类型、来源或相对路径、年代、权利状态、缺口与采集建议。
-- `REPORT.md` 概述覆盖情况、来源冲突、无法确认的说法、缺失素材，以及最适合做今昔对照的地点和理由。
-
-事实注明 A（直接有据）、B（有依据的推断，写清推断部分）或 C（艺术补充）。尚无依据的说法放入待核清单，不用艺术标签包装成史实。未能获取的项目填写待核，不为追求完整率虚构内容。
-
-## 交回方式
-
-基于 `collab/antigravity-2d-hometown` 建立自己的工作分支。提交前检查 30 条身份一一匹配、无重复、公开资料可追溯、未修改指定目录之外的文件。若有推送权限，以协作分支作为合并请求的目标。若只有只读权限，直接交回上述文件和差异说明。不要向 main 提交。
+## 验收
+JSON 可解析，30 个键齐全，候选均可解析，所有事实可追溯。A 直接证据、B 推断及范围、C 艺术创作。传说显式说明。八庙归章集，周圈胡家花园归新河，塘沟小胡庄另核旧址全称。25孔沭阳闸与九孔南偏泓闸分开。严禁从坐标猜古代隶属。提交后给出 PR、提交号、文件清单、未核项。
