@@ -1,5 +1,18 @@
 # 2D「找家乡」30 镇街内容策划、史料校核与素材盘点报告
 
+## 合入校注 · 来源分级
+
+本目录供选题和核查。下文与各条 A、B、C 评级保留交付者的判断，页面采用前还需核对具体说法。190 条为各镇街的引用记录数，同一资料可跨镇重复出现。
+
+- 原稿的 11 条“政务批复”链接实际指向百科。涉及 2021 年的 8 条已换为[江苏省政府批复原文](https://www.jiangsu.gov.cn/art/2021/3/16/art_46143_9704799.html)，各自标明第四部分对应项次。
+- 2013 年的沭城、十字、七雄 3 条改引[批复转载](https://xj.zkzxpx.net/xj/zcfg/qtfg/101627000047296.html)，对照[行政区划网汇编](https://www.xzqh.org/html/show/js/34662_2.html)。转载列十字街道 17 个居委会，原定位文字写 15 个，现已修正定位。省政府公报原件待核。
+- 其余外链按媒体、网络转载、百科、资料汇编等区分。历史地名征求意见稿、地名故事、策划草图与待采口述，使用时需分别标明性质。核对了链接类别，未逐项验证每段叙述或图片权利。
+- [韩山镇政务服务网](https://shyxhsz.jszwfw.gov.cn/)列海拔 66.08 米，原报告另有 70 米说，精确数值待核。项目 SY-C-16 记载耿圩马厂遗址，不能单凭此认定存在现行行政村“马厂村”。
+
+以下为交付时的原始报告，冲突与推断供复核。
+
+---
+
 **交付范围**：仅限 `antigravity-delivery/2d-hometown/`（`towns.json`、`assets.csv`、`REPORT.md`），未修改仓库内任何正式工程代码、数据、依赖、工作流或 3D 模型。  
 **基准对齐**：严格按 `antigravity-delivery/2d-hometown/town-index.json`、`shuyang-app/src/data/shuyangTownshipsGeoJson.ts`、`shuyang-app/src/data/canonicalFacts.ts`、`shuyang-app/public/data/shuyang_history_culture_kb.json` 及 `shuyang-app/docs/agent-harness/acceptance.md` 核对；严守 A（直接有据）、B（有依据推断并明示边界）、C（艺术补充）分级与“宁缺勿造”底线。
 
