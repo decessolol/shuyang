@@ -1,0 +1,7227 @@
+{
+  "metadata": {
+    "dataset_name": "沭阳历史文化全量静态知识库（1997版《沭阳县志》全卷校勘刊误版）",
+    "region": "江苏省宿迁市沭阳县",
+    "version": "2.5.1",
+    "schema_description": "融合1997版《沭阳县志》（全书31篇168章，OCR 1062页逐卷核校）与《古今图书集成》等文献，包含行政建制沿革（timeline_divisions，含史前至先秦SY-00）、历史名人（historical_figures）、非遗与文物胜迹（cultural_heritage）、地理与水陆节点（geo_features）、考据与历史进程（debates_and_events）及船城城池专题（city_wall_ship_city）六大模块，采用“节点类型 + 多维标签轴”与双向外键关系边构建时空知识图谱。 v2.5.0 增补两模块：landmark_geodata（27 处地标的文献推定坐标、存续状态、公开配图索引）与 measurement_log（迎薰门复建形制尺寸、老城四门坐标自洽性校验）；并新增 7 处文物胜迹、1 位人物、4 条刊误。",
+    "counts": {
+      "timeline_divisions": 18,
+      "historical_figures": 13,
+      "cultural_heritage": 28,
+      "geo_features": 6,
+      "debates_and_events": 6,
+      "city_wall_ship_city_chronology": 25,
+      "city_wall_ship_city_gates": 5,
+      "errata_log": 15,
+      "landmark_geodata": 28,
+      "measurement_log": 3,
+      "primary_source_excerpts": 9
+    },
+    "merge_manifest": {
+      "merged_at": "2026-12-02",
+      "base": "shuyang_history_culture_kb_v2.4.1.json",
+      "principle": "只增不改：原有节点正文、tags、edges 原样保留；新增内容以新模块、新节点、新刊误、追加 edges 的方式挂载。",
+      "added": {
+        "landmark_geodata": {
+          "count": 27,
+          "content": "坐标（WGS84+GCJ02）、误差量级、定位方法、存续状态、文保级别、公开配图索引"
+        },
+        "measurement_log": {
+          "count": 2,
+          "content": "SY-M-01 迎薰门复建形制尺寸；SY-M-02 四门坐标自洽性校验"
+        },
+        "cultural_heritage": [
+          "SY-C-21 文峰塔遗址",
+          "SY-C-22 沭阳闸",
+          "SY-C-23 新沂河大桥",
+          "SY-C-24 沭中大礼堂",
+          "SY-C-25 吴印咸故居",
+          "SY-C-26 南湖公园崇孝园",
+          "SY-C-27 老城近现代建筑群"
+        ],
+        "historical_figures": [
+          "SY-P-13 吴印咸"
+        ],
+        "errata_log": [
+          "ERR-09 迎薰门双高口径",
+          "ERR-10 文峰塔始建年",
+          "ERR-11 文峰塔毁因",
+          "ERR-12 坐标使用边界"
+        ],
+        "media": {
+          "count": 59,
+          "detail": "13 处地标的公开网络配图，按地标分目录存放于 media/"
+        }
+      },
+      "data_lineage": {
+        "coordinates": "公开报道/文保名录/地名 + 相对方位推算；以几何关系自洽性校验（SY-M-02），未做 GNSS 实测",
+        "dimensions": "沭阳县规划办公示、江苏省自然资源厅通稿、官方正立面图",
+        "images": "360 图片搜索与政务/媒体页面公开配图，逐张人工核验，已剔除平遥/荔浦/熊岳同名「迎薰门」等误命中"
+      },
+      "known_gaps": [
+        "27 处坐标均为推定值，最高精度 250 m，最低 3 km；无一处实测",
+        "14 处已毁地标仍无任何历史影像（需民国《重修沭阳县志》影印本或档案馆藏）",
+        "沭阳闸、新沂河大桥的竣工年份与工程规模未获档案",
+        "文峰塔塔基位置、虞姬庙庙址精确点位待考古或实地踏查",
+        "天地图/高德影像校准因无 API 密钥未执行"
+      ]
+    },
+    "usage_rules": [
+      "坐标：必须带 accuracy_m 与 method，声明「未实测」；禁止作导航、边界、考古布方依据（ERR-12）。",
+      "配图：为公开网络配图，版权归原作者；仅作形制比例参考，不得断言「照片即历史原貌」。复建体照片不等于明清原构。",
+      "尺寸：SY-M-01 为 2019 年复建体数据，不可反推明代原门；原门尺度见 CITY-WALL-SHIP-CITY 双口径（ERR-08）。",
+      "新增当代条目（SY-C-24/26/27）为「历史建筑」认定，不等于文物保护单位，勿混称。",
+      "水利地标 POI 坐标（SY-L-18/19/28）精度高于文献推定点，但仍非实测；引用须注明地图 POI 来源（ERR-14/15）。",
+      "1997版县志原文摘录见 primary_source_excerpts，带 OCR 页码与书页码；OCR 误字（述阳/述河）按正字引用并保留注记。"
+    ],
+    "revision_251": {
+      "date": "2026-12-02",
+      "scope": "确认执行 P0 全部 5 项 + P1 全部 + P2 全部；并纳入查证中发现的水利地标坐标/年代/配图错误",
+      "policies": "原节点正文保持不动；勘误以改写 v2.5.0 新增节点文字、新增节点、新增 errata 与 addendum 方式实现",
+      "new_findings": [
+        "沭阳闸实位于沭城西南9公里（118.726195,34.063515），旧版误置于城北约9.7公里外",
+        "新沂河大桥 POI 坐标 118.759793,34.145867；竣工年与孔数各两说，并列",
+        "「九孔闸」是南偏泓闸俗名，非25孔的沭阳闸；S01 配图改挂并新增 SY-L-28/SY-C-28",
+        "1996 说系杜从心莅任年，1616 才是建城年；原「笔误说」改判为「年代性质混淆」",
+        "1997版县志全文未载文峰塔拆毁事，毁因一律标待考"
+      ],
+      "media_moves": [
+        "胡家花园 H02/H03 → SY-C-20 新河周圈花园",
+        "沭阳闸 S01 → SY-L-28/SY-C-28 南偏泓闸"
+      ]
+    }
+  },
+  "timeline_divisions": [
+    {
+      "id": "SY-00",
+      "dynasty": "史前至先秦（新石器时代—战国）",
+      "start_year": -5000,
+      "end_year": -222,
+      "year_display": "约公元前5000年—公元前222年",
+      "ancient_names": [
+        "东夷古聚落",
+        "中城邑（春秋鲁南境）",
+        "小营城（鲁哀公三年）"
+      ],
+      "modern_location": "今沭阳县万北、东柳、阴平、庙头、韩山、吕台等遗址群",
+      "affiliation": "夏商属徐州 / 周属青州 / 春秋末属鲁国南境 / 战国属楚国",
+      "notes": "据1997版《沭阳县志》概述、大事记及文物胜迹卷载，早在7000年前先民即在此繁衍生息，境内发现新石器时代文化遗址11处、商周文化遗址7处（涵盖青莲岗、大汶口、龙山、岳石及商周文化层）。鲁成公九年（前582年）建中城邑（今县城至庙头之间，清乾隆后因洪水冲刷难寻），鲁哀公三年（前492年）宋司马桓魋作乱筑小营城（治南3里）。",
+      "related_figure_ids": [],
+      "related_heritage_ids": [
+        "SY-C-14",
+        "SY-C-15",
+        "SY-C-16",
+        "SY-C-17"
+      ],
+      "node_type": "EraDivision",
+      "modern_townships": [
+        "万匹乡",
+        "阴平镇",
+        "庙头镇",
+        "韩山镇",
+        "桑墟镇"
+      ],
+      "tags": {
+        "era_tag": [
+          "先秦春秋战国"
+        ],
+        "space_tag": [
+          "县域全域",
+          "北部丘陵与边区"
+        ],
+        "theme_tag": [
+          "政区建制",
+          "郡县沿革"
+        ],
+        "evidence_tag": [
+          "志书明确记载",
+          "学界存在争议"
+        ],
+        "lens_tag": [
+          "考据深潜",
+          "空间寻访"
+        ]
+      },
+      "edges": [
+        {
+          "relation": "LOCATED_IN_SPACE",
+          "target": "SY-C-15"
+        },
+        {
+          "relation": "LOCATED_IN_SPACE",
+          "target": "SY-C-16"
+        },
+        {
+          "relation": "LOCATED_IN_SPACE",
+          "target": "SY-C-17"
+        },
+        {
+          "relation": "DEBATED_IN",
+          "target": "SY-E-02"
+        }
+      ]
+    },
+    {
+      "id": "SY-01",
+      "dynasty": "秦代",
+      "start_year": -221,
+      "end_year": -207,
+      "year_display": "公元前221年—公元前207年",
+      "ancient_names": [
+        "厚丘县"
+      ],
+      "modern_location": "今沭阳县城北郊一带",
+      "affiliation": "薛郡 / 郯郡 / 东海郡（史料记载有异）",
+      "notes": "秦统一六国后置厚丘县，为沭阳境内有明确行政建制之始。【刊误与版本校注】关于秦代属郡，1997版《沭阳县志》大事记（第40页）与建置沿革（第126页）作“初属薛郡，后改属郯郡”；汉高祖五年（前202年）后置东海郡，部分文献径作“秦东海郡”系沿袭汉代郡名。",
+      "related_figure_ids": [
+        "SY-P-02"
+      ],
+      "related_heritage_ids": [
+        "SY-C-03",
+        "SY-C-09",
+        "SY-C-14"
+      ],
+      "node_type": "EraDivision",
+      "modern_townships": [],
+      "tags": {
+        "era_tag": [
+          "秦汉"
+        ],
+        "space_tag": [
+          "县域全域"
+        ],
+        "theme_tag": [
+          "政区建制",
+          "郡县沿革"
+        ],
+        "evidence_tag": [
+          "志书明确记载"
+        ],
+        "lens_tag": [
+          "考据深潜"
+        ]
+      },
+      "edges": [
+        {
+          "relation": "ASSOCIATED_WITH_PERSON",
+          "target": "SY-P-02"
+        },
+        {
+          "relation": "LOCATED_IN_SPACE",
+          "target": "SY-C-03"
+        },
+        {
+          "relation": "LOCATED_IN_SPACE",
+          "target": "SY-C-09"
+        },
+        {
+          "relation": "LOCATED_IN_SPACE",
+          "target": "SY-C-14"
+        }
+      ]
+    },
+    {
+      "id": "SY-02",
+      "dynasty": "西汉",
+      "start_year": -202,
+      "end_year": 8,
+      "year_display": "公元前202年—公元8年",
+      "ancient_names": [
+        "厚丘县",
+        "建陵县",
+        "阴平县",
+        "僮县（东部）"
+      ],
+      "modern_location": "厚丘（城北）、建陵（县西北）、阴平（县北）",
+      "affiliation": "东海郡 / 临淮郡",
+      "notes": "境域分属多县；汉武帝元朔年间曾分封出厚丘、建陵、阴平等侯国。",
+      "related_figure_ids": [
+        "SY-P-02"
+      ],
+      "related_heritage_ids": [
+        "SY-C-03",
+        "SY-C-09",
+        "SY-C-14"
+      ],
+      "node_type": "EraDivision",
+      "modern_townships": [
+        "阴平镇"
+      ],
+      "tags": {
+        "era_tag": [
+          "秦汉"
+        ],
+        "space_tag": [
+          "县域全域"
+        ],
+        "theme_tag": [
+          "政区建制",
+          "郡县沿革"
+        ],
+        "evidence_tag": [
+          "志书明确记载"
+        ],
+        "lens_tag": [
+          "考据深潜"
+        ]
+      },
+      "edges": [
+        {
+          "relation": "ASSOCIATED_WITH_PERSON",
+          "target": "SY-P-02"
+        },
+        {
+          "relation": "LOCATED_IN_SPACE",
+          "target": "SY-C-03"
+        },
+        {
+          "relation": "LOCATED_IN_SPACE",
+          "target": "SY-C-09"
+        },
+        {
+          "relation": "LOCATED_IN_SPACE",
+          "target": "SY-C-14"
+        }
+      ]
+    },
+    {
+      "id": "SY-03",
+      "dynasty": "东汉",
+      "start_year": 25,
+      "end_year": 220,
+      "year_display": "公元25年—220年",
+      "ancient_names": [
+        "厚丘县",
+        "阴平县",
+        "僮县（东部）"
+      ],
+      "modern_location": "厚丘（城北）、阴平（县北）",
+      "affiliation": "东海郡 / 下邳国",
+      "notes": "建陵县并入厚丘县，东汉末年战乱导致政区省并加剧。",
+      "related_figure_ids": [],
+      "related_heritage_ids": [
+        "SY-C-14"
+      ],
+      "node_type": "EraDivision",
+      "modern_townships": [
+        "阴平镇"
+      ],
+      "tags": {
+        "era_tag": [
+          "秦汉"
+        ],
+        "space_tag": [
+          "县域全域"
+        ],
+        "theme_tag": [
+          "政区建制",
+          "郡县沿革"
+        ],
+        "evidence_tag": [
+          "志书明确记载"
+        ],
+        "lens_tag": [
+          "考据深潜"
+        ]
+      },
+      "edges": [
+        {
+          "relation": "LOCATED_IN_SPACE",
+          "target": "SY-C-14"
+        }
+      ]
+    },
+    {
+      "id": "SY-04",
+      "dynasty": "西晋",
+      "start_year": 265,
+      "end_year": 316,
+      "year_display": "公元265年—316年",
+      "ancient_names": [
+        "厚丘县",
+        "阴平县",
+        "僮县（东部）"
+      ],
+      "modern_location": "厚丘（城北）、阴平（县北）",
+      "affiliation": "徐州东海郡 / 临淮郡",
+      "notes": "基本沿袭东汉建制格局。",
+      "related_figure_ids": [],
+      "related_heritage_ids": [],
+      "node_type": "EraDivision",
+      "modern_townships": [
+        "阴平镇"
+      ],
+      "tags": {
+        "era_tag": [
+          "魏晋南北朝"
+        ],
+        "space_tag": [
+          "县域全域"
+        ],
+        "theme_tag": [
+          "政区建制",
+          "郡县沿革"
+        ],
+        "evidence_tag": [
+          "志书明确记载"
+        ],
+        "lens_tag": [
+          "考据深潜"
+        ]
+      },
+      "edges": []
+    },
+    {
+      "id": "SY-05",
+      "dynasty": "东晋南朝",
+      "start_year": 317,
+      "end_year": 577,
+      "year_display": "公元317年—577年",
+      "ancient_names": [
+        "僮阳郡",
+        "南东莞郡",
+        "沭阳郡",
+        "怀文县"
+      ],
+      "modern_location": "今沭城街道一带",
+      "affiliation": "南徐州 / 北徐州 / 东徐州",
+      "notes": "北方流民南迁导致侨置州郡极多；南朝梁天监五年（506年）置僮阳郡，后改沭阳郡（领怀文县），“沭阳”作为政区名首次出现；东魏武定七年（549年）改设怀文县。",
+      "related_figure_ids": [
+        "SY-P-06"
+      ],
+      "related_heritage_ids": [],
+      "node_type": "EraDivision",
+      "modern_townships": [
+        "沭城街道"
+      ],
+      "tags": {
+        "era_tag": [
+          "魏晋南北朝"
+        ],
+        "space_tag": [
+          "古船城与城区",
+          "沭城街道"
+        ],
+        "theme_tag": [
+          "政区建制",
+          "郡县沿革"
+        ],
+        "evidence_tag": [
+          "志书明确记载"
+        ],
+        "lens_tag": [
+          "考据深潜"
+        ]
+      },
+      "edges": [
+        {
+          "relation": "ASSOCIATED_WITH_PERSON",
+          "target": "SY-P-06"
+        }
+      ]
+    },
+    {
+      "id": "SY-06",
+      "dynasty": "北周",
+      "start_year": 578,
+      "end_year": 581,
+      "year_display": "公元578年—581年",
+      "ancient_names": [
+        "沭阳县"
+      ],
+      "modern_location": "今沭城街道",
+      "affiliation": "海州",
+      "notes": "北周建德七年（578年）改怀文县为沭阳县（因治所位于沭水之北，水北为阳而得名），县名正式定型并沿用至今。【刊误与版本校注】1997版《沭阳县志》大事记（第42页）与建置沿革（第126页）均作“北周武帝建德七年（578）”，同书治所简介·怀文故城条（第134页）误作“北周建德六年（577）”，应以正史及建置沿革“建德七年（578）”为准。",
+      "related_figure_ids": [],
+      "related_heritage_ids": [
+        "SY-C-13"
+      ],
+      "node_type": "EraDivision",
+      "modern_townships": [
+        "沭城街道"
+      ],
+      "tags": {
+        "era_tag": [
+          "魏晋南北朝",
+          "578年北周定名"
+        ],
+        "space_tag": [
+          "古船城与城区",
+          "沭城街道"
+        ],
+        "theme_tag": [
+          "政区建制",
+          "郡县沿革"
+        ],
+        "evidence_tag": [
+          "志书明确记载"
+        ],
+        "lens_tag": [
+          "考据深潜"
+        ]
+      },
+      "edges": [
+        {
+          "relation": "LOCATED_IN_SPACE",
+          "target": "SY-C-13"
+        }
+      ]
+    },
+    {
+      "id": "SY-07",
+      "dynasty": "隋代",
+      "start_year": 581,
+      "end_year": 618,
+      "year_display": "公元581年—618年",
+      "ancient_names": [
+        "沭阳县"
+      ],
+      "modern_location": "今沭城街道",
+      "affiliation": "海州（大业年间改称东海郡）",
+      "notes": "隋初废郡存州，大业三年（607年）改海州为东海郡。",
+      "related_figure_ids": [],
+      "related_heritage_ids": [],
+      "node_type": "EraDivision",
+      "modern_townships": [
+        "沭城街道"
+      ],
+      "tags": {
+        "era_tag": [
+          "隋唐五代"
+        ],
+        "space_tag": [
+          "古船城与城区",
+          "沭城街道"
+        ],
+        "theme_tag": [
+          "政区建制",
+          "郡县沿革"
+        ],
+        "evidence_tag": [
+          "志书明确记载"
+        ],
+        "lens_tag": [
+          "考据深潜"
+        ]
+      },
+      "edges": []
+    },
+    {
+      "id": "SY-08",
+      "dynasty": "唐代",
+      "start_year": 618,
+      "end_year": 907,
+      "year_display": "公元618年—907年",
+      "ancient_names": [
+        "沭阳县",
+        "厚丘县（短暂复置）"
+      ],
+      "modern_location": "今沭城街道",
+      "affiliation": "河南道海州",
+      "notes": "武德四年（621年）曾短暂析置厚丘县，武德六年即废入沭阳县，此后境域长期稳定。",
+      "related_figure_ids": [],
+      "related_heritage_ids": [],
+      "node_type": "EraDivision",
+      "modern_townships": [
+        "沭城街道"
+      ],
+      "tags": {
+        "era_tag": [
+          "隋唐五代"
+        ],
+        "space_tag": [
+          "古船城与城区",
+          "沭城街道"
+        ],
+        "theme_tag": [
+          "政区建制",
+          "郡县沿革"
+        ],
+        "evidence_tag": [
+          "志书明确记载"
+        ],
+        "lens_tag": [
+          "考据深潜"
+        ]
+      },
+      "edges": []
+    },
+    {
+      "id": "SY-09",
+      "dynasty": "北宋",
+      "start_year": 960,
+      "end_year": 1127,
+      "year_display": "公元960年—1127年",
+      "ancient_names": [
+        "沭阳县"
+      ],
+      "modern_location": "今沭城街道",
+      "affiliation": "淮南东路海州",
+      "notes": "所辖境域与现代沭阳县基本吻合；宋仁宗至和元年（1054年）科学家沈括曾任沭阳主簿并治理沭水。",
+      "related_figure_ids": [
+        "SY-P-01"
+      ],
+      "related_heritage_ids": [
+        "SY-C-10",
+        "SY-C-13"
+      ],
+      "node_type": "EraDivision",
+      "modern_townships": [
+        "沭城街道"
+      ],
+      "tags": {
+        "era_tag": [
+          "宋元",
+          "1054年沈括治水"
+        ],
+        "space_tag": [
+          "古船城与城区",
+          "沭城街道"
+        ],
+        "theme_tag": [
+          "政区建制",
+          "郡县沿革"
+        ],
+        "evidence_tag": [
+          "志书明确记载"
+        ],
+        "lens_tag": [
+          "考据深潜"
+        ]
+      },
+      "edges": [
+        {
+          "relation": "ASSOCIATED_WITH_PERSON",
+          "target": "SY-P-01"
+        },
+        {
+          "relation": "LOCATED_IN_SPACE",
+          "target": "SY-C-10"
+        },
+        {
+          "relation": "LOCATED_IN_SPACE",
+          "target": "SY-C-13"
+        }
+      ]
+    },
+    {
+      "id": "SY-10",
+      "dynasty": "金代（南宋同期）",
+      "start_year": 1128,
+      "end_year": 1234,
+      "year_display": "公元1128年—1234年",
+      "ancient_names": [
+        "沭阳县"
+      ],
+      "modern_location": "今沭城街道",
+      "affiliation": "山东东路海州",
+      "notes": "南宋建炎后沦为宋金拉锯战区，政权数度易手；金天德年间定属山东东路海州。【刊误与版本校注】1997版《沭阳县志》大事记（第43页）建炎三年（1129年）金兵南下占领沭阳，前期入库所标“1128年”系黄河夺淮及宋室南渡整体时间起点，具体金军攻占沭阳在建炎三年（1129年）。",
+      "related_figure_ids": [],
+      "related_heritage_ids": [
+        "SY-C-05",
+        "SY-C-14"
+      ],
+      "node_type": "EraDivision",
+      "modern_townships": [
+        "沭城街道"
+      ],
+      "tags": {
+        "era_tag": [
+          "宋元",
+          "1128年黄河夺淮"
+        ],
+        "space_tag": [
+          "古船城与城区",
+          "沭城街道"
+        ],
+        "theme_tag": [
+          "政区建制",
+          "郡县沿革"
+        ],
+        "evidence_tag": [
+          "志书明确记载"
+        ],
+        "lens_tag": [
+          "考据深潜"
+        ]
+      },
+      "edges": [
+        {
+          "relation": "LOCATED_IN_SPACE",
+          "target": "SY-C-05"
+        },
+        {
+          "relation": "LOCATED_IN_SPACE",
+          "target": "SY-C-14"
+        }
+      ]
+    },
+    {
+      "id": "SY-11",
+      "dynasty": "元代",
+      "start_year": 1271,
+      "end_year": 1368,
+      "year_display": "公元1271年—1368年",
+      "ancient_names": [
+        "沭阳县"
+      ],
+      "modern_location": "今沭城街道",
+      "affiliation": "河南江北行省淮安路海宁州",
+      "notes": "改海州为海宁州，降为散州隶属淮安路。",
+      "related_figure_ids": [],
+      "related_heritage_ids": [
+        "SY-C-05"
+      ],
+      "node_type": "EraDivision",
+      "modern_townships": [
+        "沭城街道"
+      ],
+      "tags": {
+        "era_tag": [
+          "宋元"
+        ],
+        "space_tag": [
+          "古船城与城区",
+          "沭城街道"
+        ],
+        "theme_tag": [
+          "政区建制",
+          "郡县沿革"
+        ],
+        "evidence_tag": [
+          "志书明确记载"
+        ],
+        "lens_tag": [
+          "考据深潜"
+        ]
+      },
+      "edges": [
+        {
+          "relation": "LOCATED_IN_SPACE",
+          "target": "SY-C-05"
+        }
+      ]
+    },
+    {
+      "id": "SY-12",
+      "dynasty": "明代",
+      "start_year": 1368,
+      "end_year": 1644,
+      "year_display": "公元1368年—1644年",
+      "ancient_names": [
+        "沭阳县"
+      ],
+      "modern_location": "今沭城街道",
+      "affiliation": "南直隶淮安府海州",
+      "notes": "明初废海宁州复称海州，形成“淮安府—海州—沭阳县”三级管辖体制。",
+      "related_figure_ids": [
+        "SY-P-04"
+      ],
+      "related_heritage_ids": [
+        "SY-C-02",
+        "SY-C-04",
+        "SY-C-05",
+        "SY-C-07",
+        "SY-C-11",
+        "SY-C-12",
+        "SY-C-13"
+      ],
+      "node_type": "EraDivision",
+      "modern_townships": [
+        "沭城街道"
+      ],
+      "tags": {
+        "era_tag": [
+          "明代"
+        ],
+        "space_tag": [
+          "古船城与城区",
+          "沭城街道"
+        ],
+        "theme_tag": [
+          "政区建制",
+          "郡县沿革"
+        ],
+        "evidence_tag": [
+          "志书明确记载"
+        ],
+        "lens_tag": [
+          "考据深潜"
+        ]
+      },
+      "edges": [
+        {
+          "relation": "ASSOCIATED_WITH_PERSON",
+          "target": "SY-P-04"
+        },
+        {
+          "relation": "LOCATED_IN_SPACE",
+          "target": "SY-C-02"
+        },
+        {
+          "relation": "LOCATED_IN_SPACE",
+          "target": "SY-C-04"
+        },
+        {
+          "relation": "LOCATED_IN_SPACE",
+          "target": "SY-C-05"
+        },
+        {
+          "relation": "LOCATED_IN_SPACE",
+          "target": "SY-C-07"
+        },
+        {
+          "relation": "LOCATED_IN_SPACE",
+          "target": "SY-C-11"
+        },
+        {
+          "relation": "LOCATED_IN_SPACE",
+          "target": "SY-C-12"
+        },
+        {
+          "relation": "LOCATED_IN_SPACE",
+          "target": "SY-C-13"
+        }
+      ]
+    },
+    {
+      "id": "SY-13",
+      "dynasty": "清代",
+      "start_year": 1644,
+      "end_year": 1911,
+      "year_display": "公元1644年—1911年",
+      "ancient_names": [
+        "沭阳县"
+      ],
+      "modern_location": "今沭城街道",
+      "affiliation": "江苏省海州直隶州",
+      "notes": "清初沿袭明制属淮安府海州；雍正二年（1724年）海州升为直隶州，脱离淮安府直隶于江苏省。【刊误与版本校注】1997版《沭阳县志》建置沿革（第127页）作“雍正二年（1724）改属海州府（直隶州）”，而同书大事记（第49页）误刊为“雍正二年（1724）沭阳划归淮安府”，系编纂笔误，已予刊正。",
+      "related_figure_ids": [
+        "SY-P-03",
+        "SY-P-05",
+        "SY-P-07"
+      ],
+      "related_heritage_ids": [
+        "SY-C-01",
+        "SY-C-02",
+        "SY-C-04",
+        "SY-C-05",
+        "SY-C-06",
+        "SY-C-07",
+        "SY-C-08",
+        "SY-C-11",
+        "SY-C-13"
+      ],
+      "node_type": "EraDivision",
+      "modern_townships": [
+        "沭城街道"
+      ],
+      "tags": {
+        "era_tag": [
+          "清代",
+          "1724年海州升直隶州"
+        ],
+        "space_tag": [
+          "古船城与城区",
+          "沭城街道"
+        ],
+        "theme_tag": [
+          "政区建制",
+          "郡县沿革",
+          "府州直隶"
+        ],
+        "evidence_tag": [
+          "志书明确记载"
+        ],
+        "lens_tag": [
+          "考据深潜"
+        ]
+      },
+      "edges": [
+        {
+          "relation": "ASSOCIATED_WITH_PERSON",
+          "target": "SY-P-03"
+        },
+        {
+          "relation": "ASSOCIATED_WITH_PERSON",
+          "target": "SY-P-05"
+        },
+        {
+          "relation": "ASSOCIATED_WITH_PERSON",
+          "target": "SY-P-07"
+        },
+        {
+          "relation": "LOCATED_IN_SPACE",
+          "target": "SY-C-01"
+        },
+        {
+          "relation": "LOCATED_IN_SPACE",
+          "target": "SY-C-02"
+        },
+        {
+          "relation": "LOCATED_IN_SPACE",
+          "target": "SY-C-04"
+        },
+        {
+          "relation": "LOCATED_IN_SPACE",
+          "target": "SY-C-05"
+        },
+        {
+          "relation": "LOCATED_IN_SPACE",
+          "target": "SY-C-06"
+        },
+        {
+          "relation": "LOCATED_IN_SPACE",
+          "target": "SY-C-07"
+        },
+        {
+          "relation": "LOCATED_IN_SPACE",
+          "target": "SY-C-08"
+        },
+        {
+          "relation": "LOCATED_IN_SPACE",
+          "target": "SY-C-11"
+        },
+        {
+          "relation": "LOCATED_IN_SPACE",
+          "target": "SY-C-13"
+        }
+      ]
+    },
+    {
+      "id": "SY-14",
+      "dynasty": "民国前期",
+      "start_year": 1912,
+      "end_year": 1932,
+      "year_display": "1912年—1932年",
+      "ancient_names": [
+        "沭阳县"
+      ],
+      "modern_location": "今沭城街道",
+      "affiliation": "江苏省 / 江苏省徐海道（1914-1927）",
+      "notes": "1912年废府州制直属江苏省；1914年设徐海道；1927年国民政府定都南京后废道复直属省。",
+      "related_figure_ids": [],
+      "related_heritage_ids": [
+        "SY-C-01",
+        "SY-C-02",
+        "SY-C-08"
+      ],
+      "node_type": "EraDivision",
+      "modern_townships": [
+        "沭城街道"
+      ],
+      "tags": {
+        "era_tag": [
+          "民国时期"
+        ],
+        "space_tag": [
+          "古船城与城区",
+          "沭城街道"
+        ],
+        "theme_tag": [
+          "政区建制",
+          "郡县沿革"
+        ],
+        "evidence_tag": [
+          "志书明确记载"
+        ],
+        "lens_tag": [
+          "考据深潜"
+        ]
+      },
+      "edges": [
+        {
+          "relation": "LOCATED_IN_SPACE",
+          "target": "SY-C-01"
+        },
+        {
+          "relation": "LOCATED_IN_SPACE",
+          "target": "SY-C-02"
+        },
+        {
+          "relation": "LOCATED_IN_SPACE",
+          "target": "SY-C-08"
+        }
+      ]
+    },
+    {
+      "id": "SY-15",
+      "dynasty": "民国后期（抗战及解放战争时期）",
+      "start_year": 1933,
+      "end_year": 1949,
+      "year_display": "1933年—1949年",
+      "ancient_names": [
+        "沭阳县",
+        "潼阳县（边区政权）",
+        "宿沭县（边区政权）"
+      ],
+      "modern_location": "今沭城街道、潼阳镇一带",
+      "affiliation": "江苏省第八行政督察区 / 淮海区 / 盐阜区",
+      "notes": "1933年起属江苏省第八行政督察区；战时国共政权并存，中共淮海区于1942—1949年间曾析沭阳北部与东海南部置潼阳县。",
+      "related_figure_ids": [],
+      "related_heritage_ids": [
+        "SY-C-01",
+        "SY-C-08"
+      ],
+      "node_type": "EraDivision",
+      "modern_townships": [
+        "沭城街道",
+        "潼阳镇"
+      ],
+      "tags": {
+        "era_tag": [
+          "民国时期"
+        ],
+        "space_tag": [
+          "古船城与城区",
+          "沭城街道"
+        ],
+        "theme_tag": [
+          "政区建制",
+          "郡县沿革"
+        ],
+        "evidence_tag": [
+          "志书明确记载"
+        ],
+        "lens_tag": [
+          "考据深潜"
+        ]
+      },
+      "edges": [
+        {
+          "relation": "LOCATED_IN_SPACE",
+          "target": "SY-C-01"
+        },
+        {
+          "relation": "LOCATED_IN_SPACE",
+          "target": "SY-C-08"
+        }
+      ]
+    },
+    {
+      "id": "SY-16",
+      "dynasty": "中华人民共和国（淮阴管辖期）",
+      "start_year": 1949,
+      "end_year": 1996,
+      "year_display": "1949年—1996年7月",
+      "ancient_names": [
+        "沭阳县"
+      ],
+      "modern_location": "今沭城街道",
+      "affiliation": "苏北行署区淮阴专区 -> 江苏省淮阴专区 -> 淮阴地区 -> 地级淮阴市",
+      "notes": "1949年属苏北行署区淮阴专区；1953年江苏省恢复建制后属淮阴专区；1983年实行市管县体制，属地级淮阴市。",
+      "related_figure_ids": [],
+      "related_heritage_ids": [
+        "SY-C-01",
+        "SY-C-02",
+        "SY-C-05",
+        "SY-C-08"
+      ],
+      "node_type": "EraDivision",
+      "modern_townships": [
+        "沭城街道"
+      ],
+      "tags": {
+        "era_tag": [
+          "当代（1949至今）"
+        ],
+        "space_tag": [
+          "古船城与城区",
+          "沭城街道"
+        ],
+        "theme_tag": [
+          "政区建制",
+          "郡县沿革"
+        ],
+        "evidence_tag": [
+          "志书明确记载"
+        ],
+        "lens_tag": [
+          "考据深潜"
+        ]
+      },
+      "edges": [
+        {
+          "relation": "LOCATED_IN_SPACE",
+          "target": "SY-C-01"
+        },
+        {
+          "relation": "LOCATED_IN_SPACE",
+          "target": "SY-C-02"
+        },
+        {
+          "relation": "LOCATED_IN_SPACE",
+          "target": "SY-C-05"
+        },
+        {
+          "relation": "LOCATED_IN_SPACE",
+          "target": "SY-C-08"
+        }
+      ]
+    },
+    {
+      "id": "SY-17",
+      "dynasty": "中华人民共和国（宿迁管辖期）",
+      "start_year": 1996,
+      "end_year": null,
+      "year_display": "1996年7月—至今",
+      "ancient_names": [
+        "沭阳县"
+      ],
+      "modern_location": "今沭城街道",
+      "affiliation": "江苏省宿迁市",
+      "notes": "1996年7月19日经国务院批准设立地级宿迁市，原属淮阴市的沭阳县划归宿迁市代管至今。",
+      "related_figure_ids": [],
+      "related_heritage_ids": [
+        "SY-C-01",
+        "SY-C-02",
+        "SY-C-03",
+        "SY-C-04",
+        "SY-C-05",
+        "SY-C-06",
+        "SY-C-07",
+        "SY-C-08",
+        "SY-C-09",
+        "SY-C-10",
+        "SY-C-11",
+        "SY-C-12",
+        "SY-C-13",
+        "SY-C-14"
+      ],
+      "node_type": "EraDivision",
+      "modern_townships": [
+        "沭城街道"
+      ],
+      "tags": {
+        "era_tag": [
+          "当代（1949至今）",
+          "1996年划归宿迁"
+        ],
+        "space_tag": [
+          "古船城与城区",
+          "沭城街道"
+        ],
+        "theme_tag": [
+          "政区建制",
+          "郡县沿革"
+        ],
+        "evidence_tag": [
+          "志书明确记载"
+        ],
+        "lens_tag": [
+          "考据深潜"
+        ]
+      },
+      "edges": [
+        {
+          "relation": "LOCATED_IN_SPACE",
+          "target": "SY-C-01"
+        },
+        {
+          "relation": "LOCATED_IN_SPACE",
+          "target": "SY-C-02"
+        },
+        {
+          "relation": "LOCATED_IN_SPACE",
+          "target": "SY-C-03"
+        },
+        {
+          "relation": "LOCATED_IN_SPACE",
+          "target": "SY-C-04"
+        },
+        {
+          "relation": "LOCATED_IN_SPACE",
+          "target": "SY-C-05"
+        },
+        {
+          "relation": "LOCATED_IN_SPACE",
+          "target": "SY-C-06"
+        },
+        {
+          "relation": "LOCATED_IN_SPACE",
+          "target": "SY-C-07"
+        },
+        {
+          "relation": "LOCATED_IN_SPACE",
+          "target": "SY-C-08"
+        },
+        {
+          "relation": "LOCATED_IN_SPACE",
+          "target": "SY-C-09"
+        },
+        {
+          "relation": "LOCATED_IN_SPACE",
+          "target": "SY-C-10"
+        },
+        {
+          "relation": "LOCATED_IN_SPACE",
+          "target": "SY-C-11"
+        },
+        {
+          "relation": "LOCATED_IN_SPACE",
+          "target": "SY-C-12"
+        },
+        {
+          "relation": "LOCATED_IN_SPACE",
+          "target": "SY-C-13"
+        },
+        {
+          "relation": "LOCATED_IN_SPACE",
+          "target": "SY-C-14"
+        }
+      ]
+    }
+  ],
+  "historical_figures": [
+    {
+      "id": "SY-P-01",
+      "influence_rank": 1,
+      "influence_tier": "第一梯队：全国性历史文化/科技巨擘",
+      "era_ids": [
+        "SY-09"
+      ],
+      "name": "沈括（主政沭阳）",
+      "courtesy_name": "存中（号梦溪丈人）",
+      "era": "北宋仁宗年间",
+      "birth_death": "1031年—1095年",
+      "category": "科学家 / 政治家 / 治水名臣",
+      "native_place": "浙江钱塘人（北宋皇祐六年/至和元年，即1054年出任沭阳主簿，为其仕途起点）",
+      "key_achievements": [
+        "中国古代最伟大的综合性科学家之一，《梦溪笔谈》作者",
+        "24岁初任沭阳主簿时亲自踏勘地势、疏浚沭水河道、修筑防洪堤坝，成功平息水患"
+      ],
+      "cultural_legacy": "沭阳基层治水实践为其日后在《梦溪笔谈》中记载地形测绘与水利工程积累了第一手经验，当地留有“千年八庙沈括遗存”的治水口碑。 【刊误与版本校注】1054年三月宋仁宗改元，故1997版《沭阳县志》大事记（第43页）作“皇佑（祐）六年（1054）”，人物卷作“至和元年（1054）”，实为同年改元。",
+      "related_heritage_ids": [
+        "SY-C-10"
+      ],
+      "tags": {
+        "era_tag": [
+          "宋元",
+          "1054年沈括治水"
+        ],
+        "space_tag": [
+          "县域全域"
+        ],
+        "theme_tag": [
+          "人物事功",
+          "治水工程"
+        ],
+        "evidence_tag": [
+          "志书明确记载"
+        ],
+        "lens_tag": [
+          "考据深潜",
+          "风物初识"
+        ]
+      },
+      "node_type": "Person",
+      "edges": [
+        {
+          "relation": "BELONGS_TO_ERA",
+          "target": "SY-09"
+        },
+        {
+          "relation": "ASSOCIATED_WITH_PERSON",
+          "target": "SY-C-10"
+        }
+      ]
+    },
+    {
+      "id": "SY-P-02",
+      "influence_rank": 2,
+      "influence_tier": "第一梯队：全国性历史文化/科技巨擘",
+      "era_ids": [
+        "SY-01",
+        "SY-02"
+      ],
+      "name": "虞姬",
+      "courtesy_name": null,
+      "era": "秦末汉初",
+      "birth_death": "？—公元前202年",
+      "category": "历史传奇人物",
+      "native_place": "今沭阳县颜集镇一带（古称下相/厚丘境域）",
+      "key_achievements": [
+        "西楚霸王项羽爱妾，随项羽征战南北",
+        "垓下之围时拔剑起舞、唱和《和垓下歌》后自刎殉情，留下“霸王别姬”千古绝唱"
+      ],
+      "cultural_legacy": "颜集镇至今留存虞姬沟、霸王桥、九龙口等遗迹与民间传说，“虞姬故里”成为沭阳最核心的人文名片。",
+      "related_heritage_ids": [
+        "SY-C-03",
+        "SY-C-09"
+      ],
+      "tags": {
+        "era_tag": [
+          "秦汉"
+        ],
+        "space_tag": [
+          "县域全域"
+        ],
+        "theme_tag": [
+          "人物事功"
+        ],
+        "evidence_tag": [
+          "志书明确记载"
+        ],
+        "lens_tag": [
+          "考据深潜",
+          "风物初识"
+        ]
+      },
+      "node_type": "Person",
+      "edges": [
+        {
+          "relation": "BELONGS_TO_ERA",
+          "target": "SY-01"
+        },
+        {
+          "relation": "BELONGS_TO_ERA",
+          "target": "SY-02"
+        },
+        {
+          "relation": "ASSOCIATED_WITH_PERSON",
+          "target": "SY-C-03"
+        },
+        {
+          "relation": "ASSOCIATED_WITH_PERSON",
+          "target": "SY-C-09"
+        }
+      ]
+    },
+    {
+      "id": "SY-P-03",
+      "influence_rank": 3,
+      "influence_tier": "第一梯队：全国性历史文化/科技巨擘",
+      "era_ids": [
+        "SY-13"
+      ],
+      "name": "袁枚（主政及寓居）",
+      "courtesy_name": "子才（号随园老人）",
+      "era": "清代乾隆年间",
+      "birth_death": "1716年—1797年",
+      "category": "文学巨匠 / 清代循吏",
+      "native_place": "浙江钱塘人（乾隆七年至九年任沭阳知县）",
+      "key_achievements": [
+        "清代文坛“乾隆三大家”之一，性灵派诗学领袖，《随园诗话》作者",
+        "主政沭阳期间兴修水利、秉公理案、赈济灾荒，离任39年后重访写下《重到沭阳图记》"
+      ],
+      "cultural_legacy": "在旧县衙手植紫藤（尊称“袁公藤”），留下“白发老妪持鸡卵相赠”的千古官民佳话。",
+      "related_heritage_ids": [
+        "SY-C-05",
+        "SY-C-11"
+      ],
+      "tags": {
+        "era_tag": [
+          "清代",
+          "1724年海州升直隶州"
+        ],
+        "space_tag": [
+          "县域全域"
+        ],
+        "theme_tag": [
+          "人物事功"
+        ],
+        "evidence_tag": [
+          "志书明确记载"
+        ],
+        "lens_tag": [
+          "考据深潜",
+          "风物初识"
+        ]
+      },
+      "node_type": "Person",
+      "edges": [
+        {
+          "relation": "BELONGS_TO_ERA",
+          "target": "SY-13"
+        },
+        {
+          "relation": "ASSOCIATED_WITH_PERSON",
+          "target": "SY-C-05"
+        },
+        {
+          "relation": "ASSOCIATED_WITH_PERSON",
+          "target": "SY-C-11"
+        }
+      ]
+    },
+    {
+      "id": "SY-P-04",
+      "influence_rank": 4,
+      "influence_tier": "第二梯队：沭阳本土走出的国家栋梁与封疆大吏",
+      "era_ids": [
+        "SY-12"
+      ],
+      "name": "胡琏",
+      "courtesy_name": "重器（号南津）",
+      "era": "明代正德至嘉靖年间",
+      "birth_death": "约1468年—1542年",
+      "category": "抗葡民族英雄 / 火炮改良先驱",
+      "native_place": "沭阳县新河人（弘治十八年/1505年进士）",
+      "key_achievements": [
+        "任闽广兵备道期间在屯门、西草湾等地多次击退葡萄牙殖民舰队，捍卫东南海疆",
+        "主持对缴获的西方“佛郎机”后装滑膛炮进行拆解仿制与工艺改良，推动明军火器升级"
+      ],
+      "cultural_legacy": "中国古代早期抗击西方殖民侵略的民族英雄与火器革新先驱，新河镇留有胡琏墓及家族遗存。 另据1997版《沭阳县志》第319页载，明嘉靖年间胡琏于新河乡周圈栽树种花、雇用花工造型，奠定周圈花园与新河花木产业源头。",
+      "related_heritage_ids": [
+        "SY-C-12",
+        "SY-C-20"
+      ],
+      "tags": {
+        "era_tag": [
+          "明代"
+        ],
+        "space_tag": [
+          "县域全域"
+        ],
+        "theme_tag": [
+          "人物事功"
+        ],
+        "evidence_tag": [
+          "志书明确记载"
+        ],
+        "lens_tag": [
+          "考据深潜",
+          "风物初识"
+        ]
+      },
+      "node_type": "Person",
+      "edges": [
+        {
+          "relation": "BELONGS_TO_ERA",
+          "target": "SY-12"
+        },
+        {
+          "relation": "ASSOCIATED_WITH_PERSON",
+          "target": "SY-C-12"
+        },
+        {
+          "relation": "ASSOCIATED_WITH_PERSON",
+          "target": "SY-C-20"
+        }
+      ]
+    },
+    {
+      "id": "SY-P-05",
+      "influence_rank": 5,
+      "influence_tier": "第二梯队：沭阳本土走出的国家栋梁与封疆大吏",
+      "era_ids": [
+        "SY-13"
+      ],
+      "name": "吴棠",
+      "courtesy_name": "仲宣",
+      "era": "清代咸丰至同治年间",
+      "birth_death": "1813年—1876年",
+      "category": "清代一品封疆大吏 / 兴学先贤",
+      "native_place": "今沭阳县北丁集镇人（原籍安徽盱眙，迁居沭阳）",
+      "key_achievements": [
+        "历任清河知县、漕运总督、江苏巡抚、闽浙总督、四川总督，官至一品",
+        "任内整顿盐茶税政、兴修都江堰水利，并多次捐俸重修沭阳文庙、扩建厚丘书院"
+      ],
+      "cultural_legacy": "清代沭阳籍官员中官位最高、声望最著的代表，清廷曾敕建“吴公祠”与功德牌坊。",
+      "related_heritage_ids": [
+        "SY-C-13"
+      ],
+      "tags": {
+        "era_tag": [
+          "清代",
+          "1724年海州升直隶州"
+        ],
+        "space_tag": [
+          "县域全域"
+        ],
+        "theme_tag": [
+          "人物事功"
+        ],
+        "evidence_tag": [
+          "志书明确记载"
+        ],
+        "lens_tag": [
+          "考据深潜",
+          "风物初识"
+        ]
+      },
+      "node_type": "Person",
+      "edges": [
+        {
+          "relation": "BELONGS_TO_ERA",
+          "target": "SY-13"
+        },
+        {
+          "relation": "ASSOCIATED_WITH_PERSON",
+          "target": "SY-C-13"
+        }
+      ]
+    },
+    {
+      "id": "SY-P-06",
+      "influence_rank": 6,
+      "influence_tier": "第三梯队：影响区域文脉与园林艺术的文士名家",
+      "era_ids": [
+        "SY-05"
+      ],
+      "name": "鲍照",
+      "courtesy_name": "明远",
+      "era": "南朝宋元嘉年间",
+      "birth_death": "约414年—466年",
+      "category": "文学家（元嘉三大家之一）",
+      "native_place": "东海郡人（南北朝时沭阳属东海/僮阳境域，曾往来怀文一带）",
+      "key_achievements": [
+        "与谢灵运、颜延之并称“元嘉三大家”，尤擅乐府诗，著有《拟行路难》等名篇",
+        "其俊逸豪放的诗风对唐代李白、杜甫、岑参产生过深远影响"
+      ],
+      "cultural_legacy": "东海与沭水流域苍茫壮阔的平原地理风貌融入其诗赋，奠定了早期淮海文学的雄浑基调。",
+      "related_heritage_ids": [],
+      "tags": {
+        "era_tag": [
+          "魏晋南北朝"
+        ],
+        "space_tag": [
+          "县域全域"
+        ],
+        "theme_tag": [
+          "人物事功"
+        ],
+        "evidence_tag": [
+          "志书明确记载"
+        ],
+        "lens_tag": [
+          "考据深潜",
+          "风物初识"
+        ]
+      },
+      "node_type": "Person",
+      "edges": [
+        {
+          "relation": "BELONGS_TO_ERA",
+          "target": "SY-05"
+        }
+      ]
+    },
+    {
+      "id": "SY-P-07",
+      "influence_rank": 7,
+      "influence_tier": "第三梯队：影响区域文脉与园林艺术的文士名家",
+      "era_ids": [
+        "SY-13"
+      ],
+      "name": "新河胡氏造园先贤（胡琏、胡简敬一脉；附纠「塘沟胡简斋」误传）",
+      "courtesy_name": null,
+      "era": "明嘉靖至清康熙年间",
+      "birth_death": "明中期至清初",
+      "category": "乡贤造园家 / 花木先驱",
+      "native_place": "沭阳县新河镇周圈村、山荡村一带",
+      "key_achievements": [
+        "明嘉靖进士胡琏于新河周圈栽树种花，始建胡家花园（淮海第一园）",
+        "清顺治进士、康熙《沭阳县志》总纂胡简敬于康熙初年扩建周圈花园，奠定沭阳花木之乡根基"
+      ],
+      "cultural_legacy": "明嘉靖进士胡琏于新河周圈栽树种花始建胡家花园，清顺治进士、康熙《沭阳县志》总纂胡简敬续建扩园，奠定沭阳花木之乡根基。【刊误校注】早期网文误将胡简敬作「胡简斋」并误归塘沟镇，实均属新河镇胡氏一脉（见 ERR-07）。",
+      "related_heritage_ids": [
+        "SY-C-08",
+        "SY-C-20"
+      ],
+      "tags": {
+        "era_tag": [
+          "明代",
+          "清代"
+        ],
+        "space_tag": [
+          "新河镇"
+        ],
+        "theme_tag": [
+          "人物事功",
+          "古典园林"
+        ],
+        "evidence_tag": [
+          "志书明确记载"
+        ],
+        "lens_tag": [
+          "考据深潜",
+          "风物初识"
+        ]
+      },
+      "node_type": "Person",
+      "edges": [
+        {
+          "relation": "BELONGS_TO_ERA",
+          "target": "SY-13"
+        },
+        {
+          "relation": "ASSOCIATED_WITH_PERSON",
+          "target": "SY-C-08"
+        }
+      ]
+    },
+    {
+      "id": "SY-P-08",
+      "influence_rank": 8,
+      "influence_tier": "第二梯队：沭阳本土走出的国家栋梁与封疆大吏",
+      "era_ids": [
+        "SY-05"
+      ],
+      "name": "赵伦之、赵伯符（及孝穆皇后赵安）",
+      "courtesy_name": "赵伯符字润远",
+      "era": "东晋至南朝宋",
+      "birth_death": "赵安（？—363）、赵伦之（？—428）",
+      "category": "开国元勋 / 皇室外戚与将领",
+      "native_place": "沭阳县西人（赵安嫁彭城刘翘生宋武帝刘裕，追尊孝穆皇后）",
+      "key_achievements": [
+        "赵伦之随外甥刘裕起兵北伐有功，南朝宋建国后封霄城县侯，官至领军将军、光禄大夫，谥元侯",
+        "赵伦之之子赵伯符袭爵，历任徐州、兖州刺史及领军将军、丹阳尹"
+      ],
+      "cultural_legacy": "据1997版《沭阳县志》人物传（第910—911页）及万历志序“元侯之勋烈”，赵氏外戚集团是南北朝时期沭阳籍影响全国政局的最高门第。",
+      "related_heritage_ids": [],
+      "tags": {
+        "era_tag": [
+          "魏晋南北朝"
+        ],
+        "space_tag": [
+          "县域全域"
+        ],
+        "theme_tag": [
+          "人物事功"
+        ],
+        "evidence_tag": [
+          "志书明确记载"
+        ],
+        "lens_tag": [
+          "考据深潜"
+        ]
+      },
+      "node_type": "Person",
+      "edges": [
+        {
+          "relation": "BELONGS_TO_ERA",
+          "target": "SY-05"
+        }
+      ]
+    },
+    {
+      "id": "SY-P-09",
+      "influence_rank": 9,
+      "influence_tier": "第三梯队：影响区域文脉与园林艺术的文士名家",
+      "era_ids": [
+        "SY-07"
+      ],
+      "name": "由吾道荣",
+      "courtesy_name": null,
+      "era": "北齐至隋开皇年间",
+      "birth_death": "卒年85岁",
+      "category": "高道 / 方技名士",
+      "native_place": "沭阳人（早年隐居张仓山由吾洞及琅琊山修炼）",
+      "key_achievements": [
+        "精研道术与方技，隋文帝开皇初年备礼征用，授谏议大夫",
+        "随晋王杨广平陈有功，封沭阳公，辞官归隐故里"
+      ],
+      "cultural_legacy": "据1997版《沭阳县志》宗教卷（第853页）及人物传（第911页），张仓山（今属新沂）留有由吾洞遗迹，为隋代受封“沭阳公”的本土代表人物。",
+      "related_heritage_ids": [
+        "SY-C-18"
+      ],
+      "tags": {
+        "era_tag": [
+          "隋唐五代"
+        ],
+        "space_tag": [
+          "县域全域",
+          "北部丘陵与边区"
+        ],
+        "theme_tag": [
+          "人物事功"
+        ],
+        "evidence_tag": [
+          "志书明确记载"
+        ],
+        "lens_tag": [
+          "考据深潜"
+        ]
+      },
+      "node_type": "Person",
+      "edges": [
+        {
+          "relation": "BELONGS_TO_ERA",
+          "target": "SY-07"
+        },
+        {
+          "relation": "ASSOCIATED_WITH_PERSON",
+          "target": "SY-C-18"
+        }
+      ]
+    },
+    {
+      "id": "SY-P-10",
+      "influence_rank": 10,
+      "influence_tier": "第三梯队：影响区域文脉与园林艺术的文士名家",
+      "era_ids": [
+        "SY-12"
+      ],
+      "name": "郁游",
+      "courtesy_name": null,
+      "era": "明洪武至永乐年间",
+      "birth_death": "明初",
+      "category": "名臣 / 明代沭阳首名进士",
+      "native_place": "沭阳人（明洪武三十年/1397年进士）",
+      "key_achievements": [
+        "明开国以来沭阳首位进士，永乐年间授给事中，升任鸿胪寺少卿",
+        "办事干练严密，被誉为“警敏有吏才”，敢于匡正弊端，深得明成祖信任"
+      ],
+      "cultural_legacy": "据1997版《沭阳县志》人物传（第911页），开明代沭阳科举及第风气之先。",
+      "related_heritage_ids": [
+        "SY-C-19"
+      ],
+      "tags": {
+        "era_tag": [
+          "明代"
+        ],
+        "space_tag": [
+          "古船城与城区",
+          "沭城街道"
+        ],
+        "theme_tag": [
+          "人物事功",
+          "书院文脉"
+        ],
+        "evidence_tag": [
+          "志书明确记载"
+        ],
+        "lens_tag": [
+          "考据深潜"
+        ]
+      },
+      "node_type": "Person",
+      "edges": [
+        {
+          "relation": "BELONGS_TO_ERA",
+          "target": "SY-12"
+        },
+        {
+          "relation": "ASSOCIATED_WITH_PERSON",
+          "target": "SY-C-19"
+        }
+      ]
+    },
+    {
+      "id": "SY-P-11",
+      "influence_rank": 11,
+      "influence_tier": "第三梯队：影响区域文脉与园林艺术的文士名家",
+      "era_ids": [
+        "SY-13"
+      ],
+      "name": "胡简敬",
+      "courtesy_name": "又弓",
+      "era": "清顺治至康熙年间",
+      "birth_death": "清初",
+      "category": "方志总纂 / 翰林院侍读",
+      "native_place": "沭阳县新河山荡村人（清顺治年间进士）",
+      "key_achievements": [
+        "官至翰林院侍读，丁忧在家期间与知县张奇抱共修康熙十三年（1674）《沭阳县志》（现存最早县志）并任总纂",
+        "在周集建庄园（小胡庄），并在新河老家故居广植花木、捐助重修儒学并撰碑记"
+      ],
+      "cultural_legacy": "据1997版《沭阳县志》大事记（第48页）、林牧副渔（第319页）及文物胜迹（第791、793页），既奠定沭阳方志学根基，其周集庄园“小胡庄”亦成为抗战时期中共淮海区党委与军分区驻地。",
+      "related_heritage_ids": [
+        "SY-C-19",
+        "SY-C-20"
+      ],
+      "tags": {
+        "era_tag": [
+          "清代",
+          "民国时期"
+        ],
+        "space_tag": [
+          "县域全域"
+        ],
+        "theme_tag": [
+          "人物事功",
+          "书院文脉",
+          "花木与电商"
+        ],
+        "evidence_tag": [
+          "志书明确记载"
+        ],
+        "lens_tag": [
+          "考据深潜",
+          "空间寻访"
+        ]
+      },
+      "node_type": "Person",
+      "edges": [
+        {
+          "relation": "BELONGS_TO_ERA",
+          "target": "SY-13"
+        },
+        {
+          "relation": "ASSOCIATED_WITH_PERSON",
+          "target": "SY-C-19"
+        },
+        {
+          "relation": "ASSOCIATED_WITH_PERSON",
+          "target": "SY-C-20"
+        }
+      ]
+    },
+    {
+      "id": "SY-P-12",
+      "influence_rank": 12,
+      "influence_tier": "第三梯队：影响区域文脉与园林艺术的文士名家",
+      "era_ids": [
+        "SY-13"
+      ],
+      "name": "吴甸华、徐璈（OCR误作徐磅）、王钦霖、徐子容（清代文史书画群贤）",
+      "courtesy_name": "吴甸华字南畇；徐璈字映华号积村（亦作梓村）；王钦霖字雨亭",
+      "era": "清乾隆至道光年间",
+      "birth_death": "1733年—1847年",
+      "category": "科举名臣 / 词章学者 / 山水画家",
+      "native_place": "沭阳县（龙庙、东关等地）",
+      "key_achievements": [
+        "吴甸华（1733—1834）：乾隆四十五年（1780）庚子科“连中三元”进士（1997版县志OCR第918页“字南，”漏印“畇”字），历任歙县、合肥、阜阳知县及无为州知州，清丈虚田1700余亩",
+        "徐璈（1775—1829，1997版县志OCR第918页将“璈”误识为“磅”）：嘉庆六年拔贡，著《易旨》《天爵堂集》等12种，吴铁秋誉其“近三百年来沭阳才子第一”",
+        "王钦霖（1800—1847）：道光六年进士，官吏部考功司主事，著《王吏部遗集》等8种；徐子容（1782—1847，原名广绪）：嘉道间著名山水画家，倡“多看真山真水”，淮阴博物院藏其六幅山水手卷"
+      ],
+      "cultural_legacy": "据1997版《沭阳县志》人物传（第918—919页）并校正OCR形近误字（“徐磅”正为“徐璈”、“字南”补正为“字南畇”），集中体现清代中后期沭阳科举、经史词章与山水画论高峰。",
+      "related_heritage_ids": [
+        "SY-C-19"
+      ],
+      "tags": {
+        "era_tag": [
+          "清代"
+        ],
+        "space_tag": [
+          "县域全域",
+          "古船城与城区"
+        ],
+        "theme_tag": [
+          "人物事功",
+          "书院文脉"
+        ],
+        "evidence_tag": [
+          "志书明确记载"
+        ],
+        "lens_tag": [
+          "考据深潜"
+        ]
+      },
+      "node_type": "Person",
+      "edges": [
+        {
+          "relation": "BELONGS_TO_ERA",
+          "target": "SY-13"
+        },
+        {
+          "relation": "ASSOCIATED_WITH_PERSON",
+          "target": "SY-C-19"
+        }
+      ]
+    },
+    {
+      "id": "SY-P-13",
+      "influence_rank": 13,
+      "influence_tier": "第二梯队：全国性专业领域代表人物（v2.5.0 起扩展此档口径）",
+      "era_ids": [
+        "SY-14",
+        "SY-15",
+        "SY-16"
+      ],
+      "name": "吴印咸",
+      "courtesy_name": "—",
+      "era": "1900—1994",
+      "birth_death": "1900—1994",
+      "category": "摄影家 / 电影摄影师 / 摄影教育家",
+      "native_place": "江苏沭阳（沭城城内大街，故居存八角楼）",
+      "key_achievements": [
+        "1920—30 年代在上海从事电影摄影，参与《马路天使》等影片拍摄",
+        "1938 年赴延安，主持延安电影团，拍摄大量抗战与边区影像",
+        "抗战胜利后赴东北参与创建东北电影制片厂，后长期执教电影教育机构",
+        "著有摄影用光、构图等教材，为中国摄影教育体系奠基者之一"
+      ],
+      "cultural_legacy": "1923 年在沭阳承晖门内外拍摄《晓市》，为本地现存最早的城市影像之一；故居（八角楼）2018 年复原扩建为纪念馆，2021 年列入沭阳首批历史建筑。",
+      "related_heritage_ids": [
+        "SY-C-25",
+        "SY-L-16",
+        "SY-L-02"
+      ],
+      "tags": {
+        "era_tag": [
+          "民国时期",
+          "当代（1949至今）"
+        ],
+        "space_tag": [
+          "古船城与城区",
+          "县域全域"
+        ],
+        "theme_tag": [
+          "文化名人",
+          "影像史料"
+        ],
+        "evidence_tag": [
+          "志书明确记载",
+          "地方口碑"
+        ],
+        "lens_tag": [
+          "空间寻访",
+          "乡土归心"
+        ]
+      },
+      "node_type": "PersonNode",
+      "edges": [
+        {
+          "relation": "ASSOCIATED_WITH_SITE",
+          "target": "SY-C-25"
+        },
+        {
+          "relation": "BORN_IN",
+          "target": "SY-L-16"
+        }
+      ],
+      "verification_note": "生卒年、延安电影团经历为通行传记资料；具体影片署名（摄影/摄影指导）在不同资料中表述不一，正式引用宜核《中国电影志》或吴印咸自述。"
+    }
+  ],
+  "cultural_heritage": [
+    {
+      "id": "SY-C-01",
+      "origin_era_id": "SY-13",
+      "title": "淮海戏（拉魂腔）",
+      "category": "传统戏剧（国家级非物质文化遗产）",
+      "heritage_level": "国家级",
+      "origin_period": "清代乾隆年间",
+      "core_area": "沭阳全境（重点分布于沭城、颜集、扎下等乡镇）",
+      "description": "由苏北民间小调、猎户号子及香火戏演变而来，唱腔婉转高亢、尾音拉长，极具感染力，故民间俗称“拉魂腔”。",
+      "representative_works": [
+        "《樊梨花点兵》",
+        "《三拜堂》",
+        "《皮秀英四告》",
+        "《小包公》"
+      ],
+      "tags": {
+        "era_tag": [
+          "清代",
+          "1724年海州升直隶州"
+        ],
+        "space_tag": [
+          "县域全域"
+        ],
+        "theme_tag": [
+          "非遗技艺"
+        ],
+        "evidence_tag": [
+          "志书明确记载"
+        ],
+        "lens_tag": [
+          "空间寻访",
+          "风物初识"
+        ]
+      },
+      "node_type": "HeritageOrSite",
+      "edges": [
+        {
+          "relation": "BELONGS_TO_ERA",
+          "target": "SY-13"
+        }
+      ]
+    },
+    {
+      "id": "SY-C-02",
+      "origin_era_id": "SY-12",
+      "title": "沭派盆景技艺",
+      "category": "传统美术 / 园林技艺（省级非物质文化遗产）",
+      "heritage_level": "省级",
+      "origin_period": "明末清初",
+      "core_area": "扎下镇、颜集镇、庙头镇、新河镇",
+      "description": "融合苏派盆景的清秀典雅与扬派盆景的层次分明，尤善以黑松、雀舌罗汉松、榔榆为材，造型讲究“清、奇、古、雅”。",
+      "representative_works": [
+        "黑松云片造型",
+        "雀舌罗汉松文人树盆景"
+      ],
+      "tags": {
+        "era_tag": [
+          "明代"
+        ],
+        "space_tag": [
+          "县域全域"
+        ],
+        "theme_tag": [
+          "非遗技艺"
+        ],
+        "evidence_tag": [
+          "志书明确记载"
+        ],
+        "lens_tag": [
+          "空间寻访",
+          "风物初识"
+        ]
+      },
+      "node_type": "HeritageOrSite",
+      "edges": [
+        {
+          "relation": "BELONGS_TO_ERA",
+          "target": "SY-12"
+        }
+      ]
+    },
+    {
+      "id": "SY-C-03",
+      "origin_era_id": "SY-01",
+      "title": "虞姬传说",
+      "category": "民间文学（省级非物质文化遗产）",
+      "heritage_level": "省级",
+      "origin_period": "秦汉以来",
+      "core_area": "颜集镇及周边乡镇",
+      "description": "围绕虞姬生平、项羽择偶、霸王桥、虞姬沟及垓下别离形成的口头文学体系，蕴含忠贞不渝与英雄惜别的情感内核。",
+      "representative_works": [
+        "《虞姬沟的传说》",
+        "《九龙口招亲》",
+        "《虞美人的由来》"
+      ],
+      "related_figure_ids": [
+        "SY-P-02"
+      ],
+      "tags": {
+        "era_tag": [
+          "秦汉"
+        ],
+        "space_tag": [
+          "县域全域"
+        ],
+        "theme_tag": [
+          "非遗技艺"
+        ],
+        "evidence_tag": [
+          "志书明确记载",
+          "民俗/传说衍生"
+        ],
+        "lens_tag": [
+          "空间寻访",
+          "风物初识"
+        ]
+      },
+      "node_type": "HeritageOrSite",
+      "edges": [
+        {
+          "relation": "BELONGS_TO_ERA",
+          "target": "SY-01"
+        },
+        {
+          "relation": "ASSOCIATED_WITH_PERSON",
+          "target": "SY-P-02"
+        }
+      ]
+    },
+    {
+      "id": "SY-C-04",
+      "origin_era_id": "SY-12",
+      "title": "沭阳花木产业与“花木+电商”生态",
+      "category": "特色地标产业 / 现代商业文化",
+      "heritage_level": "国家地理标志保护产品（沭阳花木）",
+      "origin_period": "明末清初发轫，21世纪初电商转型",
+      "core_area": "扎下、颜集、新河、庙头、耿圩等核心花木乡镇",
+      "description": "拥有六十余万亩花木种植面积，品种超3000种，是全国最大的花木集散中心之一，也是全国知名的“淘宝村”集群典范。",
+      "representative_works": [
+        "中国花木城",
+        "新河镇淘宝村集群",
+        "沭阳国际花木节"
+      ],
+      "tags": {
+        "era_tag": [
+          "明代"
+        ],
+        "space_tag": [
+          "县域全域"
+        ],
+        "theme_tag": [
+          "花木与电商"
+        ],
+        "evidence_tag": [
+          "志书明确记载"
+        ],
+        "lens_tag": [
+          "空间寻访",
+          "风物初识"
+        ]
+      },
+      "node_type": "HeritageOrSite",
+      "edges": [
+        {
+          "relation": "BELONGS_TO_ERA",
+          "target": "SY-12"
+        }
+      ]
+    },
+    {
+      "id": "SY-C-05",
+      "origin_era_id": "SY-10",
+      "title": "沂沭泗治水文化与水利遗存",
+      "category": "地域生态历史 / 水利工程文化",
+      "heritage_level": "地方核心历史文脉",
+      "origin_period": "南宋黄河夺淮（1128年）至今",
+      "core_area": "新沂河、沭河、柴米河、古硕项湖流域",
+      "description": "黄河夺淮后沭阳长期处于“洪水走廊”下游，明清治水与建国后“导沂整沭”工程塑造了当地坚韧务实、敢闯敢拼的地域精神。",
+      "representative_works": [
+        "新沂河水利枢纽",
+        "老沭河风光带",
+        "古硕项湖遗迹"
+      ],
+      "related_figure_ids": [
+        "SY-P-01",
+        "SY-P-03"
+      ],
+      "tags": {
+        "era_tag": [
+          "宋元",
+          "1128年黄河夺淮"
+        ],
+        "space_tag": [
+          "县域全域"
+        ],
+        "theme_tag": [
+          "治水工程"
+        ],
+        "evidence_tag": [
+          "志书明确记载"
+        ],
+        "lens_tag": [
+          "空间寻访",
+          "风物初识"
+        ]
+      },
+      "node_type": "HeritageOrSite",
+      "edges": [
+        {
+          "relation": "BELONGS_TO_ERA",
+          "target": "SY-10"
+        },
+        {
+          "relation": "ASSOCIATED_WITH_PERSON",
+          "target": "SY-P-01"
+        },
+        {
+          "relation": "ASSOCIATED_WITH_PERSON",
+          "target": "SY-P-03"
+        }
+      ]
+    },
+    {
+      "id": "SY-C-06",
+      "origin_era_id": "SY-13",
+      "title": "钱集老鹅与沭阳传统美食技艺",
+      "category": "传统技艺 / 地方饮食文化",
+      "heritage_level": "市县级非物质文化遗产",
+      "origin_period": "清代",
+      "core_area": "钱集镇及沭阳城区",
+      "description": "选用本地草鹅，辅以二十余种天然香辛料与百年老卤慢火焖煮，肉质紧实、咸香微辣，是苏北最具代表性的卤味名吃之一。",
+      "representative_works": [
+        "钱集老鹅",
+        "沭阳朝牌烧饼",
+        "颜集桂花糕",
+        "潼阳酱豆"
+      ],
+      "tags": {
+        "era_tag": [
+          "清代",
+          "1724年海州升直隶州"
+        ],
+        "space_tag": [
+          "县域全域"
+        ],
+        "theme_tag": [
+          "非遗技艺"
+        ],
+        "evidence_tag": [
+          "志书明确记载"
+        ],
+        "lens_tag": [
+          "空间寻访",
+          "风物初识"
+        ]
+      },
+      "node_type": "HeritageOrSite",
+      "edges": [
+        {
+          "relation": "BELONGS_TO_ERA",
+          "target": "SY-13"
+        }
+      ]
+    },
+    {
+      "id": "SY-C-07",
+      "origin_era_id": "SY-12",
+      "title": "沭阳端阳龙舟竞渡与庙会民俗",
+      "category": "民俗（市县级非物质文化遗产）",
+      "heritage_level": "市县级",
+      "origin_period": "明清时期",
+      "core_area": "沭河沿岸、马厂镇、青伊湖镇",
+      "description": "依托沭阳水网密布的自然条件，每年端午及传统农闲庙会期间举行龙舟竞渡、舞龙舞狮与淮海戏踩街展演。",
+      "representative_works": [
+        "沭河端午龙舟赛",
+        "青伊湖渔家庙会"
+      ],
+      "tags": {
+        "era_tag": [
+          "明代"
+        ],
+        "space_tag": [
+          "县域全域"
+        ],
+        "theme_tag": [
+          "非遗技艺"
+        ],
+        "evidence_tag": [
+          "志书明确记载"
+        ],
+        "lens_tag": [
+          "空间寻访",
+          "风物初识"
+        ]
+      },
+      "node_type": "HeritageOrSite",
+      "edges": [
+        {
+          "relation": "BELONGS_TO_ERA",
+          "target": "SY-12"
+        }
+      ]
+    },
+    {
+      "id": "SY-C-08",
+      "origin_era_id": "SY-13",
+      "title": "胡家花园（淮海第一园）",
+      "category": "历史园林 / 花木文化地标（国家 3A 级旅游景区）",
+      "heritage_level": "国家 3A 级旅游景区",
+      "origin_period": "明嘉靖年间始建，清康熙初年扩建",
+      "core_area": "沭阳县新河镇周圈村",
+      "description": "位于沭阳县新河镇周圈村，由明嘉靖进士胡琏始建、清康熙初年胡简敬扩建，素称「淮海第一园」，为沭阳「中国花木之乡」发源地，园内见揽月楼、南津书院及古地柏盆景「卧牛望月」（见 ERR-07）。",
+      "representative_works": [
+        "揽月楼与环宅水系",
+        "古地柏盆景「卧牛望月」「二龙戏珠」",
+        "南津书院与花木栽培传统"
+      ],
+      "related_figure_ids": [
+        "SY-P-07"
+      ],
+      "tags": {
+        "era_tag": [
+          "明代",
+          "清代"
+        ],
+        "space_tag": [
+          "新河镇",
+          "西部花木产区"
+        ],
+        "theme_tag": [
+          "古典园林"
+        ],
+        "evidence_tag": [
+          "志书明确记载"
+        ],
+        "lens_tag": [
+          "空间寻访",
+          "风物初识"
+        ]
+      },
+      "node_type": "HeritageOrSite",
+      "edges": [
+        {
+          "relation": "BELONGS_TO_ERA",
+          "target": "SY-13"
+        },
+        {
+          "relation": "ASSOCIATED_WITH_PERSON",
+          "target": "SY-P-07"
+        },
+        {
+          "relation": "GEO_LOCATED_AT",
+          "target": "SY-L-13"
+        }
+      ],
+      "geo_ref": "SY-L-13"
+    },
+    {
+      "id": "SY-C-09",
+      "origin_era_id": "SY-01",
+      "title": "虞姬公园与颜集虞姬故里遗迹群",
+      "category": "历史遗迹 / 文化地标",
+      "heritage_level": "市县级文物保护单位 / 国家AAA级景区",
+      "origin_period": "秦汉遗存，明清至近现代重修",
+      "core_area": "沭阳城区、颜集镇",
+      "description": "依托明清古城墙遗址与旧护城河改建，涵盖虞姬庙、霸王桥、项王亭、咏虞碑廊及颜集虞姬沟、九龙口等楚汉文化遗迹。",
+      "representative_works": [
+        "虞姬庙",
+        "霸王桥",
+        "颜集虞姬沟",
+        "九龙口"
+      ],
+      "related_figure_ids": [
+        "SY-P-02"
+      ],
+      "tags": {
+        "era_tag": [
+          "秦汉"
+        ],
+        "space_tag": [
+          "县域全域"
+        ],
+        "theme_tag": [
+          "政区建制"
+        ],
+        "evidence_tag": [
+          "志书明确记载"
+        ],
+        "lens_tag": [
+          "空间寻访",
+          "风物初识"
+        ]
+      },
+      "node_type": "HeritageOrSite",
+      "edges": [
+        {
+          "relation": "BELONGS_TO_ERA",
+          "target": "SY-01"
+        },
+        {
+          "relation": "ASSOCIATED_WITH_PERSON",
+          "target": "SY-P-02"
+        },
+        {
+          "relation": "GEO_LOCATED_AT",
+          "target": "SY-L-12"
+        }
+      ],
+      "geo_ref": "SY-L-12"
+    },
+    {
+      "id": "SY-C-10",
+      "origin_era_id": "SY-09",
+      "title": "千年八庙与沈括治水遗存",
+      "category": "古代水利史迹",
+      "heritage_level": "地方重要历史文化遗存",
+      "origin_period": "北宋至和元年（1054年）",
+      "core_area": "沭阳县章集街道（原章集乡）八庙村及老沭河沿岸",
+      "description": "见证北宋科学家沈括出任沭阳主簿期间疏浚沭水、修筑防洪堤坝的历史地标，千年以来承载着当地百姓纪念先贤治水的民俗记忆。 【刊误与版本校注】早期条目误作“胡集镇八庙村”，据1997版《沭阳县志》建置区划（第133页）及乡镇篇（第157页），八庙村属章集乡（今章集街道），已予更正。",
+      "representative_works": [
+        "八庙古村落",
+        "老沭河古堤遗存"
+      ],
+      "related_figure_ids": [
+        "SY-P-01"
+      ],
+      "tags": {
+        "era_tag": [
+          "宋元",
+          "1054年沈括治水"
+        ],
+        "space_tag": [
+          "县域全域"
+        ],
+        "theme_tag": [
+          "治水工程"
+        ],
+        "evidence_tag": [
+          "志书明确记载"
+        ],
+        "lens_tag": [
+          "空间寻访",
+          "风物初识"
+        ]
+      },
+      "node_type": "HeritageOrSite",
+      "edges": [
+        {
+          "relation": "BELONGS_TO_ERA",
+          "target": "SY-09"
+        },
+        {
+          "relation": "ASSOCIATED_WITH_PERSON",
+          "target": "SY-P-01"
+        }
+      ]
+    },
+    {
+      "id": "SY-C-11",
+      "origin_era_id": "SY-13",
+      "title": "“袁公藤”与沭阳旧县衙遗迹",
+      "category": "古树名木 / 清代循吏文化遗存",
+      "heritage_level": "宿迁市重点文物保护单位 / 古树名木保护对象",
+      "origin_period": "清乾隆八年（1743年，任期乾隆八至十年）",
+      "core_area": "沭城街道城内大街155号北侧、公园西路南侧（今紫藤花园小区）",
+      "description": "清乾隆八年（1743年）文学家袁枚任沭阳知县时于县衙院内亲手栽植的古紫藤（历经近三百年依然苍劲茂盛，为宿迁市重点文物保护单位），是《重到沭阳图记》官民深情的活文物见证。",
+      "representative_works": [
+        "百年袁公藤",
+        "旧县衙历史碑刻"
+      ],
+      "related_figure_ids": [
+        "SY-P-03"
+      ],
+      "tags": {
+        "era_tag": [
+          "清代",
+          "1724年海州升直隶州"
+        ],
+        "space_tag": [
+          "县域全域"
+        ],
+        "theme_tag": [
+          "政区建制"
+        ],
+        "evidence_tag": [
+          "志书明确记载"
+        ],
+        "lens_tag": [
+          "空间寻访",
+          "风物初识"
+        ]
+      },
+      "node_type": "HeritageOrSite",
+      "edges": [
+        {
+          "relation": "BELONGS_TO_ERA",
+          "target": "SY-13"
+        },
+        {
+          "relation": "ASSOCIATED_WITH_PERSON",
+          "target": "SY-P-03"
+        },
+        {
+          "relation": "GEO_LOCATED_AT",
+          "target": "SY-L-17"
+        }
+      ],
+      "geo_ref": "SY-L-17"
+    },
+    {
+      "id": "SY-C-12",
+      "origin_era_id": "SY-12",
+      "title": "胡琏墓及新河明代遗存",
+      "category": "古墓葬与名人纪念遗迹",
+      "heritage_level": "市县级文物保护单位",
+      "origin_period": "明代嘉靖年间",
+      "core_area": "沭阳县新河镇",
+      "description": "纪念明代抗击葡萄牙殖民侵略、改良佛郎机火炮的名臣胡琏的历史遗迹，留存胡琏墓葬、家族碑刻及相关文献史料。",
+      "representative_works": [
+        "胡琏墓冢",
+        "明代家族碑刻"
+      ],
+      "related_figure_ids": [
+        "SY-P-04"
+      ],
+      "tags": {
+        "era_tag": [
+          "明代"
+        ],
+        "space_tag": [
+          "县域全域"
+        ],
+        "theme_tag": [
+          "政区建制"
+        ],
+        "evidence_tag": [
+          "志书明确记载"
+        ],
+        "lens_tag": [
+          "空间寻访",
+          "风物初识"
+        ]
+      },
+      "node_type": "HeritageOrSite",
+      "edges": [
+        {
+          "relation": "BELONGS_TO_ERA",
+          "target": "SY-12"
+        },
+        {
+          "relation": "ASSOCIATED_WITH_PERSON",
+          "target": "SY-P-04"
+        }
+      ]
+    },
+    {
+      "id": "SY-C-13",
+      "origin_era_id": "SY-12",
+      "title": "沭城“城内大街”历史街区与文庙旧址",
+      "category": "历史文化街区与古代学宫遗址",
+      "heritage_level": "地方核心历史街区",
+      "origin_period": "宋代始建，明清鼎盛",
+      "core_area": "沭城街道（东关、城内、西关大街轴线）",
+      "description": "沭阳千年古邑城市格局核心轴线，汇聚明清宅院与老字号；周边文庙（学宫）始建于宋代、清代总督吴棠捐资重修，见证海州属县文教盛况。",
+      "representative_works": [
+        "城内大街古街区",
+        "沭阳文庙（学宫）旧址",
+        "古沭河渡口"
+      ],
+      "related_figure_ids": [
+        "SY-P-05"
+      ],
+      "tags": {
+        "era_tag": [
+          "明代"
+        ],
+        "space_tag": [
+          "县域全域"
+        ],
+        "theme_tag": [
+          "政区建制"
+        ],
+        "evidence_tag": [
+          "志书明确记载"
+        ],
+        "lens_tag": [
+          "空间寻访",
+          "风物初识"
+        ]
+      },
+      "node_type": "HeritageOrSite",
+      "edges": [
+        {
+          "relation": "BELONGS_TO_ERA",
+          "target": "SY-12"
+        },
+        {
+          "relation": "ASSOCIATED_WITH_PERSON",
+          "target": "SY-P-05"
+        },
+        {
+          "relation": "GEO_LOCATED_AT",
+          "target": "SY-L-20"
+        }
+      ],
+      "geo_ref": "SY-L-20"
+    },
+    {
+      "id": "SY-C-14",
+      "origin_era_id": "SY-01",
+      "title": "厚丘/阴平秦汉故城与古硕项湖地理遗存",
+      "category": "古遗址与历史地理遗迹",
+      "heritage_level": "县级文物保护单位",
+      "origin_period": "秦汉至宋元",
+      "core_area": "沭城北郊、阴平镇、青伊湖镇、潼阳镇",
+      "description": "秦厚丘县与汉阴平县故城地下留存汉代砖瓦、五铢钱及汉墓群；北部青伊湖（古硕项湖）与潼阳马陵古道记录了黄河夺淮淤湖与古代驿道变迁。",
+      "representative_works": [
+        "厚丘/阴平故城地下遗存",
+        "青伊湖古湖盆",
+        "潼阳马陵古道"
+      ],
+      "tags": {
+        "era_tag": [
+          "秦汉"
+        ],
+        "space_tag": [
+          "县域全域"
+        ],
+        "theme_tag": [
+          "政区建制"
+        ],
+        "evidence_tag": [
+          "志书明确记载"
+        ],
+        "lens_tag": [
+          "空间寻访",
+          "风物初识"
+        ]
+      },
+      "node_type": "HeritageOrSite",
+      "edges": [
+        {
+          "relation": "BELONGS_TO_ERA",
+          "target": "SY-01"
+        }
+      ]
+    },
+    {
+      "id": "SY-C-15",
+      "origin_era_id": "SY-00",
+      "title": "万北新石器至商周文化遗址与古墓葬群",
+      "category": "古遗址与古墓葬（省级文物保护单位）",
+      "heritage_level": "省级文物保护单位",
+      "origin_period": "新石器时代（距今约7000年）至商周、北宋",
+      "core_area": "沭阳县万匹乡万北村东北",
+      "description": "据1997版《沭阳县志》（第787、789页）载，文化层厚约4.5米，下层接近北辛文化，上层介于大汶口文化刘林期与花厅之间；1987年江苏省考古队试掘万北古墓葬群（面积约10万平方米），发现青莲岗、大汶口、岳石文化及商周土坑墓与砖室墓，出土陶鼎、鬲、铜戈、铜矛及石器、骨器约300件。",
+      "representative_works": [
+        "万北文化遗址文化层",
+        "万北商周及新石器墓葬群出土陶铜石器"
+      ],
+      "tags": {
+        "era_tag": [
+          "先秦春秋战国",
+          "宋元"
+        ],
+        "space_tag": [
+          "县域全域"
+        ],
+        "theme_tag": [
+          "政区建制"
+        ],
+        "evidence_tag": [
+          "志书明确记载"
+        ],
+        "lens_tag": [
+          "考据深潜",
+          "空间寻访"
+        ]
+      },
+      "node_type": "HeritageOrSite",
+      "edges": [
+        {
+          "relation": "BELONGS_TO_ERA",
+          "target": "SY-00"
+        }
+      ]
+    },
+    {
+      "id": "SY-C-16",
+      "origin_era_id": "SY-00",
+      "title": "阴平、耿圩、韩山史前至两汉遗址及画像石墓群",
+      "category": "古遗址与汉画像石墓群",
+      "heritage_level": "市县级文物保护单位",
+      "origin_period": "新石器时代（大汶口/龙山文化）至西周、两汉",
+      "core_area": "阴平镇（铁架岭、臧墩、宝墩、长墩）、耿圩乡（马厂、小宅子）、韩山镇（小山头）、茆圩乡（黑鸦墩）",
+      "description": "据1997版《沭阳县志》（第787—790页）载，1987年省考古队普查确认全县新石器遗址11处、商周遗址7处、汉代遗址19处。代表点位含阴平铁架岭（新石器）、臧墩（龙山及西周）、宝墩（汉代神兽铜镜、铁剑）及阴平北长墩汉画像石墓（出土15块画像石，刻车马出行、奇禽异兽、金乌、蟾蜍、生活宴享，刀法接近南阳画像石），另有耿圩马厂遗址、小宅子汉代遗址与画像石墓群、茆圩黑鸦墩战国墓。",
+      "representative_works": [
+        "长墩汉画像石（15块）",
+        "臧墩龙山与西周遗存",
+        "小宅子汉画像石墓群",
+        "黑鸦墩战国铜兽辖壶"
+      ],
+      "tags": {
+        "era_tag": [
+          "先秦春秋战国",
+          "秦汉"
+        ],
+        "space_tag": [
+          "北部丘陵与边区",
+          "阴平镇",
+          "耿圩乡",
+          "韩山镇"
+        ],
+        "theme_tag": [
+          "政区建制",
+          "军事古道"
+        ],
+        "evidence_tag": [
+          "志书明确记载"
+        ],
+        "lens_tag": [
+          "考据深潜",
+          "空间寻访"
+        ]
+      },
+      "node_type": "HeritageOrSite",
+      "edges": [
+        {
+          "relation": "BELONGS_TO_ERA",
+          "target": "SY-00"
+        },
+        {
+          "relation": "BELONGS_TO_ERA",
+          "target": "SY-02"
+        }
+      ]
+    },
+    {
+      "id": "SY-C-17",
+      "origin_era_id": "SY-00",
+      "title": "春秋鲁南“中城遗址”",
+      "category": "先秦城邑遗址",
+      "heritage_level": "文献与历史地理考证遗址",
+      "origin_period": "春秋鲁成公九年（公元前582年）",
+      "core_area": "今沭阳县城至庙头镇之间（古代东海厚邱县西南）",
+      "description": "据1997版《沭阳县志》（第789页）引《中国历史地名辞典》及杜预《春秋左氏传集解》（“中城，鲁极南境，在东海厚邱县西南”），清乾隆年间遗址尚存，后因洪水冲刷侵蚀已难寻地面遗迹，谭其骧考证其地望大约位于县城至庙头之间。",
+      "representative_works": [
+        "《春秋左氏传集解》中城条",
+        "清乾隆前地面残址记载"
+      ],
+      "tags": {
+        "era_tag": [
+          "先秦春秋战国"
+        ],
+        "space_tag": [
+          "县域全域",
+          "北部丘陵与边区"
+        ],
+        "theme_tag": [
+          "郡县沿革"
+        ],
+        "evidence_tag": [
+          "志书明确记载",
+          "学界存在争议",
+          "地貌/古迹已变迁"
+        ],
+        "lens_tag": [
+          "考据深潜"
+        ]
+      },
+      "node_type": "HeritageOrSite",
+      "edges": [
+        {
+          "relation": "BELONGS_TO_ERA",
+          "target": "SY-00"
+        },
+        {
+          "relation": "DEBATED_IN",
+          "target": "SY-E-02"
+        }
+      ]
+    },
+    {
+      "id": "SY-C-18",
+      "origin_era_id": "SY-11",
+      "title": "招德寺、城隍庙、紫阳观与明清十八处坛庙祠祀",
+      "category": "古寺观与明清官方坛庙祠祀",
+      "heritage_level": "地方历史名刹与明清礼制坛庙",
+      "origin_period": "北宋至元大德二年（1298年）、明洪武定制及清代重修",
+      "core_area": "沭城街道及县域四境（城内大街中段南侧城隍庙、西郊社稷坛、西南山川坛等十八处）",
+      "description": "据《康熙重修沭阳县志》《民国重修沭阳县志》《淮安府志》及《古今图书集成·职方典》卷748载，明清沭阳遵循“前庙后学、左庙右社”礼制，建有社稷坛（治西三里）、风云雷雨山川坛（治西南半里）、邑厉坛（洪武九年陈本立建，治北半里/治西一里并存）、城隍庙（治南半里，城内大街中段南侧原老沭城派出所及老公安局驻地，洪武初封鉴察司民城隍显佑伯，清中期绅商增建后大殿及东西两庑前厢楼，同治十年万叶封重修，1920前后戏台演新戏，1928改办公）、名宦祠、乡贤祠、文昌祠、𧈢蜡庙、土地祠、马神庙、旗纛庙、楚王庙（东北六十里韩山下）、龙王庙（治西五里张家沟）、关帝庙（城内东北草巷口街北）、清源真君庙（治西六十余步）、东岳庙（阴平镇等四处）、以北九十里处泰山行宫、三官庙共十八处坛庙祠祀；并汇载1997版《沭阳县志》（第790、793、851—853页）招德寺（“招德晓钟”及明成化十二年铜钟）、紫阳观（宋建明修）、城内大街清真寺及万匹清凉社。",
+      "representative_works": [
+        "招德寺（“招德晓钟”及明成化铜钟）",
+        "紫阳观（张三丰修真传说）",
+        "城内大街清真寺",
+        "万匹清凉社"
+      ],
+      "related_figure_ids": [
+        "SY-P-09"
+      ],
+      "tags": {
+        "era_tag": [
+          "宋元",
+          "明代",
+          "清代"
+        ],
+        "space_tag": [
+          "古船城与城区",
+          "沭城街道"
+        ],
+        "theme_tag": [
+          "政区建制",
+          "非遗技艺"
+        ],
+        "evidence_tag": [
+          "志书明确记载",
+          "地貌/古迹已变迁",
+          "民俗/传说衍生"
+        ],
+        "lens_tag": [
+          "考据深潜",
+          "空间寻访"
+        ]
+      },
+      "node_type": "HeritageOrSite",
+      "edges": [
+        {
+          "relation": "BELONGS_TO_ERA",
+          "target": "SY-11"
+        },
+        {
+          "relation": "ASSOCIATED_WITH_PERSON",
+          "target": "SY-P-09"
+        },
+        {
+          "relation": "GEO_LOCATED_AT",
+          "target": "SY-L-15"
+        }
+      ],
+      "geo_ref": "SY-L-15"
+    },
+    {
+      "id": "SY-C-19",
+      "origin_era_id": "SY-12",
+      "title": "沭阳学宫（儒学）、怀文书院与明代社学体系",
+      "category": "古代教育与科举建筑遗存",
+      "heritage_level": "地方核心文教史迹",
+      "origin_period": "明洪武三年（1370年）草创，嘉靖四年（1525）入城、万历三十三年（1605）复城南，清康熙十二年（1673）至道光鼎盛",
+      "core_area": "沭城街道城内大街与四老巷交汇处东侧（扬州路北侧学宫旧址，1948建陵小学旧址）、后街怀文书院旧址",
+      "description": "据《康熙重修沭阳县志》《淮安府志》《职方典》及1997版《沭阳县志》载：沭阳儒学“庙学合一”，呈典型“前庙后学（前大成殿、后明伦堂，东西分设教谕署与训导署，戟门附名宦祠与乡贤祠）”格局。明洪武三年知县冯益草创于沭河南岸旧址，洪武八年马希颜（《职方典》作冯希颜）初修，天顺元年孙忱、正德七年易瓒继修；嘉靖四年（1525）蒋旸迁入城内聚奎门北，万历三十三年（1605）萧鸣盛复迁城南故址（今城内大街与四老巷交汇处东侧、扬州路北侧一带）；清顺治十年增魁星楼，康熙七年地震倾圮，康熙十二年张奇抱鼎建（胡简敬撰碑记），乾隆/道光重修；1948年秋沭阳县立建陵小学（今沭阳实验小学前身）迁入原学宫办学，1951年迁往公园西路。另有万历二十二年徐可达创社学8所，清乾隆二十九年钱汝恭建厚丘书院后改怀文书院（光绪五年主讲为“王翊”，志书首句误排“王谢”应作“王翊”）。",
+      "representative_works": [
+        "沭阳学宫（大成殿、尊经阁、明伦堂）",
+        "怀文书院（原厚丘书院）与考棚",
+        "万历八所社学",
+        "城北公园魁星楼碑"
+      ],
+      "related_figure_ids": [
+        "SY-P-10",
+        "SY-P-11",
+        "SY-P-12"
+      ],
+      "tags": {
+        "era_tag": [
+          "宋元",
+          "明代",
+          "清代"
+        ],
+        "space_tag": [
+          "古船城与城区",
+          "沭城街道"
+        ],
+        "theme_tag": [
+          "书院文脉",
+          "政区建制"
+        ],
+        "evidence_tag": [
+          "志书明确记载",
+          "地貌/古迹已变迁"
+        ],
+        "lens_tag": [
+          "考据深潜",
+          "空间寻访"
+        ]
+      },
+      "node_type": "HeritageOrSite",
+      "edges": [
+        {
+          "relation": "BELONGS_TO_ERA",
+          "target": "SY-12"
+        },
+        {
+          "relation": "BELONGS_TO_ERA",
+          "target": "SY-13"
+        },
+        {
+          "relation": "ASSOCIATED_WITH_PERSON",
+          "target": "SY-P-11"
+        },
+        {
+          "relation": "GEO_LOCATED_AT",
+          "target": "SY-L-08"
+        }
+      ],
+      "geo_ref": "SY-L-08"
+    },
+    {
+      "id": "SY-C-20",
+      "origin_era_id": "SY-12",
+      "title": "新河周圈花园与明清园林花木遗存",
+      "category": "历史名园与花木产业发源地",
+      "heritage_level": "地方特色文化与产业地标",
+      "origin_period": "明朝嘉靖年间（1522—1566年）",
+      "core_area": "沭阳县新河镇周圈村、山荡村",
+      "description": "据1997版《沭阳县志》林牧副渔篇（第319页）考证，明朝嘉靖年间新河进士胡琏在周圈栽树种花，雇用花工致力于花卉栽培与造型，“非苏非扬，自成体系”，花卉自此在新河、颜集一带繁衍并走向商品化；清康熙初山荡村进士胡简敬在故居周围遍植花木，使周圈花园成为全县花卉生产发源地。",
+      "representative_works": [
+        "新河周圈花园",
+        "非苏非扬花木造型传统",
+        "1983年后“南引北销”花木基地"
+      ],
+      "related_figure_ids": [
+        "SY-P-04",
+        "SY-P-11"
+      ],
+      "tags": {
+        "era_tag": [
+          "明代",
+          "清代",
+          "当代（1949至今）"
+        ],
+        "space_tag": [
+          "西部花木产区",
+          "新河镇"
+        ],
+        "theme_tag": [
+          "花木与电商",
+          "古典园林"
+        ],
+        "evidence_tag": [
+          "志书明确记载"
+        ],
+        "lens_tag": [
+          "空间寻访",
+          "风物初识",
+          "考据深潜"
+        ]
+      },
+      "node_type": "HeritageOrSite",
+      "edges": [
+        {
+          "relation": "BELONGS_TO_ERA",
+          "target": "SY-12"
+        },
+        {
+          "relation": "ASSOCIATED_WITH_PERSON",
+          "target": "SY-P-04"
+        },
+        {
+          "relation": "ASSOCIATED_WITH_PERSON",
+          "target": "SY-P-11"
+        },
+        {
+          "relation": "LOCATED_IN_SPACE",
+          "target": "SY-C-04"
+        }
+      ],
+      "media": {
+        "items": [
+          {
+            "file": "media/胡家花园/H02_县志插页_周圈花园花木.jpg",
+            "role": "《沭阳县志》1997 插页 p9：新河乡周圈花园，花木苗圃与红花景观",
+            "verified": "已核图注；画面为园圃，非徽派宅院本体",
+            "source_page": "《沭阳县志》(1997)，江苏科学技术出版社，插页照片",
+            "original_url": "本地扫描件（未公开）",
+            "note": "县志插页 p9 原题「新河乡周圈花园」，与 SY-C-08 / SY-L-13 新河镇周圈村胡家花园一脉相承，物理路径保持不变"
+          },
+          {
+            "file": "media/胡家花园/H03_县志插页_周圈花园园路.jpg",
+            "role": "《沭阳县志》1997 插页 p9：周圈花园园路、苏铁与林木，园林种植格局",
+            "verified": "已核图注；画面为园圃，非徽派宅院本体",
+            "source_page": "《沭阳县志》(1997)，江苏科学技术出版社，插页照片",
+            "original_url": "本地扫描件（未公开）",
+            "note": "县志插页 p9 原题「新河乡周圈花园」，与 SY-C-08 / SY-L-13 新河镇周圈村胡家花园一脉相承，物理路径保持不变"
+          }
+        ],
+        "count": 2,
+        "rights": "公开网络配图，版权归原作者/发布机构；仅作形制与比例参考"
+      }
+    },
+    {
+      "id": "SY-C-21",
+      "origin_era_id": "SY-12",
+      "title": "文峰塔遗址与城南文运建筑序列",
+      "category": "塔祠园林 / 古代文教建筑",
+      "heritage_level": "已毁（无存，仅存地名与遗事）",
+      "origin_period": "明万历二十九年（1601）",
+      "core_area": "沭城街道城南（今「文峰巷」一带，旧升仙墩高地）",
+      "description": "据1997版《沭阳县志》大事记（书页12）载：万历二十九年（1601），知县李化春为避沭河水患迁儒学于城东，同时建文峰塔，七层砖塔。塔踞城南高墩，为平原上数十里可见的地标，与聚奎门、奎星楼、文峰桥共同构成沭阳「文运」建筑序列。民国13年（1924）沭河暴涨，城南文峰桥被冲毁。塔之拆毁年份与原因，1997版县志大事记与文物胜迹卷均未载；「1938 年因避日机定位而拆」之说见于今人回忆与地方文史文章，本包标为待考，不作志书实录引用。",
+      "representative_works": [
+        "文峰塔（七层砖塔）",
+        "文峰巷地名",
+        "文峰桥遗事"
+      ],
+      "related_figure_ids": [],
+      "tags": {
+        "era_tag": [
+          "明代",
+          "民国时期"
+        ],
+        "space_tag": [
+          "古船城与城区",
+          "沭城街道"
+        ],
+        "theme_tag": [
+          "塔祠园林",
+          "官署文教",
+          "文运建筑"
+        ],
+        "evidence_tag": [
+          "志书明确记载",
+          "地貌/古迹已变迁"
+        ],
+        "lens_tag": [
+          "考据深潜",
+          "空间寻访"
+        ]
+      },
+      "node_type": "HeritageOrSite",
+      "edges": [
+        {
+          "relation": "BELONGS_TO_ERA",
+          "target": "SY-12"
+        },
+        {
+          "relation": "RELATED_TO",
+          "target": "SY-C-19"
+        },
+        {
+          "relation": "GEO_LOCATED_AT",
+          "target": "SY-L-11"
+        },
+        {
+          "relation": "RELATED_TO",
+          "target": "SY-L-04"
+        }
+      ],
+      "verification_note": "始建年 1601 有县志原文（PS-01）支撑，网络「1605」说无据（ERR-10）。毁因两说：地方当局自行拆除 vs 日军炸毁，1997 版县志均未载（PS-02 仅记 1938 年日机轰炸县城毁民房 1 座），一律标「待考」（ERR-11）。塔基是否即今文峰巷址亦待旧图比对。"
+    },
+    {
+      "id": "SY-C-22",
+      "origin_era_id": "SY-16",
+      "title": "沭阳闸与沂沭泗治理工程遗存",
+      "category": "水利工程遗产",
+      "heritage_level": "市级文物保护单位",
+      "origin_period": "1958-08-16 开工；1959-10-15 竣工（工具书另作 1959 年 9 月建成，并列）",
+      "core_area": "沭城西南约 9 公里，十字社区张圩，淮沭河尾部",
+      "description": "「上闸下涵」式水利立交：上层淮沭河节制闸全长 288.15 m、25 孔，调节枯水季水位、防新沂河倒灌；下层柴米河地下节制闸全长 357.5 m、22 孔（孔径高 3 m、宽 3 m），承接淮沭河西部雨水入柴米河下海。按地震烈度八度设计，投资 1243 万元。2009 年列市级文物保护单位，2021 年入选江苏省首批省级水利遗产名录。",
+      "representative_works": [
+        "上层淮沭河节制闸（25孔）",
+        "下层柴米河地下节制闸（22孔）"
+      ],
+      "related_figure_ids": [],
+      "tags": {
+        "era_tag": [
+          "当代（1949至今）"
+        ],
+        "space_tag": [
+          "新沂河沿线",
+          "沭城街道"
+        ],
+        "theme_tag": [
+          "水利工程",
+          "治水文化",
+          "当代地标"
+        ],
+        "evidence_tag": [
+          "地貌/古迹已变迁"
+        ],
+        "lens_tag": [
+          "空间寻访",
+          "乡土归心"
+        ]
+      },
+      "node_type": "HeritageOrSite",
+      "edges": [
+        {
+          "relation": "BELONGS_TO_ERA",
+          "target": "SY-16"
+        },
+        {
+          "relation": "RELATED_TO",
+          "target": "SY-C-05"
+        },
+        {
+          "relation": "GEO_LOCATED_AT",
+          "target": "SY-L-18"
+        }
+      ],
+      "verification_note": "竣工时间两说：沭阳县政府/地名志作 1959-10-15，《沭阳县志(1987—2005)》工具书条目作 1959 年 9 月，并列不合并。坐标据腾讯地图 POI 与县志「距县城9公里」互证，已纠正旧版误置于城北的错误（ERR-14）。"
+    },
+    {
+      "id": "SY-C-23",
+      "origin_era_id": "SY-16",
+      "title": "新沂河大桥与南北交通恢复",
+      "category": "水利交通工程遗产",
+      "heritage_level": "市级文物保护单位",
+      "origin_period": "1967-05 始建；竣工 1969-06 与 1979-07 两说并列",
+      "core_area": "城北跨新沂河（老 205 国道线位）",
+      "description": "跨新沂河公路桥，位于沭城西北首，接续被洪水反复中断的南北官道。全长 1269.26 m，总宽 8.5 m，双曲拱上部结构、浆砌块石桥台与钢筋混凝土灌注桩，每六孔设一组锚固桥墩便于战时快速修复。孔数有 39 孔（百科/卫星图资料）与 30 孔（地名志文章）两说；1988 年批准建复线桥，1991 年通车，2018 年拓宽改造。",
+      "representative_works": [
+        "新沂河双曲拱大桥（老桥）",
+        "1991 年复线桥",
+        "2018 年拓宽后主桥"
+      ],
+      "related_figure_ids": [],
+      "tags": {
+        "era_tag": [
+          "当代（1949至今）"
+        ],
+        "space_tag": [
+          "新沂河沿线"
+        ],
+        "theme_tag": [
+          "水利工程",
+          "交通",
+          "当代地标"
+        ],
+        "evidence_tag": [
+          "地貌/古迹已变迁"
+        ],
+        "lens_tag": [
+          "空间寻访"
+        ]
+      },
+      "node_type": "HeritageOrSite",
+      "edges": [
+        {
+          "relation": "BELONGS_TO_ERA",
+          "target": "SY-16"
+        },
+        {
+          "relation": "RELATED_TO",
+          "target": "SY-G-02"
+        },
+        {
+          "relation": "GEO_LOCATED_AT",
+          "target": "SY-L-19"
+        }
+      ],
+      "verification_note": "竣工年（1969-06 vs 1979-07）与孔数（39 vs 30）两说并存，未获竣工档案，不得择一断言。"
+    },
+    {
+      "id": "SY-C-24",
+      "origin_era_id": "SY-16",
+      "title": "沭中大礼堂（1961）",
+      "category": "近现代校园公共建筑",
+      "heritage_level": "沭阳首批历史建筑（2021）",
+      "origin_period": "1961 年",
+      "core_area": "沭阳中学",
+      "description": "1961 年建，20 世纪 60 年代校园礼堂类公共建筑，列入沭阳首批历史建筑（2021）。木屋架、墙体与屋顶的具体做法未见原始档案，本包不描述形制细节。",
+      "representative_works": [
+        "沭中大礼堂主体"
+      ],
+      "related_figure_ids": [],
+      "tags": {
+        "era_tag": [
+          "当代（1949至今）"
+        ],
+        "space_tag": [
+          "古船城与城区"
+        ],
+        "theme_tag": [
+          "近现代建筑",
+          "官署文教"
+        ],
+        "evidence_tag": [
+          "地方口碑"
+        ],
+        "lens_tag": [
+          "风物初识",
+          "空间寻访"
+        ]
+      },
+      "node_type": "HeritageOrSite",
+      "edges": [
+        {
+          "relation": "BELONGS_TO_ERA",
+          "target": "SY-16"
+        },
+        {
+          "relation": "GEO_LOCATED_AT",
+          "target": "SY-L-23"
+        }
+      ],
+      "verification_note": "「1961 年建」据沭阳首批历史建筑名录公示，未见竣工档案。须与城北公园礼堂（1952 年建，今工人电影院，县志书页192）区分，二者非同一建筑。"
+    },
+    {
+      "id": "SY-C-25",
+      "origin_era_id": "SY-14",
+      "title": "吴印咸故居（八角楼）",
+      "category": "名人故居 / 近现代文化纪念地",
+      "heritage_level": "沭阳首批历史建筑（2021）",
+      "origin_period": "1910 年代原宅；2018 年复原扩建",
+      "core_area": "沭城街道城内大街",
+      "description": "摄影家吴印咸出生地，原宅存八角楼形制，2018 年复原扩建为纪念馆。吴印咸 1923 年在承晖门内外拍摄《晓市》，为沭阳现存最早的城市影像之一。原宅始建年份与营造做法未见档案，本包不作推定。",
+      "representative_works": [
+        "八角楼",
+        "吴印咸纪念馆",
+        "1923 年《晓市》"
+      ],
+      "related_figure_ids": [
+        "SY-P-13"
+      ],
+      "tags": {
+        "era_tag": [
+          "民国时期",
+          "当代（1949至今）"
+        ],
+        "space_tag": [
+          "古船城与城区",
+          "沭城街道"
+        ],
+        "theme_tag": [
+          "名人故居",
+          "影像史料"
+        ],
+        "evidence_tag": [
+          "志书明确记载",
+          "地方口碑"
+        ],
+        "lens_tag": [
+          "空间寻访",
+          "乡土归心"
+        ]
+      },
+      "node_type": "HeritageOrSite",
+      "edges": [
+        {
+          "relation": "BELONGS_TO_ERA",
+          "target": "SY-14"
+        },
+        {
+          "relation": "ASSOCIATED_WITH_PERSON",
+          "target": "SY-P-13"
+        },
+        {
+          "relation": "GEO_LOCATED_AT",
+          "target": "SY-L-16"
+        }
+      ],
+      "verification_note": "现状为 2018 年复原扩建，非原构；作历史建筑陈述时须区分「原宅遗存」与「复原体」。"
+    },
+    {
+      "id": "SY-C-26",
+      "origin_era_id": "SY-17",
+      "title": "南湖公园与崇孝园",
+      "category": "当代主题园林",
+      "heritage_level": "—",
+      "origin_period": "2012 年",
+      "core_area": "城南南湖公园",
+      "description": "2012 年建的当代城市公园，崇孝园为其孝文化展示区，以二十四孝浮雕、孝贤廊等载体转译地方伦理叙事。反映沭阳当代公共空间建设中「以传统伦理塑造城市景观」的取向，与虞姬传说、袁枚循吏记忆同属地方道德资源的不同用法。",
+      "representative_works": [
+        "崇孝园孝文化浮雕",
+        "南湖水面与环湖绿道"
+      ],
+      "related_figure_ids": [],
+      "tags": {
+        "era_tag": [
+          "当代（1949至今）"
+        ],
+        "space_tag": [
+          "沭城街道"
+        ],
+        "theme_tag": [
+          "当代地标",
+          "民俗"
+        ],
+        "evidence_tag": [
+          "地方口碑"
+        ],
+        "lens_tag": [
+          "风物初识"
+        ]
+      },
+      "node_type": "HeritageOrSite",
+      "edges": [
+        {
+          "relation": "BELONGS_TO_ERA",
+          "target": "SY-17"
+        },
+        {
+          "relation": "GEO_LOCATED_AT",
+          "target": "SY-L-27"
+        }
+      ],
+      "verification_note": "建成年代据公开报道；园区内容随年度改造有变动，引用具体展陈前宜核现状。"
+    },
+    {
+      "id": "SY-C-27",
+      "origin_era_id": "SY-16",
+      "title": "老城近现代公共与商业建筑群（首批历史建筑）",
+      "category": "近现代建筑群 / 工业与商业遗产",
+      "heritage_level": "沭阳首批历史建筑（2021）",
+      "origin_period": "1950—1998 年",
+      "core_area": "沭城街道老城中心及西关",
+      "description": "沭阳首批历史建筑名录中的近现代组群：沭阳宾馆（1952）、原沭阳酒厂（1950）、五交化大楼（1970—80 年代）、百货大楼（1985）、青少年广场塔（1998）。它们记录了县城从建政初期公共建筑、计划经济商业空间到改革开放零售地标的完整序列，是「非文物类」城市记忆的法定载体。",
+      "representative_works": [
+        "沭阳宾馆",
+        "原沭阳酒厂",
+        "五交化大楼",
+        "百货大楼",
+        "青少年广场塔"
+      ],
+      "related_figure_ids": [],
+      "tags": {
+        "era_tag": [
+          "当代（1949至今）"
+        ],
+        "space_tag": [
+          "古船城与城区",
+          "沭城街道"
+        ],
+        "theme_tag": [
+          "近现代建筑",
+          "工业遗产",
+          "当代地标"
+        ],
+        "evidence_tag": [
+          "地方口碑"
+        ],
+        "lens_tag": [
+          "风物初识",
+          "空间寻访"
+        ]
+      },
+      "node_type": "HeritageOrSite",
+      "edges": [
+        {
+          "relation": "BELONGS_TO_ERA",
+          "target": "SY-16"
+        },
+        {
+          "relation": "GEO_LOCATED_AT",
+          "target": "SY-L-22"
+        },
+        {
+          "relation": "GEO_LOCATED_AT",
+          "target": "SY-L-24"
+        },
+        {
+          "relation": "GEO_LOCATED_AT",
+          "target": "SY-L-25"
+        },
+        {
+          "relation": "GEO_LOCATED_AT",
+          "target": "SY-L-26"
+        },
+        {
+          "relation": "GEO_LOCATED_AT",
+          "target": "SY-L-21"
+        }
+      ],
+      "verification_note": "各单体建年据名录公示与公开报道；「首批历史建筑」为市级历史建筑认定，不等同文物保护单位，引用时勿混称。"
+    },
+    {
+      "id": "SY-C-28",
+      "origin_era_id": "SY-16",
+      "title": "南偏泓闸（九孔闸）与沂沭泗枢纽",
+      "category": "水利工程遗产",
+      "heritage_level": "2024 年宿迁市地名文化遗产名录",
+      "origin_period": "1959-11 始建（单孔）；1967 年移建现址并改九孔",
+      "core_area": "新沂河大桥西南约 2 公里，新沂河大堤下",
+      "description": "新沂河沭阳枢纽组成部分。原闸在现址下游约 1.8 km，1959 年 11 月兴建、次年 5 月建成，为单孔闸；1967 年因新沂河、淮沭河交汇处总体布局调整上移现址，改为九孔，沭阳人因称「九孔闸」。用于防洪、灌溉、向连云港供水，保障下游沭阳、灌云、灌南三县新沂河滩地 30 余万亩耕地麦收。",
+      "representative_works": [
+        "九孔闸闸体",
+        "新沂河南偏泓大堤"
+      ],
+      "related_figure_ids": [],
+      "tags": {
+        "era_tag": [
+          "当代（1949至今）"
+        ],
+        "space_tag": [
+          "新沂河沿线"
+        ],
+        "theme_tag": [
+          "水利工程",
+          "地名文化遗产"
+        ],
+        "evidence_tag": [
+          "政府公示资料"
+        ],
+        "lens_tag": [
+          "空间寻访",
+          "乡土归心"
+        ]
+      },
+      "node_type": "HeritageOrSite",
+      "edges": [
+        {
+          "relation": "BELONGS_TO_ERA",
+          "target": "SY-16"
+        },
+        {
+          "relation": "GEO_LOCATED_AT",
+          "target": "SY-L-28"
+        }
+      ],
+      "verification_note": "1959/1960 建成年份与 1967 移建年份据沭阳县政府 2024 地名文化遗产公示；配图原误挂 SY-C-22，已归位。",
+      "media": {
+        "items": [
+          {
+            "file": "media/沭阳闸/S01_九孔闸开闸行洪.jpg",
+            "role": "航拍闸室与开闸行洪，画面文字\"沭阳九孔闸都会开闸行洪\"",
+            "verified": "待核",
+            "source_page": "沭阳这个地方,不但可以免费洗车,还能体验亲水大自然美景",
+            "original_url": "https://5b0988e595225.cdn.sohucs.com/images/20181020/d2d531189adf40509dc81569930ab4d7.jpeg",
+            "note": "图面文字为「沭阳九孔闸」，据县政府资料九孔闸实为南偏泓闸，非沭阳闸（25孔）；原误挂于 沭阳闸，物理路径保持不变"
+          }
+        ],
+        "count": 1,
+        "rights": "公开网络配图，版权归原作者；仅作形制参考"
+      }
+    }
+  ],
+  "geo_features": [
+    {
+      "id": "SY-G-01",
+      "node_type": "GeoFeature",
+      "name": "硕项湖与桑墟湖、青伊湖水系群",
+      "geo_role": "古湖泊与水系演变载体",
+      "modern_townships": [
+        "青伊湖镇",
+        "桑墟镇",
+        "沭阳县东部及跨县域"
+      ],
+      "summary": "宋前硕项湖为广阔天然大湖，后受黄河夺淮（1128年）泥沙淤积与桑墟湖浸灌扩展影响，青伊湖与硕项湖在洪水期曾相接漫溢，后经泥沙淤积、黄河北徙及建国后水利围垦逐步陆地化。",
+      "tags": {
+        "era_tag": [
+          "宋元",
+          "1128年黄河夺淮",
+          "明代",
+          "清代",
+          "当代（1949至今）"
+        ],
+        "space_tag": [
+          "跨县域湖泊/古道",
+          "青伊湖镇",
+          "桑墟镇"
+        ],
+        "theme_tag": [
+          "湖泊演变",
+          "泥沙淤积",
+          "水患避险"
+        ],
+        "evidence_tag": [
+          "志书明确记载",
+          "地貌/古迹已变迁"
+        ],
+        "lens_tag": [
+          "考据深潜",
+          "空间寻访"
+        ]
+      },
+      "edges": [
+        {
+          "relation": "BELONGS_TO_ERA",
+          "target": "SY-10"
+        },
+        {
+          "relation": "CAUSED_OR_SHIFTED_BY",
+          "target": "SY-E-01"
+        },
+        {
+          "relation": "LOCATED_IN_SPACE",
+          "target": "SY-C-14"
+        }
+      ]
+    },
+    {
+      "id": "SY-G-02",
+      "node_type": "GeoFeature",
+      "name": "新沂河、老沭河与柴米河水网",
+      "geo_role": "行洪泄道、古河道与内河水网",
+      "modern_townships": [
+        "沭城街道",
+        "章集街道",
+        "县域全域"
+      ],
+      "summary": "涵盖北宋沈括治水疏浚“百渠九堰”的老沭河与章集八庙街“八堰庙”故地、内河柴米河，以及建国后“导沂整沭”开凿的人工行洪大动脉新沂河。",
+      "tags": {
+        "era_tag": [
+          "宋元",
+          "1054年沈括治水",
+          "明代",
+          "清代",
+          "当代（1949至今）"
+        ],
+        "space_tag": [
+          "县域全域",
+          "古船城与城区",
+          "章集街道（八庙街）",
+          "沭城街道"
+        ],
+        "theme_tag": [
+          "治水工程",
+          "水患避险"
+        ],
+        "evidence_tag": [
+          "志书明确记载",
+          "民俗/传说衍生"
+        ],
+        "lens_tag": [
+          "空间寻访",
+          "考据深潜"
+        ]
+      },
+      "edges": [
+        {
+          "relation": "BELONGS_TO_ERA",
+          "target": "SY-09"
+        },
+        {
+          "relation": "ASSOCIATED_WITH_PERSON",
+          "target": "SY-P-01"
+        },
+        {
+          "relation": "LOCATED_IN_SPACE",
+          "target": "SY-C-05"
+        },
+        {
+          "relation": "LOCATED_IN_SPACE",
+          "target": "SY-C-10"
+        }
+      ]
+    },
+    {
+      "id": "SY-G-03",
+      "node_type": "GeoFeature",
+      "name": "沭阳船形砖城与迎恩桥、城内十字街",
+      "geo_role": "船形城郭、礼仪桥梁与城内主轴",
+      "modern_townships": [
+        "沭城街道"
+      ],
+      "summary": "据康熙、光绪、民国《沭阳县志》记载，沭城如船形故无北门，设正东承晖、正西宣义、正南迎薰、小南聚奎四门；县东迎恩桥（明洪武八年建）为接诏迎官之所，城内由东西街与南街交汇成十字街。",
+      "tags": {
+        "era_tag": [
+          "明代",
+          "清代",
+          "民国时期"
+        ],
+        "space_tag": [
+          "古船城与城区",
+          "沭城街道"
+        ],
+        "theme_tag": [
+          "船形城郭",
+          "礼仪地标",
+          "南北官驿",
+          "东西商道"
+        ],
+        "evidence_tag": [
+          "志书明确记载"
+        ],
+        "lens_tag": [
+          "考据深潜",
+          "空间寻访",
+          "乡土归心"
+        ]
+      },
+      "edges": [
+        {
+          "relation": "BELONGS_TO_ERA",
+          "target": "SY-12"
+        },
+        {
+          "relation": "CONNECTED_BY_ROUTE",
+          "target": "SY-G-04"
+        },
+        {
+          "relation": "LOCATED_IN_SPACE",
+          "target": "SY-C-13"
+        },
+        {
+          "relation": "LOCATED_IN_SPACE",
+          "target": "CITY-WALL-SHIP-CITY"
+        }
+      ]
+    },
+    {
+      "id": "SY-G-04",
+      "node_type": "GeoFeature",
+      "name": "海淮官驿、马陵古道与东西水陆商道",
+      "geo_role": "南北官驿、军事古道与水陆联运路线",
+      "modern_townships": [
+        "阴平镇",
+        "沭城街道",
+        "钱集镇",
+        "潼阳镇",
+        "颜集镇",
+        "扎下镇"
+      ],
+      "summary": "南北向串联阴平铺、沭城（迎恩桥接诏/承晖门入城/十字街/迎薰门南下）、钱集铺接海州与淮安府；北部潼阳镇一带为马陵古道与军事要冲；东西向衔接老沭河渡口、城内大街与颜集、扎下花木西运商道。",
+      "tags": {
+        "era_tag": [
+          "先秦春秋战国",
+          "秦汉",
+          "明代",
+          "清代",
+          "民国时期"
+        ],
+        "space_tag": [
+          "跨县域湖泊/古道",
+          "北部丘陵与边区",
+          "潼阳镇",
+          "阴平镇",
+          "钱集镇",
+          "颜集镇",
+          "扎下镇"
+        ],
+        "theme_tag": [
+          "南北官驿",
+          "东西商道",
+          "军事古道",
+          "水陆渡口"
+        ],
+        "evidence_tag": [
+          "志书明确记载"
+        ],
+        "lens_tag": [
+          "空间寻访",
+          "风物初识"
+        ]
+      },
+      "edges": [
+        {
+          "relation": "BELONGS_TO_ERA",
+          "target": "SY-12"
+        },
+        {
+          "relation": "CONNECTED_BY_ROUTE",
+          "target": "SY-G-03"
+        },
+        {
+          "relation": "LOCATED_IN_SPACE",
+          "target": "SY-C-06"
+        }
+      ]
+    },
+    {
+      "id": "SY-G-05",
+      "node_type": "GeoFeature",
+      "name": "古“潼水”脉络与潼阳、阴平北部地理走廊",
+      "geo_role": "北部古河道说法、丘陵分水岭与边区重镇空间载体",
+      "modern_townships": [
+        "潼阳镇",
+        "茆圩乡",
+        "阴平镇"
+      ],
+      "summary": "地方地名与水文沿革中存在“潼水”及“沭水夺潼水”的说法，称“潼阳”为潼水之北；北部马陵山余脉与马陵古道构成苏北少见低山丘陵与古驿军道空间，今潼阳镇驻阴平街，承袭西汉阴平县/阴平侯国故地与1940—1949年抗战潼阳县建制记忆。",
+      "tags": {
+        "era_tag": [
+          "秦汉",
+          "魏晋南北朝",
+          "民国时期",
+          "当代（1949至今）"
+        ],
+        "space_tag": [
+          "北部丘陵与边区",
+          "潼阳镇",
+          "阴平镇"
+        ],
+        "theme_tag": [
+          "湖泊演变",
+          "军事古道",
+          "边区政权",
+          "政区建制"
+        ],
+        "evidence_tag": [
+          "志书明确记载",
+          "民俗/传说衍生"
+        ],
+        "lens_tag": [
+          "考据深潜",
+          "空间寻访"
+        ]
+      },
+      "edges": [
+        {
+          "relation": "BELONGS_TO_ERA",
+          "target": "SY-02"
+        },
+        {
+          "relation": "BELONGS_TO_ERA",
+          "target": "SY-15"
+        },
+        {
+          "relation": "CONNECTED_BY_ROUTE",
+          "target": "SY-G-04"
+        },
+        {
+          "relation": "LOCATED_IN_SPACE",
+          "target": "SY-C-14"
+        }
+      ]
+    },
+    {
+      "id": "SY-G-06",
+      "node_type": "GeoFeature",
+      "name": "“五湖十八荡”湖荡洼地与明清古桥驿铺网络",
+      "geo_role": "古湖荡群落、明初古桥群与清代南北递铺系统",
+      "modern_townships": [
+        "沭城街道",
+        "桑墟镇",
+        "青伊湖镇",
+        "十字街道",
+        "扎下镇",
+        "塘沟镇",
+        "韩山镇"
+      ],
+      "summary": "据1997版《沭阳县志》水利篇（第360页）、城乡建设篇（第226页）与交通/邮电篇（第397、418页）载：境内易涝洼地91.38万亩，分布青伊湖、桑墟湖、佃湖、小陆湖等“五湖十八荡”（占耕地13.2%）；明初建桑墟桥（洪武三年冯益建）、迎恩桥（洪武八年东关圩内上寺镇何家口，跨上寺河，长10米宽4米）、文峰桥（永乐四年建，原名紫阳桥/迎薰桥，顺治十年王国泰东迁改名文峰桥）；明洪武设潼阳驿与桑墟铺，清康熙分南北递道（南路经生流、蒲沟、读书铺达桃源案河铺；北路经扎下、官庄、宣差、桑墟铺至州前总铺）。",
+      "tags": {
+        "era_tag": [
+          "明代",
+          "清代",
+          "民国时期",
+          "当代（1949至今）"
+        ],
+        "space_tag": [
+          "县域全域",
+          "古船城与城区",
+          "沭城街道",
+          "桑墟镇",
+          "青伊湖镇",
+          "扎下镇"
+        ],
+        "theme_tag": [
+          "湖泊演变",
+          "南北官驿",
+          "东西商道",
+          "礼仪地标",
+          "治水工程"
+        ],
+        "evidence_tag": [
+          "志书明确记载",
+          "地貌/古迹已变迁"
+        ],
+        "lens_tag": [
+          "考据深潜",
+          "空间寻访"
+        ]
+      },
+      "edges": [
+        {
+          "relation": "BELONGS_TO_ERA",
+          "target": "SY-12"
+        },
+        {
+          "relation": "BELONGS_TO_ERA",
+          "target": "SY-13"
+        },
+        {
+          "relation": "CONNECTED_BY_ROUTE",
+          "target": "SY-G-03"
+        },
+        {
+          "relation": "CONNECTED_BY_ROUTE",
+          "target": "SY-G-04"
+        },
+        {
+          "relation": "LOCATED_IN_SPACE",
+          "target": "SY-G-01"
+        }
+      ]
+    }
+  ],
+  "debates_and_events": [
+    {
+      "id": "SY-E-01",
+      "node_type": "HistoricalDebateOrEvent",
+      "title": "黄河夺淮与沂沭泗水系剧变",
+      "kind": "历史地理事件",
+      "summary": "1128年黄河夺淮入海后，泥沙倒灌致使沂沭泗水系紊乱、湖泊淤积与水患频仍；这一生态压力既促成明清与现代治水工程，也催生了耐水湿苗木与花木避险农业。",
+      "tags": {
+        "era_tag": [
+          "1128年黄河夺淮",
+          "宋元",
+          "明代",
+          "清代",
+          "当代（1949至今）"
+        ],
+        "space_tag": [
+          "县域全域",
+          "跨县域湖泊/古道"
+        ],
+        "theme_tag": [
+          "湖泊演变",
+          "泥沙淤积",
+          "治水工程",
+          "水患避险",
+          "花木与电商"
+        ],
+        "evidence_tag": [
+          "志书明确记载"
+        ],
+        "lens_tag": [
+          "考据深潜",
+          "风物初识"
+        ]
+      },
+      "edges": [
+        {
+          "relation": "BELONGS_TO_ERA",
+          "target": "SY-10"
+        },
+        {
+          "relation": "CAUSED_OR_SHIFTED_BY",
+          "target": "SY-G-01"
+        },
+        {
+          "relation": "CAUSED_OR_SHIFTED_BY",
+          "target": "SY-C-04"
+        }
+      ]
+    },
+    {
+      "id": "SY-E-02",
+      "node_type": "HistoricalDebateOrEvent",
+      "title": "曲阜与沭阳“中城之辩”",
+      "kind": "古典地理考据争议",
+      "summary": "围绕《春秋》《左传》所载“中城”故址，历代考据存在“曲阜说”（鲁国腹地）与“沭阳说”（结合《水经注》及方志考证认为涉古代沭水/厚丘建陵一带）两种观点，需双侧客观呈现。 1997版《沭阳县志》大事记（第40页）及文物胜迹卷（第789页）引《中国历史地名辞典》、杜预《春秋左氏传集解》（“中城，鲁极南境，在东海厚邱县西南”）及谭其骧考证，认为故址大约位于县城至庙头之间，清乾隆后因洪水冲刷地面已无存。",
+      "tags": {
+        "era_tag": [
+          "先秦春秋战国"
+        ],
+        "space_tag": [
+          "县域全域",
+          "跨县域湖泊/古道"
+        ],
+        "theme_tag": [
+          "郡县沿革"
+        ],
+        "evidence_tag": [
+          "学界存在争议",
+          "志书明确记载"
+        ],
+        "lens_tag": [
+          "考据深潜"
+        ]
+      },
+      "edges": [
+        {
+          "relation": "DEBATED_IN",
+          "target": "SY-01"
+        },
+        {
+          "relation": "LOCATED_IN_SPACE",
+          "target": "SY-C-17"
+        }
+      ]
+    },
+    {
+      "id": "SY-E-03",
+      "node_type": "HistoricalDebateOrEvent",
+      "title": "明初“洪武赶散”与苏州阊门移民",
+      "kind": "人口迁徙与宗族社会进程",
+      "summary": "元末战乱与水患导致淮海人口锐减，明初推行移民垦殖，大量苏南（含苏州阊门一带）移民迁入沭阳，影响当地宗族姓氏源流、农耕技艺与江淮官话词汇交融。",
+      "tags": {
+        "era_tag": [
+          "明代",
+          "清代"
+        ],
+        "space_tag": [
+          "县域全域"
+        ],
+        "theme_tag": [
+          "移民宗族",
+          "政区建制"
+        ],
+        "evidence_tag": [
+          "志书明确记载",
+          "民俗/传说衍生"
+        ],
+        "lens_tag": [
+          "考据深潜",
+          "乡土归心"
+        ]
+      },
+      "edges": [
+        {
+          "relation": "BELONGS_TO_ERA",
+          "target": "SY-12"
+        }
+      ]
+    },
+    {
+      "id": "SY-E-04",
+      "node_type": "HistoricalDebateOrEvent",
+      "title": "沭阳学宫、怀文（厚丘）书院与社学文脉",
+      "kind": "古代教育与文化传承脉络",
+      "summary": "据1997版《沭阳县志》教育篇（第700—701页）载：宋代沭河南岸已有县学，明洪武三年重建学宫，明代五百年间三迁二十修，清乾隆十六年定址县署东侧（城内大街34号）；明万历二十二年知县徐可达创办社学8所并设学田；清乾隆二十九年知县钱汝恭捐俸建厚丘书院（吴九龄捐膏火银千两），后改怀文书院，道光间知县王梦龄移建城内后街西首并建东西考棚，光绪间聘王翊主讲，培养出张庚铭、李映庚等进士。",
+      "tags": {
+        "era_tag": [
+          "清代",
+          "1724年海州升直隶州"
+        ],
+        "space_tag": [
+          "古船城与城区",
+          "沭城街道"
+        ],
+        "theme_tag": [
+          "书院文脉",
+          "人物事功"
+        ],
+        "evidence_tag": [
+          "志书明确记载"
+        ],
+        "lens_tag": [
+          "考据深潜"
+        ]
+      },
+      "edges": [
+        {
+          "relation": "BELONGS_TO_ERA",
+          "target": "SY-13"
+        },
+        {
+          "relation": "ASSOCIATED_WITH_PERSON",
+          "target": "SY-P-05"
+        },
+        {
+          "relation": "LOCATED_IN_SPACE",
+          "target": "SY-C-13"
+        },
+        {
+          "relation": "LOCATED_IN_SPACE",
+          "target": "SY-C-19"
+        }
+      ]
+    },
+    {
+      "id": "SY-E-05",
+      "node_type": "HistoricalDebateOrEvent",
+      "title": "“潼水”水系说法与“僮阳—潼阳县—潼阳镇”地名演变",
+      "kind": "地方地名与水文考据边界",
+      "summary": "梳理沭阳北部“潼水”及“沭水夺潼水”的地方地名沿革说法，区分南朝侨置“僮阳郡”（字作“僮”）、1940—1949年抗日民主政权“潼阳县”（字作“潼”，驻阴平街一带）及2000年阴平乡更名“潼阳镇”的三层演变，并明确标注须核对《沭阳县志》及历史地名保护名录原文、避免与其他地域“潼水”混淆。",
+      "tags": {
+        "era_tag": [
+          "魏晋南北朝",
+          "民国时期",
+          "当代（1949至今）"
+        ],
+        "space_tag": [
+          "北部丘陵与边区",
+          "潼阳镇",
+          "阴平镇"
+        ],
+        "theme_tag": [
+          "政区建制",
+          "边区政权",
+          "湖泊演变"
+        ],
+        "evidence_tag": [
+          "志书明确记载",
+          "学界存在争议",
+          "民俗/传说衍生"
+        ],
+        "lens_tag": [
+          "考据深潜",
+          "空间寻访"
+        ]
+      },
+      "edges": [
+        {
+          "relation": "BELONGS_TO_ERA",
+          "target": "SY-05"
+        },
+        {
+          "relation": "BELONGS_TO_ERA",
+          "target": "SY-15"
+        },
+        {
+          "relation": "LOCATED_IN_SPACE",
+          "target": "SY-G-05"
+        }
+      ]
+    },
+    {
+      "id": "SY-E-06",
+      "node_type": "HistoricalDebateOrEvent",
+      "title": "江淮次方言过渡带与水乡民俗肌理",
+      "kind": "方言地理与非遗民俗脉络",
+      "summary": "据1997版《沭阳县志》风俗宗教篇（第851页）及方言篇（第860页）载：沭阳方言属北方方言中江淮次方言，处北方话与江淮话过渡带，保留部分古入声字（5个声调），以沭城镇方言为代表，西南陇集、悦来、颜集带北方话特征，东南周集、张圩江淮话明显，东北青伊湖、高墟、西圩受海州灌云影响称“海灌腔”；民间亦留存丰富的“船家语言忌讳”（忌说“帆/翻”“盛/沉”“搁筷子”等）反映水网生活传统。",
+      "tags": {
+        "era_tag": [
+          "明代",
+          "清代",
+          "民国时期",
+          "当代（1949至今）"
+        ],
+        "space_tag": [
+          "县域全域",
+          "古船城与城区",
+          "沭城街道"
+        ],
+        "theme_tag": [
+          "非遗技艺",
+          "移民宗族"
+        ],
+        "evidence_tag": [
+          "志书明确记载"
+        ],
+        "lens_tag": [
+          "考据深潜",
+          "乡土归心",
+          "风物初识"
+        ]
+      },
+      "edges": [
+        {
+          "relation": "BELONGS_TO_ERA",
+          "target": "SY-13"
+        },
+        {
+          "relation": "LOCATED_IN_SPACE",
+          "target": "SY-C-01"
+        }
+      ]
+    }
+  ],
+  "city_wall_ship_city": {
+    "node_type": "GeoFeatureCluster",
+    "subject": "沭阳县城（别称：船城）",
+    "verification_status": "已多源核对；一手文献为清代官修《古今图书集成》，康熙《沭阳县志》原刻本未直接调阅",
+    "source_hierarchy": [
+      {
+        "id": "S1",
+        "level": "primary",
+        "title": "《钦定古今图书集成·方舆汇编·职方典》第七四三卷《淮安府部·沭阳县城池》",
+        "date": "约清康熙末—雍正初（1700—1725）",
+        "carrier": "维基文库影印本 Volume 120, djvu/27—28 页（尚未校对）",
+        "url": "https://zh.wikisource.org/wiki/Page:Gujin_Tushu_Jicheng,_Volume_120_(1700-1725).djvu/27",
+        "url_continuation": "https://zh.wikisource.org/wiki/Page:Gujin_Tushu_Jicheng,_Volume_120_(1700-1725).djvu/28",
+        "note": "记事止于康熙十三年张奇抱修复，与康熙《沭阳县志》成书时间吻合，史源即康熙志。本次核对以本条为准。",
+        "reliability": "高"
+      },
+      {
+        "id": "S2",
+        "level": "primary_bibliography",
+        "title": "康熙《沭阳县志》四卷（张奇抱修、胡简敬纂，康熙十三年1674刻本）卷一建置·城池",
+        "date": "1674",
+        "carrier": "高清PDF影印（稀见，本次未直接调阅原文）",
+        "url": "https://www.vcchar.com/?p=12844",
+        "note": "现存最早的沭阳县志。始修康熙十二年十月，成于十三年八月，记事止康熙十二年。卷一含城池（兵御、街市、集镇、驿递附）。",
+        "reliability": "高（书目层面）"
+      },
+      {
+        "id": "S3",
+        "level": "primary_alternate",
+        "title": "《钦定古今图书集成·经济汇编·考工典》第二十卷·沭阳县城池",
+        "date": "清",
+        "url": "https://zh.wikisource.org/wiki/欽定古今圖書集成/經濟彙編/考工典/第020卷",
+        "note": "同书另一摘要系统，作「周围八里四十七丈，高二丈，厚如之」，与职方典本互有出入。",
+        "reliability": "中"
+      },
+      {
+        "id": "S4",
+        "level": "secondary_transcription",
+        "title": "蒋志格《地名探源之沭阳历史地理志（二）》",
+        "date": "2021-10-09",
+        "url": "https://www.toutiao.com/article/7016804086678913549",
+        "note": "与S1文本几乎逐字相同，但将「三门」误断为「二尺三」，需注意。",
+        "reliability": "中"
+      },
+      {
+        "id": "S5",
+        "level": "secondary_paraphrase",
+        "title": "胡新年《沭阳县古城记》",
+        "date": "2026-01-17",
+        "url": "http://mp.weixin.qq.com/s?__biz=MzYyMTM0MjMwMw==&mid=2247485003&idx=1&sn=c54d1005b7ea3d2b6586b5a4e8f4b1f3",
+        "note": "白话转述，含乾隆重修、光绪门楼、1938拆城、1958拆城等沿革。",
+        "reliability": "中"
+      },
+      {
+        "id": "S6",
+        "level": "secondary_paraphrase",
+        "title": "夏炳文《沭阳城墙》",
+        "date": "2019-07-14",
+        "url": "http://mp.weixin.qq.com/s?__biz=MjM5NDkyMjk4OA==&mid=2650110179&idx=1&sn=499c038288d22379b10a7fb406dddc6c",
+        "note": "白话转述，含「万历二十四年笔误说」、船城诗句、道光十八年碑记等；有「五个城楼一个窝铺」误读。",
+        "reliability": "中"
+      },
+      {
+        "id": "S7",
+        "level": "secondary_rigorous",
+        "title": "「沭水之间」《沭阳的城，是一条船》",
+        "date": "2026-10-20",
+        "url": "http://mp.weixin.qq.com/s?__biz=MzY5NjQ3MjUwMw==&mid=2247484117&idx=1&sn=f05f5bbaf2deacbe4775cb10d99883b6",
+        "note": "明确标注出处为《古今图书集成·方舆汇编·职方典》第七四三卷「淮安府部·沭阳县城池」，考据较严谨，断句正确。",
+        "reliability": "较高"
+      },
+      {
+        "id": "S8",
+        "level": "secondary_transcription",
+        "title": "《走过清江到过淮，不如沭阳城内街》（引正德《淮安府志》卷五）",
+        "url": "https://www.toutiao.com/article/7343463875981787660/",
+        "note": "转录正德《淮安府志》卷五：「沭阳县城，旧无城池……池深一丈……」；原刻本未直接调阅。",
+        "reliability": "中"
+      },
+      {
+        "id": "S9",
+        "level": "secondary_reference",
+        "title": "全历史／Wikiwand「沭阳县」条目（城市建设·古代）",
+        "url": "https://www.allhistory.com/article/new/59edb9ce1bc92219847002ef",
+        "note": "含米制折算与乾隆三十一年重修数据；南门误作「近薰门」。",
+        "reliability": "中低"
+      }
+    ],
+    "primary_quotation": {
+      "source_id": "S1",
+      "source_volume": "职方典卷743·淮安府部·沭阳县城池",
+      "script": "繁体（据影印转录）",
+      "text_page_27": "沭陽縣城池，舊無城池。明正德六年，流賊犯境。七年，知縣易瓚築土城，週圍八百九十四丈四尺，高二丈二尺，三門外壕深一丈九尺。九年，知府薛𨭉具甎甓包城，上請未修。嘉靖年，河決，衝東城，沒戴家巷并東門橋。隆慶五年，決東子城、小南門一帶，半湮於河。因北徙，勢卑隘，內逼外削。萬曆二年決，并李巷城西角，半湮，二十年。",
+      "text_page_28": "知縣徐可達議以甎修。四十四年，知縣杜從心修葺堅固，周八百四十丈，高十七尺，三城樓五，窩鋪一，敵臺一千七百九十七垛。建東西兩城房。正東門曰「承暉門」，正西門曰「宣義門」，正南門曰「迎薰門。」沿東數十步，小南門曰「聚奎門」，以如船形，故無北門。崇禎十五年，知縣劉士璟加高垛，四圍鑿池。皇清康熙七年六月十七日，地大震，崩塌城南一帶，四圍垛俱墜。十三年，知縣張奇抱修復加垛如制。",
+      "critical_reading_note": "影印转录的标点「三城樓五，窩鋪一，敵臺一千七百九十七垛」当读作「三城楼、五窝铺、一敌台、一千七百九十七垛」。"
+    },
+    "supplementary_quotation": {
+      "source_id": "S9",
+      "work": "民国《重修沭阳县志》卷一",
+      "text": "沭阳城正东门曰承晖，正西门曰宣义，正南门曰迎薰，沿东数十步小南门曰聚奎。形式如船，故无北门。",
+      "note": "该文字由S9及微信公众号文章引述，民国志原刻本未直接调阅。"
+    },
+    "structured_data": {
+      "soil_wall": {
+        "event": "知县易瓒筑土城",
+        "date": "明正德七年（1512）",
+        "perimeter_zhang": 894,
+        "perimeter_chi": 4,
+        "perimeter_meters_approx": 2981,
+        "height_zhang": 2,
+        "height_chi": 2,
+        "height_meters_approx": 7.3,
+        "gates_count": 3,
+        "moat_depth_zhang": 1,
+        "moat_depth_chi": 9,
+        "moat_note": "三门，外壕深一丈九尺",
+        "source_id": "S1"
+      },
+      "planned_brick_wall": {
+        "event": "知县徐可达议以砖修（未竟）",
+        "date": "明万历二十年（1592）",
+        "perimeter_zhang": 855,
+        "perimeter_meters_approx": 2850,
+        "height_zhang": 2,
+        "bricks_per_zhang": 3600,
+        "lime_dan_per_zhang": 10,
+        "total_bricks": 2203000,
+        "total_lime_dan": 8550,
+        "fuel": "马厂地蒯草烧砖",
+        "outcome": "工未半，大河决口，停工",
+        "source_id": "S5,S6,S7",
+        "note": "详细工料数字不见于S1转录，为今人据县志转述。"
+      },
+      "brick_wall_ship_city": {
+        "event": "知县杜从心修葺坚固，砖城建成（船城）",
+        "date": "明万历四十四年（1616）",
+        "perimeter_zhang": 840,
+        "perimeter_meters_approx": 2800,
+        "height_chi": 17,
+        "height_zhang_chi": "1丈7尺",
+        "height_meters_approx": 5.7,
+        "towers": 3,
+        "guard_sheds_wo_pu": 5,
+        "enemy_platforms_di_tai": 1,
+        "crenellations_duo": 1797,
+        "east_west_guard_rooms": 2,
+        "shape": "船形",
+        "north_gate": false,
+        "north_gate_reason": "北为船底，开门则漏水（风水之说）",
+        "nickname": "船城",
+        "source_id": "S1",
+        "disputed_year": {
+          "alternative": "万历二十四年（1596）",
+          "proposer": "夏炳文（S6）",
+          "claim": "县志「四十四年」应为「二十四年」笔误",
+          "assessment": "S1、S3、S4、S5、S7均作「四十四年」，缺乏版本依据，宜从四十四年。",
+          "addendum_v251": {
+            "conclusion": "1596 说可解释为「莅任年」与「建城年」的混淆，而非「四十四年」笔误。",
+            "evidence": "1997版《沭阳县志》大事记（书页12）：「万历二十四年（1596）杜从心莅任……万历四十四年（1616）知县杜从心建砖城，设东、南、西三正门，外设小南门，城为船形。」",
+            "source_excerpt": "PS-02 / PS-03",
+            "note": "本条为追加校注，原文 disputed_year 字段保持不动（只增不改）。"
+          }
+        }
+      },
+      "qianlong_rebuild": {
+        "event": "知县钱汝恭申请、倪学洙等督办重修",
+        "date": "申请乾隆二十六年（1761），开工乾隆三十一年（1766）",
+        "perimeter_zhang": 950,
+        "perimeter_chi": 7,
+        "perimeter_meters_approx": 3170,
+        "height_zhang": 2,
+        "gate_platforms": 4,
+        "gate_towers": 4,
+        "gates_per_tower": 3,
+        "cannon_emplacements": 1,
+        "gate_guard_rooms": 4,
+        "inner_earth_ramp_tonew": "土牛",
+        "stone_revetment_zhang": 160,
+        "stone_revetment_meters_approx": 530,
+        "expenditure_taels": 73078,
+        "expenditure_note": "七万三千七十八两有奇",
+        "shape_unchanged": true,
+        "source_id": "S5,S6,S9",
+        "note": "乾隆朝数据不见于S1（成书早于乾隆），为今人据后志转述，宜核乾隆志/民国志原文。"
+      },
+      "gates": [
+        {
+          "name": "承晖门",
+          "direction": "正东",
+          "meaning": "迎接晨光（迎日）",
+          "source_id": "S1",
+          "later_fate": "1923年吴印咸摄影《晓市》拍摄于此；今仅存地名"
+        },
+        {
+          "name": "宣义门",
+          "direction": "正西",
+          "meaning": "宣扬礼义；西方属金，应「金汤永固」",
+          "source_id": "S1",
+          "later_fate": "光绪二十八年（1902）重建门楼，用钱一千一百五十七千六百八十七文"
+        },
+        {
+          "name": "迎薰门",
+          "direction": "正南",
+          "meaning": "薰风自南至（迎纳和薰之风）",
+          "source_id": "S1",
+          "later_fate": "光绪二十九年（1903）因门楼将倾拆除；2019年于城内大街与北京北路交叉口复建"
+        },
+        {
+          "name": "聚奎门",
+          "direction": "小南门（沿东数十步）",
+          "meaning": "奎为星宿，主文运，魁星聚集",
+          "source_id": "S1",
+          "later_fate": "光绪十八年（1892）门楼被风雨吹塌，后未重建"
+        },
+        {
+          "name": "北门",
+          "direction": "正北",
+          "exists": false,
+          "reason": "以如船形，故无北门；北为船底，开门漏水",
+          "source_id": "S1"
+        }
+      ],
+      "poem": {
+        "text": "而今连堡三门外，一路围墙似航船",
+        "attributed_to": "杜从心（明万历间沭阳知县）",
+        "source_id": "S6,S7",
+        "note": "今人多处转引，未检出原始出处（疑出康熙志《艺文》或杜氏别集），引用时宜注明「据今人转引」。"
+      }
+    },
+    "chronology": [
+      {
+        "date": "北周建德七年（578）",
+        "event": "改怀文县为沭阳县，因治所位于沭河北岸得名"
+      },
+      {
+        "date": "明正德六年（1511）",
+        "event": "流贼犯境，民无所守，县旧无城池",
+        "source_id": "S1,S8"
+      },
+      {
+        "date": "明正德七年（1512）",
+        "event": "知县易瓒筑土城，周894丈4尺，高2丈2尺，三门，外壕深一丈九尺",
+        "source_id": "S1"
+      },
+      {
+        "date": "明正德九年（1514）",
+        "event": "淮安知府薛𨭉具砖甓包城，上请未修",
+        "source_id": "S1"
+      },
+      {
+        "date": "明嘉靖年间",
+        "event": "河决，冲东城，没戴家巷并东門橋",
+        "source_id": "S1"
+      },
+      {
+        "date": "明隆庆五年（1571）",
+        "event": "河决，东子城、小南门一带半湮于河；因北徙，势卑隘，内逼外削",
+        "source_id": "S1"
+      },
+      {
+        "date": "明万历二年（1574）",
+        "event": "河决，李巷城西角半湮",
+        "source_id": "S1"
+      },
+      {
+        "date": "明万历二十年（1592）",
+        "event": "知县徐可达议以砖修，丈量规划，工未半因河决停工",
+        "source_id": "S1,S5"
+      },
+      {
+        "date": "明万历四十四年（1616）",
+        "event": "知县杜从心建成砖城，周840丈、高17尺、1797垛，形如船，无北门，称「船城」",
+        "source_id": "S1",
+        "significance": "船城形成的关键节点"
+      },
+      {
+        "date": "明崇祯十五年（1642）",
+        "event": "知县刘士璟加高城垛，四围凿池",
+        "source_id": "S1"
+      },
+      {
+        "date": "明崇祯十七年（1644）",
+        "event": "知县石炜然建敌楼四座",
+        "source_id": "S5,S6"
+      },
+      {
+        "date": "清康熙七年六月十七日（1668-07-25）",
+        "event": "郯城8.5级大地震，地大震，崩塌城南一带，四围垛俱墜",
+        "source_id": "S1"
+      },
+      {
+        "date": "清康熙十三年（1674）",
+        "event": "知县张奇抱修复加垛如制；同年康熙《沭阳县志》成书",
+        "source_id": "S1,S2"
+      },
+      {
+        "date": "清乾隆二十六年（1761）",
+        "event": "知县钱汝恭申请重修",
+        "source_id": "S5,S6"
+      },
+      {
+        "date": "清乾隆三十一年（1766）",
+        "event": "重修，周950丈7尺、高2丈，池仍保持船形；耗银73078两有奇",
+        "source_id": "S5,S6,S9"
+      },
+      {
+        "date": "清同治初年",
+        "event": "修西北城墙一段，记载散佚不全",
+        "source_id": "S5,S6"
+      },
+      {
+        "date": "清光绪十八年（1892）",
+        "event": "风雨大作，聚奎门门楼倒塌",
+        "source_id": "S5,S6"
+      },
+      {
+        "date": "清光绪二十一年（1895）",
+        "event": "知县龙璋修筑城垣",
+        "source_id": "S5,S6"
+      },
+      {
+        "date": "清光绪二十八年（1902）",
+        "event": "知县高振声委邑绅募捐重建承晖、宣义门楼；聚奎门楼未复",
+        "source_id": "S5,S6"
+      },
+      {
+        "date": "清光绪二十九年（1903）",
+        "event": "知县叶元鋆因迎薰门楼将倾，与绅士商议拆除",
+        "source_id": "S5,S6,S9"
+      },
+      {
+        "date": "1938年11月",
+        "event": "抗战焦土政策，县长夏鼎文奉令拆城墙，城砖归己",
+        "source_id": "S5,S6"
+      },
+      {
+        "date": "1939年",
+        "event": "日军占沭阳，拆城砖修碉堡工事",
+        "source_id": "S5,S6,S7"
+      },
+      {
+        "date": "1958年",
+        "event": "拆除剩余城墙，修建道路，古城墙基本消失",
+        "source_id": "S5,S6"
+      },
+      {
+        "date": "1987年",
+        "event": "疏浚沭河发现古城墙遗迹，存道光十八年（1838）王梦龄监修碑记；县政府作保护性修补",
+        "source_id": "S6"
+      },
+      {
+        "date": "2018—2019年",
+        "event": "启动古城墙遗址保护与城门复建；2019年迎薰门在城内大街与北京北路交叉口建成",
+        "source_id": "S5,S7"
+      }
+    ],
+    "textual_criticism": [
+      {
+        "id": "TC1",
+        "item": "土城高度断句",
+        "erroneous": "高二丈二尺三（见S4）",
+        "corrected": "高二丈二尺，三门，外壕深一丈九尺（据S1）",
+        "explanation": "S4将「三门」的「三」误连上前句作「二尺三」。S7已正确读作「高二丈二尺，三面挖了城壕，深一丈九尺」。"
+      },
+      {
+        "id": "TC2",
+        "item": "南门名称",
+        "erroneous": "近薰门（见S9）",
+        "corrected": "迎薰门（据S1原文「正南門曰迎薰門」）",
+        "explanation": "「近」为「迎」之误字。"
+      },
+      {
+        "id": "TC3",
+        "item": "城楼与窝铺数量",
+        "erroneous": "五个城楼，一个窝铺（见S6）",
+        "corrected": "三城楼、五窝铺、一敌台、1797垛（据S1）",
+        "explanation": "S6将「三城楼五窝铺」误读为「五城楼一窝铺」。"
+      },
+      {
+        "id": "TC4",
+        "item": "砖城建成纪年",
+        "erroneous": "万历二十四年（1596，见S6笔误说）",
+        "corrected": "万历四十四年（1616，据S1、S3、S4、S5、S7）",
+        "explanation": "「笔误说」缺乏版本依据，宜从四十四年。"
+      },
+      {
+        "id": "TC5",
+        "item": "船城诗句出处",
+        "status": "未确证",
+        "explanation": "「而今连堡三门外，一路围墙似航船」为今人多处转引（S6、S7），未检出原始文献出处。"
+      },
+      {
+        "id": "TC6",
+        "item": "土城壕深",
+        "divergence": "S1作「外壕深一丈九尺」；S8引正德《淮安府志》卷五作「池深一丈」",
+        "explanation": "两书记述不同，可能是不同时期或不同测量口径，引用时宜并列注明。"
+      }
+    ],
+    "citation_recommendation": "《钦定古今图书集成·方舆汇编·职方典》卷七四三《淮安府部·沭阳县城池》，据维基文库影印本（清康熙雍正间刻本）Volume 120 第27—28页；原史料出自康熙《沭阳县志》卷一「建置·城池」（张奇抱修、胡简敬纂，康熙十三年刻本）。",
+    "notes_for_use": [
+      "乾隆朝以后沿革数据均来自今人转述，正式著述前应核乾隆《沭阳县志》或民国《重修沭阳县志》原文。",
+      "「船城」诗句、徐可达工料数字、乾隆工程银两等，均属二手转引，宜标注「据今人转引」。",
+      "康熙《沭阳县志》原刻本为稀见文献，本次未能直接调阅卷一城池篇影印原文；若需逐字引文，建议查阅国家图书馆或地方志影印丛书。",
+      "维基文库影印页标注「此页尚未校对」，引用的繁体文字据影印转录，正式出版前建议再核原刻本图像。"
+    ],
+    "tags": {
+      "era_tag": [
+        "明代",
+        "清代",
+        "民国时期",
+        "当代（1949至今）"
+      ],
+      "space_tag": [
+        "古船城与城区",
+        "沭城街道"
+      ],
+      "theme_tag": [
+        "船形城郭",
+        "政区建制",
+        "南北官驿",
+        "东西商道"
+      ],
+      "evidence_tag": [
+        "志书明确记载",
+        "学界存在争议",
+        "地貌/古迹已变迁"
+      ],
+      "lens_tag": [
+        "考据深潜",
+        "空间寻访",
+        "乡土归心",
+        "风物初识"
+      ]
+    },
+    "edges": [
+      {
+        "relation": "BELONGS_TO_ERA",
+        "target": "SY-12"
+      },
+      {
+        "relation": "BELONGS_TO_ERA",
+        "target": "SY-13"
+      },
+      {
+        "relation": "CONNECTED_BY_ROUTE",
+        "target": "SY-G-03"
+      },
+      {
+        "relation": "CONNECTED_BY_ROUTE",
+        "target": "SY-G-04"
+      },
+      {
+        "relation": "LOCATED_IN_SPACE",
+        "target": "SY-C-13"
+      },
+      {
+        "relation": "GEO_LOCATED_AT",
+        "target": "SY-L-01"
+      },
+      {
+        "relation": "GEO_LOCATED_AT",
+        "target": "SY-L-02"
+      },
+      {
+        "relation": "GEO_LOCATED_AT",
+        "target": "SY-L-03"
+      },
+      {
+        "relation": "GEO_LOCATED_AT",
+        "target": "SY-L-04"
+      },
+      {
+        "relation": "GEO_LOCATED_AT",
+        "target": "SY-L-05"
+      },
+      {
+        "relation": "HAS_MEASUREMENT",
+        "target": "SY-M-01"
+      }
+    ],
+    "annals_1997_cross_reference": {
+      "source": "1997版《沭阳县志》第五篇《城乡建设·第二章 县城建设·第一节 城池》（第219页）及第一篇《治所简介·第二节 沐城》（第135页）",
+      "recorded_dimensions": {
+        "soil_wall_1512": "周长2981.3米，高7.6米",
+        "brick_wall_1616": "周长2520米，高5.1米，城楼5座，窝铺1处，城垛1797个，东、西城房各1个，四门：正东承晖门、正西宣义门、正南迎薰门、小南门聚奎门，船形无北门",
+        "qianlong_rebuild_1766": "周长2852.1米，高6米，城台、城楼各4座，城楼设炮3门，军房4所，城内筑土牛城，南城墙濒河，花资7578两银"
+      },
+      "note": "1997版县志已折算为米制，其中万历砖城周长2520米、高5.1米及城楼/窝铺数字、乾隆银两7578两与《古今图书集成》/二手转述（2800米、5.7米、三城楼五窝铺、73078两）存在计量折算与传抄差异，保留双口径对照供严谨考据。"
+    },
+    "modern_reconstruction": {
+      "landmark_id": "SY-L-01",
+      "measurement_id": "SY-M-01",
+      "note": "2019 年复建迎薰门为当代仿古建筑，尺寸与明清原门无对应关系，仅可作风貌参照。"
+    },
+    "landmark_module": "landmark_geodata",
+    "geo_caveat": "四门与城墙遗址坐标见 landmark_geodata（SY-L-01—SY-L-05），均为文献推定值，误差 250—700 m，详见 SY-M-02 校验记录。"
+  },
+  "errata_log": [
+    {
+      "errata_id": "ERR-01",
+      "target_node": "SY-01",
+      "category": "志书与通史建制口径差异",
+      "issue": "秦代置厚丘县所隶属郡名，前期条目仅标“东海郡”。",
+      "correction": "1997版《沭阳县志》（第40、126页）明载秦代“初属薛郡，后改属郯郡”；东海郡系汉高祖五年（前202年）后建制，已在SY-01中并列注明。"
+    },
+    {
+      "errata_id": "ERR-02",
+      "target_node": "SY-06",
+      "category": "1997版《沭阳县志》内部纪年自相矛盾",
+      "issue": "北周改怀文县为沭阳县年份，同书两处记载差一年。",
+      "correction": "大事记（第42页）与建置沿革（第126页）作“北周武帝建德七年（578）”，治所简介·怀文故城（第134页）误作“建德六年（577）”。核《周书》及正史地理志，应以建德七年（578年）为准。"
+    },
+    {
+      "errata_id": "ERR-03",
+      "target_node": "SY-13",
+      "category": "1997版《沭阳县志》大事记明显笔误",
+      "issue": "大事记（第49页）雍正二年（1724）条目误刊为“沭阳划归淮安府”。",
+      "correction": "恰与史实相反。明代至清康熙朝沭阳本属淮安府海州，雍正二年（1724年）海州升直隶州，沭阳脱离淮安府改属海州直隶州（同书第127页建置沿革记载正确）。"
+    },
+    {
+      "errata_id": "ERR-04",
+      "target_node": "SY-P-12",
+      "category": "OCR形近字误识与漏字",
+      "issue": "1997版县志OCR将清代才子“徐璈”误识为“徐磅”，将吴甸华“字南畇”漏印为“字南，”。",
+      "correction": "据清代艺文目录（《天爵堂集》《肩凤斋存稿》作者实为徐璈）及科举题名录，将“徐磅”刊正为“徐璈”、“字南”补正为“字南畇”，并保留OCR原误字备注以便检索。"
+    },
+    {
+      "errata_id": "ERR-05",
+      "target_node": "SY-C-10",
+      "category": "现代行政区划归属笔误",
+      "issue": "旧版知识库将“千年八庙”归入“胡集镇八庙村”。",
+      "correction": "据1997版《沭阳县志》（第133、157页），八庙村历属章集区、章集乡（今章集街道），已更正为“章集街道（原章集乡）八庙村”。"
+    },
+    {
+      "errata_id": "ERR-06",
+      "target_node": "SY-C-19",
+      "category": "1997版《沭阳县志》同段人名异写",
+      "issue": "教育卷（第701页）光绪五年怀文书院主讲，首句作“著名学者王谢”，次句作“投足于王翊门下。王翊每月命题课士”。",
+      "correction": "“王谢”系“王翊”形近排印之误，已在SY-C-19中刊正说明。"
+    },
+    {
+      "errata_id": "ERR-07",
+      "target_node": "SY-L-13 / SY-C-08 / SY-P-07",
+      "category": "地望与人名纠偏（胡家花园归新河周圈，纠「塘沟/胡简斋」误传）",
+      "issue": "早期网络资料误将沭阳胡家花园归入塘沟镇、误作「胡简斋」，或将南京秦淮区省级文保「胡家花园（愚园）」头衔混同于沭阳胡家花园。",
+      "correction": "核实沭阳胡家花园位于新河镇周圈村（明嘉靖胡琏始建、清康熙胡简敬扩建，国家 3A 景区，素称「淮海第一园」），已统一将 SY-L-13、SY-C-08、SY-P-07 与 SY-C-20 归位新河镇，严禁再误归塘沟镇或冒称省级文保。"
+    },
+    {
+      "errata_id": "ERR-08",
+      "target_node": "CITY-WALL-SHIP-CITY",
+      "category": "度量衡折算与多志传抄差异",
+      "issue": "明万历砖城周长（840丈）1997版县志折算为2520米、高5.1米，而按明清营造尺（1丈≈3.33米）折算约2800米、高5.7米；城楼窝铺《古今图书集成》作“三城楼五窝铺”，1997版县志作“城楼5座、窝铺1处”；乾隆重修经费二说作73078两与7578两。",
+      "correction": "保留《古今图书集成》职方典（S1）与1997版《沭阳县志》（第219页）双口径原文及折算说明，禁止模型擅自合并或捏造单一数字。"
+    },
+    {
+      "errata_id": "ERR-09",
+      "target_node": "SY-M-01 / SY-L-01",
+      "category": "同一工程双口径数据",
+      "issue": "迎薰门复建总高，规划公示作 21.05 m，省自然资源厅建成表述作 20.7 m。",
+      "correction": "二者相差 0.35 m，疑为脊饰计不计入。建模与制图取 21.05 m，文字说明须并列「建成表述 20.7 m」，不得只取单一值。"
+    },
+    {
+      "errata_id": "ERR-10",
+      "target_node": "SY-C-21 / SY-L-11",
+      "category": "网络流传异说待核",
+      "issue": "文峰塔始建年，网络及部分地方文章作「万历三十三年（1605）」，1997版《沭阳县志》作万历二十九年（1601）。",
+      "correction": "以县志 1601 年为准（李化春迁儒学于城东同年建塔）；1605 说暂未见志书或碑刻依据，列为待核异说。"
+    },
+    {
+      "errata_id": "ERR-11",
+      "target_node": "SY-C-21 / SY-L-11",
+      "category": "史实与口碑并存",
+      "issue": "文峰塔 1938 年毁因，有「日军炸毁」与「地方当局为防日机定位自行拆除」两说。",
+      "correction": "本包倾向后者：同期城墙亦由县长夏鼎文奉焦土政策拆除（见 CITY-WALL-SHIP-CITY 年表），逻辑一致；但未获志书原文，正式著述须并列两说并注「待核」。"
+    },
+    {
+      "errata_id": "ERR-12",
+      "target_node": "landmark_geodata",
+      "category": "新增数据类型的使用边界",
+      "issue": "v2.5.0 新增的 27 个地标坐标全部为文献/地名推定值，非实测。",
+      "correction": "引用时须同时给出 accuracy_m 与 method，并声明「未实测」；禁止表述为「坐标」「定位」而不带误差量级，禁止用于导航、边界认定或考古布方。"
+    },
+    {
+      "errata_id": "ERR-13",
+      "target_node": "CITY-WALL-SHIP-CITY",
+      "category": "年代性质混淆（追加校注）",
+      "issue": "旧条目载夏炳文主张「四十四年应为二十四年笔误」，长期以「两说并存」处理。",
+      "correction": "据1997版县志大事记书页12，1596 是杜从心莅任年、1616 是建砖城年，相隔二十年，二者性质不同，非同一纪年的异文。宜改判为「混淆莅任与竣工」，原字段保留并以 addendum_v251 挂载校注。"
+    },
+    {
+      "errata_id": "ERR-14",
+      "target_node": "SY-L-18 / SY-C-22",
+      "category": "坐标方向错误与工程数据缺漏",
+      "issue": "v2.5.0 将沭阳闸推定为 118.78,34.145（城北），方向完全错误；并称「未获闸孔规模数据」。",
+      "correction": "县志书页304与县政府公示均作「沭城西南9公里」，腾讯地图 POI 为 118.726195,34.063515；据以纠正。工程数据补入：1958-08-16 开工、1959-10-15 竣工、25孔上层闸、22孔下层涵。"
+    },
+    {
+      "errata_id": "ERR-15",
+      "target_node": "SY-L-18 / SY-L-28",
+      "category": "配图误挂与同名异实",
+      "issue": "S01 图面文字为「沭阳九孔闸」，v2.5.0 挂于沭阳闸名下。",
+      "correction": "沭阳闸为 25 孔；「九孔闸」是南偏泓闸的俗名（新沂河大桥西南约 2 公里，1967 年移建现址）。图 S01 改挂 SY-L-28 / SY-C-28，新增两节点承接。"
+    }
+  ],
+  "landmark_geodata": [
+    {
+      "id": "SY-L-01",
+      "node_type": "LandmarkGeoNode",
+      "name": "迎薰门",
+      "aliases": [
+        "迎熏门",
+        "正南门",
+        "南城门",
+        "近薰门"
+      ],
+      "category": "城门城垣",
+      "existence_status": "复建（2019 立项，2020-03 开工、2020-12 竣工开放）",
+      "heritage_level": "市级文物保护单位（城墙遗址范围）",
+      "location_text": "沭城街道，北京路与城内大街交叉口，横跨北京路，西临内沭河",
+      "geo": {
+        "crs": "WGS84",
+        "wgs84": [
+          118.7695,
+          34.1076
+        ],
+        "gcj02": [
+          118.774915,
+          34.106277
+        ],
+        "accuracy_m": 250,
+        "accuracy_grade": "A（<300m）",
+        "method": "按公开报道「横跨北京路、位于内沭河南岸」落点；未做现场 GNSS 实测",
+        "verification": "未实测：本机无 GNSS 设备、未取得天地图/高德 API 密钥，坐标为文献与地名推定值",
+        "positional_uncertainty_m": 250,
+        "accuracy_m_status": "已弃用别名，等同 positional_uncertainty_m"
+      },
+      "linked_kb_nodes": [
+        "CITY-WALL-SHIP-CITY",
+        "SY-G-03"
+      ],
+      "summary": "沭阳古船城正南门。明正德七年（1512）筑土城时有门；万历四十四年（1616）知县杜从心改筑砖城，门楼踵事增华。清光绪二十九年（1903）因门楼将倾拆去，1938 年后城墙陆续拆毁，仅存地名与残垣。2019 年按古县志形制复建，现为迎薰门遗址公园主体，三拱四车道，总高 21.05 m（设计公示口径）。",
+      "geo_usage_note": "本点位为文献落点，误差量级 250 m；复建门横跨北京路，实际门洞轴线与旧城南墙基线并不完全重合，历史地理分析应以 CITY-WALL-SHIP-CITY 的年表为据，勿以复建位置反推古城南墙精确走向。",
+      "media": {
+        "count": 34,
+        "dir": "media/迎薰门/",
+        "items": [
+          {
+            "file": "media/迎薰门/正面实景/A01_正面全景_1707x1280.jpg",
+            "role": "主参考：正面比例、三拱、瓦顶、脊饰",
+            "verified": "已核（沭阳迎薰门实景/图纸）",
+            "source_page": "https://mbd.baidu.com/newspage/data/dtlandingwise?nid=dt_5094958917730958057&amp;sourceFrom=homepage",
+            "original_url": "https://b0.bdstatic.com/ugc/rJOCaFTTSLZQfesitfxDBge8773dc3a6047ca5a0e34090dd26a023.jpg@h_1280"
+          },
+          {
+            "file": "media/迎薰门/正面实景/A02_正面近景_傍晚_1080x791.jpg",
+            "role": "正面细节：拱券贴面、条石基座、木构",
+            "verified": "已核（沭阳迎薰门实景/图纸）",
+            "source_page": "",
+            "original_url": ""
+          },
+          {
+            "file": "media/迎薰门/正面实景/A03_正面_带垛口_1080x807.jpg",
+            "role": "最终形态：女儿墙垛口、两侧城墙",
+            "verified": "已核（沭阳迎薰门实景/图纸）",
+            "source_page": "https://www.163.com/dy/article/FUA04DAM0534B3WM.html",
+            "original_url": "https://dingyue.ws.126.net/2020/1220/5beeca7fj00qlmjai002yc000u000mfm.jpg"
+          },
+          {
+            "file": "media/迎薰门/正面实景/A04_正面宽幅_670x332.jpg",
+            "role": "正面宽幅，观察整体轮廓",
+            "verified": "已核（沭阳迎薰门实景/图纸）",
+            "source_page": "http://www.sohu.com/a/347746599_238499",
+            "original_url": "https://5b0988e595225.cdn.sohucs.com/images/20191018/6b1ca29c0b764bcab7c6bcaaf788c208.jpeg"
+          },
+          {
+            "file": "media/迎薰门/正面实景/A05_正面远景_600x336.jpg",
+            "role": "远观整体比例",
+            "verified": "已核（沭阳迎薰门实景/图纸）",
+            "source_page": "https://baijiahao.baidu.com/s?id=1618998292222728043",
+            "original_url": "https://f10.baidu.com/it/u=2328970713,1579686514&fm=173&app=49&f=JPEG?w=600&h=336&s=B90664D95E013D55143081110300909B&access=215967316"
+          },
+          {
+            "file": "media/迎薰门/正面实景/A06_正面宽幅2_670x289.jpg",
+            "role": "正面宽幅，光线均匀",
+            "verified": "已核（沭阳迎薰门实景/图纸）",
+            "source_page": "https://www.163.com/dy/article/FUA04DAM0534B3WM.html",
+            "original_url": "https://dingyue.ws.126.net/2020/1220/84dc1bacj00qlmjai000pc000im0081m.jpg"
+          },
+          {
+            "file": "media/迎薰门/正面实景/A07_正面黄昏_640x469.jpg",
+            "role": "黄昏光线与材质色调",
+            "verified": "已核（沭阳迎薰门实景/图纸）",
+            "source_page": "http://baijiahao.baidu.com/s?id=1686575827182816455&amp;wfr=spider&amp;for=pc",
+            "original_url": ""
+          },
+          {
+            "file": "media/迎薰门/正面实景/A08_正面雾景_1000x750.jpg",
+            "role": "雾天氛围参考",
+            "verified": "已核（沭阳迎薰门实景/图纸）",
+            "source_page": "http://new.qq.com/omn/20201215/20201215a0b0ld00.html",
+            "original_url": "https://inews.gtimg.com/newsapp_bt/0/12913024449/1000"
+          },
+          {
+            "file": "media/迎薰门/正面实景/A09_正面晴天_1080x737.jpg",
+            "role": "晴天正面",
+            "verified": "已核（沭阳迎薰门实景/图纸）",
+            "source_page": "http://www.sohu.com/a/440452902_668341",
+            "original_url": "https://p5.itc.cn/q_70/images03/20201225/04b906ee415c4d53ac12f317544aecb8.jpeg"
+          },
+          {
+            "file": "media/迎薰门/正面实景/A10_正面近景_640x478.jpg",
+            "role": "近景砖墙细节",
+            "verified": "已核（沭阳迎薰门实景/图纸）",
+            "source_page": "http://baijiahao.baidu.com/s?id=1686575827182816455&amp;wfr=spider&amp;for=pc",
+            "original_url": ""
+          },
+          {
+            "file": "media/迎薰门/正面实景/A11_正面道路视角_600x357.jpg",
+            "role": "道路透视参考",
+            "verified": "已核（沭阳迎薰门实景/图纸）",
+            "source_page": "https://baijiahao.baidu.com/s?id=1618998292222728043",
+            "original_url": "https://ss0.baidu.com/6ONWsjip0QIZ8tyhnq/it/u=2328970713,1579686514&fm=173&app=49&f=JPEG?w=600&h=336&s=B90664D95E013D55143081110300909B"
+          },
+          {
+            "file": "media/迎薰门/正面实景/A13_雪景正面_1080x770.jpg",
+            "role": "雪景氛围",
+            "verified": "已核（沭阳迎薰门实景/图纸）",
+            "source_page": "https://www.163.com/dy/article/FV3PMSI40545AUU1.html",
+            "original_url": "https://dingyue.ws.126.net/2020/1230/b7b5a31bj00qm52y60028d200u000leg00it00de.jpg"
+          },
+          {
+            "file": "media/迎薰门/正面实景/A14_正面广场活动_999x606.jpg",
+            "role": "广场尺度参照",
+            "verified": "已核（沭阳迎薰门实景/图纸）",
+            "source_page": "https://www.suxinwen.cn/wap/news/2275657",
+            "original_url": "https://upload.suxinwen.cn/images/321300/202209/news/6d8ecdf356c86e96d70cc5709cef1dc3cc4c48c7.jpeg"
+          },
+          {
+            "file": "media/迎薰门/正面实景/A15_侧面广场活动_999x691.jpg",
+            "role": "侧面与广场尺度参照",
+            "verified": "已核（沭阳迎薰门实景/图纸）",
+            "source_page": "https://www.suxinwen.cn/wap/news/2275657",
+            "original_url": "https://upload.suxinwen.cn/images/321300/202209/news/37bd807399bb10f79f0852028e9e29dd3882ed3e.jpeg"
+          },
+          {
+            "file": "media/迎薰门/侧面与航拍/B01_侧后方城墙马道_1080x755.jpg",
+            "role": "关键：侧立面、马道、城墙连接",
+            "verified": "已核（沭阳迎薰门实景/图纸）",
+            "source_page": "http://www.sohu.com/a/440666194_650620",
+            "original_url": "https://p2.itc.cn/q_70/images03/20201226/62f8c87270f14177825b03282f1bc864.jpeg"
+          },
+          {
+            "file": "media/迎薰门/侧面与航拍/B02_侧后方带树木_600x450.jpg",
+            "role": "侧面轮廓",
+            "verified": "已核（沭阳迎薰门实景/图纸）",
+            "source_page": "http://jsnews.jschina.com.cn/sq/a/202311/t20231117_3319902.shtml",
+            "original_url": "https://jsnews.jschina.com.cn/sq/a/202311/W020231117633340072523.jpg"
+          },
+          {
+            "file": "media/迎薰门/侧面与航拍/B03_侧面全景_1080x755.jpg",
+            "role": "侧面与树木",
+            "verified": "已核（沭阳迎薰门实景/图纸）",
+            "source_page": "http://www.163.com/dy/article/I4N6E08F0545AUU1.html",
+            "original_url": "https://dingyue.ws.126.net/2020/1224/5a8ddb75j00qltscl005gd200u000kzg00it00d5.jpg"
+          },
+          {
+            "file": "media/迎薰门/侧面与航拍/B04_航拍城楼城墙_600x337.jpg",
+            "role": "关键：屋顶俯视、城墙走向",
+            "verified": "已核（沭阳迎薰门实景/图纸）",
+            "source_page": "http://jsnews.jschina.com.cn/sq/a/202311/t20231117_3319902.shtml",
+            "original_url": "https://jsnews.jschina.com.cn/sq/a/202311/W020231117633340492803.jpg"
+          },
+          {
+            "file": "media/迎薰门/侧面与航拍/B05_航拍整体与河道_1080x731.jpg",
+            "role": "关键：整体布局、水面、桥",
+            "verified": "已核（沭阳迎薰门实景/图纸）",
+            "source_page": "http://dy.163.com/article/FUA04DAM0534B3WM.html",
+            "original_url": "https://ss2.meipian.me/grab/user/34012784/d66055359a0d5334f0fce54fce7032d6"
+          },
+          {
+            "file": "media/迎薰门/图纸与规划/C01_正立面图_带标高_681x371.jpg",
+            "role": "核心：官方立面图与标高",
+            "verified": "已核（沭阳迎薰门实景/图纸）",
+            "source_page": "http://www.sohu.com/a/347746599_238499",
+            "original_url": "https://5b0988e595225.cdn.sohucs.com/images/20191018/0c5df1f26d1841d4b4a62f51ac248e44.jpeg"
+          },
+          {
+            "file": "media/迎薰门/图纸与规划/C02_正立面效果图_600x370.jpg",
+            "role": "立面线稿",
+            "verified": "已核（沭阳迎薰门实景/图纸）",
+            "source_page": "https://baijiahao.baidu.com/s?id=1618998292222728043",
+            "original_url": "https://ss1.baidu.com/6ONXsjip0QIZ8tyhnq/it/u=3912086485,1056542114&fm=173&app=49&f=JPEG?w=600&h=370&s=7D283073911A61C81C7511DE0100C0B3"
+          },
+          {
+            "file": "media/迎薰门/图纸与规划/C03_正立面施工图_640x423.jpg",
+            "role": "施工图版本",
+            "verified": "已核（沭阳迎薰门实景/图纸）",
+            "source_page": "http://m.sohu.com/a/279601127_238499",
+            "original_url": "https://5b0988e595225.cdn.sohucs.com/q_70,c_zoom,w_640/images/20181204/eee3c431b0944bbe9240b9855f3d7cdb.jpeg"
+          },
+          {
+            "file": "media/迎薰门/图纸与规划/C04_总平面图_600x423.jpg",
+            "role": "城门与道路、水系关系",
+            "verified": "已核（沭阳迎薰门实景/图纸）",
+            "source_page": "https://baijiahao.baidu.com/s?id=1618998292222728043",
+            "original_url": "https://ss0.baidu.com/6ONWsjip0QIZ8tyhnq/it/u=1426297944,2620185738&fm=173&app=49&f=JPEG?w=600&h=423&s=F550CB33C10357450ED0E4DF0100C0B2"
+          },
+          {
+            "file": "media/迎薰门/图纸与规划/C05_三城门规划图.png",
+            "role": "三城门规划（宣义/迎薰/承晖）",
+            "verified": "已核（沭阳迎薰门实景/图纸）",
+            "source_page": "",
+            "original_url": ""
+          },
+          {
+            "file": "media/迎薰门/图纸与规划/C06_三城门规划总图_900x530.png",
+            "role": "三城门与河道关系",
+            "verified": "已核（沭阳迎薰门实景/图纸）",
+            "source_page": "https://www.163.com/dy/article/FUA04DAM0534B3WM.html",
+            "original_url": "https://dingyue.ws.126.net/2020/1220/35dc73a1p00qlmjai00ecc000p000eqm.png"
+          },
+          {
+            "file": "media/迎薰门/图纸与规划/C07_三城门位置示意图_640x355.jpg",
+            "role": "位置示意",
+            "verified": "已核（沭阳迎薰门实景/图纸）",
+            "source_page": "https://baijiahao.baidu.com/s?id=1638197096382503548",
+            "original_url": ""
+          },
+          {
+            "file": "media/迎薰门/图纸与规划/C08_三城门位置示意图2_600x357.jpg",
+            "role": "位置示意2",
+            "verified": "已核（沭阳迎薰门实景/图纸）",
+            "source_page": "https://baijiahao.baidu.com/s?id=1618998292222728043",
+            "original_url": "https://t11.baidu.com/it/app=49&f=JPEG&fm=173&fmt=auto&u=1417692166%2C4136377718?w=600&h=357&s=A6D0EC3249C35C450AE1C0DA0100C0B2"
+          },
+          {
+            "file": "media/迎薰门/图纸与规划/C09_中标公告_670x651.png",
+            "role": "工程信息：中标单位、造价、工期",
+            "verified": "已核（沭阳迎薰门实景/图纸）",
+            "source_page": "http://www.sohu.com/a/347746599_238499",
+            "original_url": "https://5b0988e595225.cdn.sohucs.com/images/20191018/7ddf76609dee46e798d03817a5eda734.png"
+          },
+          {
+            "file": "media/迎薰门/图纸与规划/C10_规划与施工信息_580x326.jpg",
+            "role": "规划说明排版",
+            "verified": "已核（沭阳迎薰门实景/图纸）",
+            "source_page": "http://www.sohu.com/a/347746599_238499",
+            "original_url": "https://5b0988e595225.cdn.sohucs.com/images/20191018/d04d2facf3454ef79af45d6d27660c74.jpeg"
+          },
+          {
+            "file": "media/迎薰门/历史资料/D01_清代沭阳县疆境图_671x421.jpg",
+            "role": "清代城图",
+            "verified": "已核（沭阳迎薰门实景/图纸）",
+            "source_page": "https://www.163.com/dy/article/FUA04DAM0534B3WM.html",
+            "original_url": "https://dingyue.ws.126.net/2020/1220/142e3261j00qlmjai000wc000in00bpm.jpg"
+          },
+          {
+            "file": "media/迎薰门/历史资料/D02_清代沭阳县疆境图_网易原图.jpg",
+            "role": "清代城图原图",
+            "verified": "已核（沭阳迎薰门实景/图纸）",
+            "source_page": "",
+            "original_url": ""
+          },
+          {
+            "file": "media/迎薰门/历史资料/D03_清嘉庆十六年沭阳古城图_640x496.jpg",
+            "role": "嘉庆古城图",
+            "verified": "已核（沭阳迎薰门实景/图纸）",
+            "source_page": "http://www.sohu.com/a/246463747_650620",
+            "original_url": "https://5b0988e595225.cdn.sohucs.com/images/20180810/4c36d7fcff91499f9649ad74f325182d.jpeg"
+          },
+          {
+            "file": "media/迎薰门/历史资料/D04_沭阳古城墙旧影_640x496.jpg",
+            "role": "旧影/古图",
+            "verified": "已核（沭阳迎薰门实景/图纸）",
+            "source_page": "http://www.sohu.com/a/212595886_238499",
+            "original_url": "https://5b0988e595225.cdn.sohucs.com/images/20171225/ed765057ccb04a38881e634467fa3033.jpeg"
+          },
+          {
+            "file": "media/迎薰门/题字/E01_迎薰门书法字样_990x1400.jpg",
+            "role": "匾额书法参考（非现场实拍，需核对）",
+            "verified": "已核（沭阳迎薰门实景/图纸）",
+            "source_page": "https://m.tianyancha.com/shangbiao/43592268t20",
+            "original_url": "https://tm-image.tianyancha.com/tm/592f96a604c2e9ec93f56d09c7c65d9b.jpg"
+          }
+        ],
+        "rights": "公开网络配图，版权归原作者/发布机构；仅作形制与比例参考，商用须另行授权"
+      },
+      "tags": {
+        "era_tag": [
+          "明代",
+          "清代",
+          "当代（1949至今）"
+        ],
+        "space_tag": [
+          "古船城与城区"
+        ],
+        "theme_tag": [
+          "城门城垣"
+        ],
+        "evidence_tag": [
+          "志书明确记载"
+        ],
+        "lens_tag": [
+          "空间寻访",
+          "乡土归心"
+        ]
+      },
+      "edges": [
+        {
+          "relation": "REPRESENTS",
+          "target": "CITY-WALL-SHIP-CITY"
+        },
+        {
+          "relation": "REPRESENTS",
+          "target": "SY-G-03"
+        }
+      ]
+    },
+    {
+      "id": "SY-L-02",
+      "node_type": "LandmarkGeoNode",
+      "name": "承晖门",
+      "aliases": [
+        "正东门",
+        "东门",
+        "朝阳门"
+      ],
+      "category": "城门城垣",
+      "existence_status": "已毁（未复建，仅存地名）",
+      "heritage_level": "—",
+      "location_text": "东关大街老邮电局一带，出城即东关渡口",
+      "geo": {
+        "crs": "WGS84",
+        "wgs84": [
+          118.7826,
+          34.1118
+        ],
+        "gcj02": [
+          118.788015,
+          34.110477
+        ],
+        "accuracy_m": 600,
+        "accuracy_grade": "B（300–800m）",
+        "method": "按「东关大街」与老城东墙位置推定",
+        "verification": "未实测：本机无 GNSS 设备、未取得天地图/高德 API 密钥，坐标为文献与地名推定值",
+        "positional_uncertainty_m": 600,
+        "accuracy_m_status": "已弃用别名，等同 positional_uncertainty_m"
+      },
+      "linked_kb_nodes": [
+        "CITY-WALL-SHIP-CITY",
+        "SY-C-13"
+      ],
+      "summary": "正东门，取「迎接晨晖」之义。1923 年吴印咸在此门内外拍摄成名作《晓市》，是沭阳现存最早的影像记忆之一。光绪年间知县高振声曾委邑绅募捐重建门楼；1938 年抗战拆城后无存。",
+      "geo_usage_note": "点位据东关大街轴线推定，误差 600 m 量级，仅可用于示意性制图。",
+      "media": {
+        "count": 0,
+        "dir": null,
+        "items": [],
+        "rights": null
+      },
+      "tags": {
+        "era_tag": [
+          "明代",
+          "清代",
+          "民国时期"
+        ],
+        "space_tag": [
+          "古船城与城区"
+        ],
+        "theme_tag": [
+          "城门城垣"
+        ],
+        "evidence_tag": [
+          "志书明确记载"
+        ],
+        "lens_tag": [
+          "空间寻访"
+        ]
+      },
+      "edges": [
+        {
+          "relation": "REPRESENTS",
+          "target": "CITY-WALL-SHIP-CITY"
+        },
+        {
+          "relation": "REPRESENTS",
+          "target": "SY-C-13"
+        }
+      ]
+    },
+    {
+      "id": "SY-L-03",
+      "node_type": "LandmarkGeoNode",
+      "name": "宣义门",
+      "aliases": [
+        "正西门",
+        "西门"
+      ],
+      "category": "城门城垣",
+      "existence_status": "已毁（未复建，仅存地名）",
+      "heritage_level": "—",
+      "location_text": "西关老油厂、老酒厂一带",
+      "geo": {
+        "crs": "WGS84",
+        "wgs84": [
+          118.7556,
+          34.1124
+        ],
+        "gcj02": [
+          118.761015,
+          34.111077
+        ],
+        "accuracy_m": 700,
+        "accuracy_grade": "B（300–800m）",
+        "method": "按「西关」片区与老城西墙位置推定",
+        "verification": "未实测：本机无 GNSS 设备、未取得天地图/高德 API 密钥，坐标为文献与地名推定值",
+        "positional_uncertainty_m": 700,
+        "accuracy_m_status": "已弃用别名，等同 positional_uncertainty_m"
+      },
+      "linked_kb_nodes": [
+        "CITY-WALL-SHIP-CITY"
+      ],
+      "summary": "正西门，取「宣扬礼义」之义；西方属金，附会「金汤永固」。光绪二十八年（1902）重建门楼，用钱一千一百五十七千六百八十七文，为四门中仅见的工料明细记载。1938 年后拆毁。",
+      "geo_usage_note": "点位据西关片区推定，误差 700 m 量级。",
+      "media": {
+        "count": 1,
+        "dir": "media/宣义门/",
+        "items": [
+          {
+            "file": "media/宣义门/X01_西门旧街景.jpg",
+            "role": "同一张：城内大街西首、西城门一带旧街景，可作宣义门位置与街市形态参考",
+            "verified": "待核",
+            "source_page": "《城内大街即景》（同城内大街来源）",
+            "original_url": "https://5b0988e595225.cdn.sohucs.com/images/20171204/d51160f989ea44489349483a29060c58.jpeg"
+          }
+        ],
+        "rights": "公开网络配图，版权归原作者/发布机构；仅作形制与比例参考，商用须另行授权"
+      },
+      "tags": {
+        "era_tag": [
+          "明代",
+          "清代"
+        ],
+        "space_tag": [
+          "古船城与城区"
+        ],
+        "theme_tag": [
+          "城门城垣"
+        ],
+        "evidence_tag": [
+          "志书明确记载"
+        ],
+        "lens_tag": [
+          "空间寻访",
+          "乡土归心"
+        ]
+      },
+      "edges": [
+        {
+          "relation": "REPRESENTS",
+          "target": "CITY-WALL-SHIP-CITY"
+        }
+      ]
+    },
+    {
+      "id": "SY-L-04",
+      "node_type": "LandmarkGeoNode",
+      "name": "聚奎门",
+      "aliases": [
+        "小南门",
+        "魁门"
+      ],
+      "category": "城门城垣",
+      "existence_status": "已毁（光绪十八年门楼塌后未复建）",
+      "heritage_level": "—",
+      "location_text": "迎薰门东数十步，文峰巷附近",
+      "geo": {
+        "crs": "WGS84",
+        "wgs84": [
+          118.7728,
+          34.1078
+        ],
+        "gcj02": [
+          118.778215,
+          34.106477
+        ],
+        "accuracy_m": 300,
+        "accuracy_grade": "B（300–800m）",
+        "method": "按「迎薰门东数十步」相对关系推算；并据县志城乡建设卷「黄香店巷，位于聚奎门（即小南门）东」（书页186）校正",
+        "verification": "未实测：本机无 GNSS 设备、未取得天地图/高德 API 密钥，坐标为文献与地名推定值",
+        "positional_uncertainty_m": 300,
+        "accuracy_m_status": "已弃用别名，等同 positional_uncertainty_m"
+      },
+      "linked_kb_nodes": [
+        "CITY-WALL-SHIP-CITY",
+        "SY-C-21"
+      ],
+      "summary": "正门之外增设的小南门，奎宿主文运，故名「聚奎」。光绪十八年（1892）门楼被风雨吹塌，其后未重建；城门虽废，「聚奎」之名与文峰塔、文峰巷共同构成城南文脉轴线。",
+      "geo_usage_note": "与迎薰门同处南墙，相对位置可靠度高（误差 300 m），是四门中除迎薰门外最有把握的一点。 县志街巷条为定位提供了第二条独立证据（PS-07）。",
+      "media": {
+        "count": 0,
+        "dir": null,
+        "items": [],
+        "rights": null
+      },
+      "tags": {
+        "era_tag": [
+          "明代",
+          "清代"
+        ],
+        "space_tag": [
+          "古船城与城区"
+        ],
+        "theme_tag": [
+          "城门城垣"
+        ],
+        "evidence_tag": [
+          "志书明确记载"
+        ],
+        "lens_tag": [
+          "空间寻访"
+        ]
+      },
+      "edges": [
+        {
+          "relation": "REPRESENTS",
+          "target": "CITY-WALL-SHIP-CITY"
+        },
+        {
+          "relation": "REPRESENTS",
+          "target": "SY-C-21"
+        }
+      ]
+    },
+    {
+      "id": "SY-L-05",
+      "node_type": "LandmarkGeoNode",
+      "name": "沭阳古城墙遗址",
+      "aliases": [
+        "船城残垣",
+        "内沭河北岸城基"
+      ],
+      "category": "城垣残段",
+      "existence_status": "残存（内沭河北岸局部）",
+      "heritage_level": "市级文物保护单位",
+      "location_text": "内沭河北岸残存段",
+      "geo": {
+        "crs": "WGS84",
+        "wgs84": [
+          118.7762,
+          34.1106
+        ],
+        "gcj02": [
+          118.781615,
+          34.109277
+        ],
+        "accuracy_m": 500,
+        "accuracy_grade": "B（300–800m）",
+        "method": "残存段位置据文保名录描述推定；线状要素，此处为代表性中心点",
+        "verification": "未实测：本机无 GNSS 设备、未取得天地图/高德 API 密钥，坐标为文献与地名推定值",
+        "positional_uncertainty_m": 500,
+        "accuracy_m_status": "已弃用别名，等同 positional_uncertainty_m"
+      },
+      "linked_kb_nodes": [
+        "CITY-WALL-SHIP-CITY",
+        "SY-G-03"
+      ],
+      "summary": "船形砖城残段。正德七年（1512）土城周 894 丈 4 尺、高 2 丈 2 尺；万历四十四年（1616）砖城周 840 丈、高 17 尺、垛 1797；乾隆三十一年（1766）重修周 950 丈 7 尺、高 2 丈，仍保持船形。1938 年县长夏鼎文奉焦土政策拆城，城砖归民；日军占城后拆砖修碉堡；建国后修路拆除残余。疏浚沭河时曾出道光十八年（1838）王梦龄监修碑记。",
+      "geo_usage_note": "线状遗产的代表点，不代表城墙范围。周长/高度存在志书与营造尺双口径，引用尺度必须并列（见 ERR-08），不得只取 2520 m 一说。",
+      "media": {
+        "count": 1,
+        "dir": "media/沭阳古城墙遗址/",
+        "items": [
+          {
+            "file": "media/沭阳古城墙遗址/A01_清代沭阳县疆境图.jpg",
+            "role": "清代沭阳县疆境图，可见城墙轮廓、城门位置与城内街巷",
+            "verified": "待核",
+            "source_page": "网易《三城门规划》报道",
+            "original_url": ""
+          }
+        ],
+        "rights": "公开网络配图，版权归原作者/发布机构；仅作形制与比例参考，商用须另行授权"
+      },
+      "tags": {
+        "era_tag": [
+          "明代",
+          "清代",
+          "民国时期"
+        ],
+        "space_tag": [
+          "古船城与城区"
+        ],
+        "theme_tag": [
+          "城门城垣"
+        ],
+        "evidence_tag": [
+          "志书明确记载"
+        ],
+        "lens_tag": [
+          "空间寻访",
+          "乡土归心"
+        ]
+      },
+      "edges": [
+        {
+          "relation": "REPRESENTS",
+          "target": "CITY-WALL-SHIP-CITY"
+        },
+        {
+          "relation": "REPRESENTS",
+          "target": "SY-G-03"
+        }
+      ]
+    },
+    {
+      "id": "SY-L-06",
+      "node_type": "LandmarkGeoNode",
+      "name": "内沭河河堤（驳岸）",
+      "aliases": [
+        "内沭河驳岸",
+        "护城河故道"
+      ],
+      "category": "水系与驳岸",
+      "existence_status": "现存",
+      "heritage_level": "沭阳首批历史建筑（2021）",
+      "location_text": "内沭河沿线，老城段",
+      "geo": {
+        "crs": "WGS84",
+        "wgs84": [
+          118.7742,
+          34.1062
+        ],
+        "gcj02": [
+          118.779615,
+          34.104877
+        ],
+        "accuracy_m": 800,
+        "accuracy_grade": "B（300–800m）",
+        "method": "线状要素，取内沭河老城段代表点",
+        "verification": "未实测：本机无 GNSS 设备、未取得天地图/高德 API 密钥，坐标为文献与地名推定值",
+        "positional_uncertainty_m": 800,
+        "accuracy_m_status": "已弃用别名，等同 positional_uncertainty_m"
+      },
+      "linked_kb_nodes": [
+        "SY-G-02",
+        "CITY-WALL-SHIP-CITY"
+      ],
+      "summary": "与城墙共同构成「城河一体」格局，是复建迎薰门的水系对景。明崇祯十五年（1642）知县刘士璟加高城垛、四围凿池；护城河后与内沭河连通，成为老城唯一延续至今的水体骨架。",
+      "geo_usage_note": "线状水体，代表点仅用于地图标注。",
+      "media": {
+        "count": 0,
+        "dir": null,
+        "items": [],
+        "rights": null
+      },
+      "tags": {
+        "era_tag": [
+          "明代",
+          "清代",
+          "当代（1949至今）"
+        ],
+        "space_tag": [
+          "古船城与城区"
+        ],
+        "theme_tag": [
+          "水系水利"
+        ],
+        "evidence_tag": [
+          "地貌/古迹已变迁"
+        ],
+        "lens_tag": [
+          "空间寻访"
+        ]
+      },
+      "edges": [
+        {
+          "relation": "REPRESENTS",
+          "target": "SY-G-02"
+        },
+        {
+          "relation": "REPRESENTS",
+          "target": "CITY-WALL-SHIP-CITY"
+        }
+      ]
+    },
+    {
+      "id": "SY-L-07",
+      "node_type": "LandmarkGeoNode",
+      "name": "沭阳县衙旧址",
+      "aliases": [
+        "县署",
+        "紫藤花园",
+        "老县政府"
+      ],
+      "category": "官署",
+      "existence_status": "已毁（民国及建国初为县府大院，90年代机关外迁后建住宅）",
+      "heritage_level": "—",
+      "location_text": "老城中轴偏北，坐北朝南，今城内大街155号北侧、公园西路南侧紫藤花园小区",
+      "geo": {
+        "crs": "WGS84",
+        "wgs84": [
+          118.7686,
+          34.1146
+        ],
+        "gcj02": [
+          118.774015,
+          34.113277
+        ],
+        "accuracy_m": 400,
+        "accuracy_grade": "B（300–800m）",
+        "method": "按「城内大街155号北侧紫藤花园小区」落点",
+        "verification": "未实测：本机无 GNSS 设备、未取得天地图/高德 API 密钥，坐标为文献与地名推定值",
+        "positional_uncertainty_m": 400,
+        "accuracy_m_status": "已弃用别名，等同 positional_uncertainty_m"
+      },
+      "linked_kb_nodes": [
+        "SY-C-11"
+      ],
+      "summary": "元至元设署，明清续修，地址千年未迁而建筑无存。署内仪门东附土地祠、近侧设马神庙；清乾隆八年（1743）知县袁枚于署内手植紫藤（今紫藤花园内「袁公藤」，宿迁市重点文保，见 SY-L-17）。",
+      "geo_usage_note": "点位可靠度较高（小区名可定位），误差 400 m 量级。",
+      "media": {
+        "count": 0,
+        "dir": null,
+        "items": [],
+        "rights": null
+      },
+      "tags": {
+        "era_tag": [
+          "元代",
+          "明代",
+          "清代"
+        ],
+        "space_tag": [
+          "古船城与城区"
+        ],
+        "theme_tag": [
+          "官署文教"
+        ],
+        "evidence_tag": [
+          "志书明确记载"
+        ],
+        "lens_tag": [
+          "空间寻访"
+        ]
+      },
+      "edges": [
+        {
+          "relation": "REPRESENTS",
+          "target": "SY-C-11"
+        }
+      ]
+    },
+    {
+      "id": "SY-L-08",
+      "node_type": "LandmarkGeoNode",
+      "name": "文庙·学宫（大成殿）旧址",
+      "aliases": [
+        "孔庙",
+        "儒学",
+        "学宫"
+      ],
+      "category": "官署文教",
+      "existence_status": "已毁（1948年曾作建陵小学办学地，1951年迁公园西路后渐拆改为民居商铺）",
+      "heritage_level": "—",
+      "location_text": "县治东南方，今城内大街与四老巷交汇处东侧（扬州路北侧、老沭河北岸一带，聚奎门以北）",
+      "geo": {
+        "crs": "WGS84",
+        "wgs84": [
+          118.7716,
+          34.1141
+        ],
+        "gcj02": [
+          118.777015,
+          34.112777
+        ],
+        "accuracy_m": 400,
+        "accuracy_grade": "B（300–800m）",
+        "method": "按「城内大街与四老巷交汇处东侧、扬州路北侧」推算",
+        "verification": "未实测：本机无 GNSS 设备、未取得天地图/高德 API 密钥，坐标为文献与地名推定值",
+        "positional_uncertainty_m": 400,
+        "accuracy_m_status": "已弃用别名，等同 positional_uncertainty_m"
+      },
+      "linked_kb_nodes": [
+        "SY-C-19"
+      ],
+      "summary": "洪武三年（1370）冯益草创于城南，洪武八年马希颜（《职方典》作冯希颜）初修，嘉靖四年（1525）蒋旸迁入城内，万历三十三年（1605）萧鸣盛复迁回城南故址（契合“左庙”格局），康熙七年地震倾圮、康熙十二年（1673）张奇抱鼎建（胡简敬撰碑记），清道光十一年重修。采用“前庙后学”布局——前大成殿（戟门附名宦祠/乡贤祠）、后明伦堂、东西分设教谕署与训导署；1948年秋建陵小学（今沭阳实验小学前身）曾迁入此地办学。",
+      "geo_usage_note": "点位据街区相对关系推算，误差 400 m 量级。",
+      "media": {
+        "count": 0,
+        "dir": null,
+        "items": [],
+        "rights": null
+      },
+      "tags": {
+        "era_tag": [
+          "明代",
+          "清代"
+        ],
+        "space_tag": [
+          "古船城与城区"
+        ],
+        "theme_tag": [
+          "官署文教"
+        ],
+        "evidence_tag": [
+          "志书明确记载"
+        ],
+        "lens_tag": [
+          "空间寻访"
+        ]
+      },
+      "edges": [
+        {
+          "relation": "REPRESENTS",
+          "target": "SY-C-19"
+        }
+      ]
+    },
+    {
+      "id": "SY-L-09",
+      "node_type": "LandmarkGeoNode",
+      "name": "怀文书院·考棚",
+      "aliases": [
+        "厚丘书院",
+        "考棚"
+      ],
+      "category": "官署文教",
+      "existence_status": "已毁",
+      "heritage_level": "—",
+      "location_text": "初在学宫内明伦堂前隙地，道光十三年（1833）迁县署西北后街",
+      "geo": {
+        "crs": "WGS84",
+        "wgs84": [
+          118.7669,
+          34.1165
+        ],
+        "gcj02": [
+          118.772315,
+          34.115177
+        ],
+        "accuracy_m": 500,
+        "accuracy_grade": "B（300–800m）",
+        "method": "按「县署西北后街」方位推算",
+        "verification": "未实测：本机无 GNSS 设备、未取得天地图/高德 API 密钥，坐标为文献与地名推定值",
+        "positional_uncertainty_m": 500,
+        "accuracy_m_status": "已弃用别名，等同 positional_uncertainty_m"
+      },
+      "linked_kb_nodes": [
+        "SY-C-19",
+        "SY-E-04"
+      ],
+      "summary": "乾隆二十九年（1764）知县钱汝恭捐俸建，前身为厚丘书院；富绅吴九龄助膏火银 1000 两。沭阳科举教育核心场所，光绪五年主讲为王翊（志书首句误排「王谢」，见 ERR-06）。",
+      "geo_usage_note": "点位据后街方位推算，误差 500 m 量级。",
+      "media": {
+        "count": 0,
+        "dir": null,
+        "items": [],
+        "rights": null
+      },
+      "tags": {
+        "era_tag": [
+          "清代"
+        ],
+        "space_tag": [
+          "古船城与城区"
+        ],
+        "theme_tag": [
+          "官署文教"
+        ],
+        "evidence_tag": [
+          "志书明确记载"
+        ],
+        "lens_tag": [
+          "空间寻访"
+        ]
+      },
+      "edges": [
+        {
+          "relation": "REPRESENTS",
+          "target": "SY-C-19"
+        },
+        {
+          "relation": "REPRESENTS",
+          "target": "SY-E-04"
+        }
+      ]
+    },
+    {
+      "id": "SY-L-10",
+      "node_type": "LandmarkGeoNode",
+      "name": "奎星楼",
+      "aliases": [
+        "魁星阁"
+      ],
+      "category": "官署文教",
+      "existence_status": "已毁",
+      "heritage_level": "—",
+      "location_text": "原文庙院内",
+      "geo": {
+        "crs": "WGS84",
+        "wgs84": [
+          118.7721,
+          34.1144
+        ],
+        "gcj02": [
+          118.777515,
+          34.113077
+        ],
+        "accuracy_m": 400,
+        "accuracy_grade": "B（300–800m）",
+        "method": "随文庙定位",
+        "verification": "未实测：本机无 GNSS 设备、未取得天地图/高德 API 密钥，坐标为文献与地名推定值",
+        "positional_uncertainty_m": 400,
+        "accuracy_m_status": "已弃用别名，等同 positional_uncertainty_m"
+      },
+      "linked_kb_nodes": [
+        "SY-C-19",
+        "SY-C-21"
+      ],
+      "summary": "与文峰塔同属沭阳「文运」建筑序列，供奎宿以祈科第。原楼无存。",
+      "geo_usage_note": "依文庙定位，与文庙同误差量级。",
+      "media": {
+        "count": 0,
+        "dir": null,
+        "items": [],
+        "rights": null
+      },
+      "tags": {
+        "era_tag": [
+          "清代"
+        ],
+        "space_tag": [
+          "古船城与城区"
+        ],
+        "theme_tag": [
+          "官署文教"
+        ],
+        "evidence_tag": [
+          "地方口碑"
+        ],
+        "lens_tag": [
+          "空间寻访"
+        ]
+      },
+      "edges": [
+        {
+          "relation": "REPRESENTS",
+          "target": "SY-C-19"
+        },
+        {
+          "relation": "REPRESENTS",
+          "target": "SY-C-21"
+        }
+      ]
+    },
+    {
+      "id": "SY-L-11",
+      "node_type": "LandmarkGeoNode",
+      "name": "文峰塔",
+      "aliases": [
+        "文峰塔（七层砖塔）",
+        "六合塔（口传误记）"
+      ],
+      "category": "塔祠园林",
+      "existence_status": "已毁（拆毁年份与原因待考；志书未载）",
+      "heritage_level": "—",
+      "location_text": "城南升仙墩高地，今存「文峰巷」地名",
+      "geo": {
+        "crs": "WGS84",
+        "wgs84": [
+          118.7736,
+          34.1054
+        ],
+        "gcj02": [
+          118.779015,
+          34.104077
+        ],
+        "accuracy_m": 800,
+        "accuracy_grade": "B（300–800m）",
+        "method": "按「文峰巷」地名与升仙墩方位推算",
+        "verification": "未实测：本机无 GNSS 设备、未取得天地图/高德 API 密钥，坐标为文献与地名推定值",
+        "positional_uncertainty_m": 800,
+        "accuracy_m_status": "已弃用别名，等同 positional_uncertainty_m"
+      },
+      "linked_kb_nodes": [
+        "SY-C-21",
+        "SY-L-04",
+        "SY-C-19"
+      ],
+      "summary": "万历二十九年（1601）知县李化春迁儒学于城东时建，七层砖塔，为城南文运地标。毁于 1938 年之说见于今人回忆，县志未载，待考。城南文峰桥 1924 年被沭河冲毁，今存「文峰巷」地名。详考见 SY-C-21。",
+      "geo_usage_note": "点位据「文峰巷」地名推算，误差 800 m 量级，且原塔基是否即今巷址尚待钻探或旧图比对；引用坐标时须注明「地名推定」。",
+      "media": {
+        "count": 0,
+        "dir": null,
+        "items": [],
+        "rights": null
+      },
+      "tags": {
+        "era_tag": [
+          "明代",
+          "民国时期"
+        ],
+        "space_tag": [
+          "古船城与城区"
+        ],
+        "theme_tag": [
+          "塔祠园林"
+        ],
+        "evidence_tag": [
+          "地貌/古迹已变迁"
+        ],
+        "lens_tag": [
+          "空间寻访"
+        ]
+      },
+      "edges": [
+        {
+          "relation": "REPRESENTS",
+          "target": "SY-C-21"
+        },
+        {
+          "relation": "REPRESENTS",
+          "target": "SY-L-04"
+        },
+        {
+          "relation": "REPRESENTS",
+          "target": "SY-C-19"
+        }
+      ]
+    },
+    {
+      "id": "SY-L-12",
+      "node_type": "LandmarkGeoNode",
+      "name": "虞姬庙",
+      "aliases": [
+        "虞姬祠",
+        "虞姬故里遗迹"
+      ],
+      "category": "塔祠园林",
+      "existence_status": "已毁（1943 年 1 月焚毁）",
+      "heritage_level": "遗址石刻（县级）",
+      "location_text": "颜集镇",
+      "geo": {
+        "crs": "WGS84",
+        "wgs84": [
+          118.63,
+          34.205
+        ],
+        "gcj02": [
+          118.635415,
+          34.203677
+        ],
+        "accuracy_m": 3000,
+        "accuracy_grade": "C（>800m）",
+        "method": "乡镇级定位；庙址具体点位需实地核",
+        "verification": "未实测：本机无 GNSS 设备、未取得天地图/高德 API 密钥，坐标为文献与地名推定值",
+        "positional_uncertainty_m": 3000,
+        "accuracy_m_status": "已弃用别名，等同 positional_uncertainty_m"
+      },
+      "linked_kb_nodes": [
+        "SY-C-09",
+        "SY-P-02",
+        "SY-C-03"
+      ],
+      "summary": "崇祯十七年（1644）建。前殿三间磨砖切缝带浮雕，后殿两层上下各五间，东西厢房各十间，山门悬「无我庐」匾。1943 年 1 月焚毁，今存遗址石刻。",
+      "geo_usage_note": "仅乡镇级定位，误差可达 3 km，不可用于精确制图；颜集镇域内庙址需实地踏查确认。",
+      "media": {
+        "count": 1,
+        "dir": "media/虞姬庙/",
+        "items": [
+          {
+            "file": "media/虞姬庙/V01_虞姬雕像.jpg",
+            "role": "【注意：虞姬主题纪念雕塑，非颜集镇庙址本体】汉白玉虞姬立像，红色基座，园林环境；为虞姬主题纪念雕塑，非颜集镇庙址本体",
+            "verified": "待核",
+            "source_page": "沭阳,我的家乡!",
+            "original_url": "https://5b0988e595225.cdn.sohucs.com/q_70,c_zoom,w_640/images/20170825/191596d3412144e2aa0d9eac882cddd4.jpeg"
+          }
+        ],
+        "rights": "公开网络配图，版权归原作者/发布机构；仅作形制与比例参考，商用须另行授权"
+      },
+      "tags": {
+        "era_tag": [
+          "明代",
+          "民国时期"
+        ],
+        "space_tag": [
+          "颜集镇"
+        ],
+        "theme_tag": [
+          "塔祠园林"
+        ],
+        "evidence_tag": [
+          "地貌/古迹已变迁"
+        ],
+        "lens_tag": [
+          "空间寻访",
+          "乡土归心"
+        ]
+      },
+      "edges": [
+        {
+          "relation": "REPRESENTS",
+          "target": "SY-C-09"
+        },
+        {
+          "relation": "REPRESENTS",
+          "target": "SY-P-02"
+        },
+        {
+          "relation": "REPRESENTS",
+          "target": "SY-C-03"
+        }
+      ]
+    },
+    {
+      "id": "SY-L-13",
+      "node_type": "LandmarkGeoNode",
+      "name": "胡家花园",
+      "aliases": [
+        "胡家花苑",
+        "胡家大院"
+      ],
+      "category": "塔祠园林",
+      "existence_status": "现存",
+      "heritage_level": "国家 3A 级旅游景区；沭阳明清园林与花木文化地标",
+      "location_text": "新河镇周圈村（明清胡氏私家园林，素称“淮海第一园”）",
+      "geo": {
+        "crs": "WGS84",
+        "wgs84": [
+          118.680585,
+          34.173323
+        ],
+        "gcj02": [
+          118.686,
+          34.172
+        ],
+        "accuracy_m": 300,
+        "accuracy_grade": "B（≤300m · 文献实位核定）",
+        "method": "据地方志与新河镇周圈村花木核心区实位核定",
+        "verification": "已与新河镇周圈村胡家花园景区实位核对校准",
+        "positional_uncertainty_m": 300,
+        "accuracy_m_status": "已弃用别名，等同 positional_uncertainty_m"
+      },
+      "linked_kb_nodes": [
+        "SY-C-08",
+        "SY-P-07"
+      ],
+      "summary": "位于沭阳县新河镇周圈村，明朝嘉靖年间进士胡琏始建，清康熙初年顺治进士、康熙《沭阳县志》总纂胡简敬扩建，素称「淮海第一园」，为沭阳「中国花木之乡」发源地；园内有揽月楼、南津书院及康熙御赐古地柏盆景「卧牛望月」（见 ERR-07，严禁误归塘沟镇或混同南京秦淮省保胡家花园）。",
+      "geo_usage_note": "新河镇周圈村实位参考点，误差约 300 m 量级。",
+      "media": {
+        "count": 1,
+        "dir": "media/胡家花园/",
+        "items": [
+          {
+            "file": "media/胡家花园/H01_徽派院落.jpg",
+            "role": "白墙黛瓦、马头墙、木格门窗与庭院石景，徽派三进堂形制",
+            "verified": "待核",
+            "source_page": "沭阳县胡家花园",
+            "original_url": "https://img1.baidu.com/it/u=2805596714,1072048211&fm=253&app=138&size=w931&n=0&f=JPEG&fmt=auto&maxorilen2heic=2000000"
+          }
+        ],
+        "rights": "公开网络配图，版权归原作者/发布机构；仅作形制与比例参考，商用须另行授权"
+      },
+      "tags": {
+        "era_tag": [
+          "清代"
+        ],
+        "space_tag": [
+          "新河镇"
+        ],
+        "theme_tag": [
+          "塔祠园林"
+        ],
+        "evidence_tag": [
+          "地方口碑"
+        ],
+        "lens_tag": [
+          "空间寻访",
+          "乡土归心"
+        ]
+      },
+      "edges": [
+        {
+          "relation": "REPRESENTS",
+          "target": "SY-C-08"
+        },
+        {
+          "relation": "REPRESENTS",
+          "target": "SY-P-07"
+        }
+      ]
+    },
+    {
+      "id": "SY-L-14",
+      "node_type": "LandmarkGeoNode",
+      "name": "清真寺",
+      "aliases": [
+        "礼拜寺"
+      ],
+      "category": "宗教建筑",
+      "existence_status": "现存",
+      "heritage_level": "市级文物保护单位",
+      "location_text": "老城内（城内大街 125 号一带）",
+      "geo": {
+        "crs": "WGS84",
+        "wgs84": [
+          118.77,
+          34.1133
+        ],
+        "gcj02": [
+          118.775415,
+          34.111977
+        ],
+        "accuracy_m": 600,
+        "accuracy_grade": "B（300–800m）",
+        "method": "据文保名录与老城范围推算",
+        "verification": "未实测：本机无 GNSS 设备、未取得天地图/高德 API 密钥，坐标为文献与地名推定值",
+        "positional_uncertainty_m": 600,
+        "accuracy_m_status": "已弃用别名，等同 positional_uncertainty_m"
+      },
+      "linked_kb_nodes": [
+        "SY-C-18"
+      ],
+      "summary": "清末城内大街清真寺，为沭阳现存宗教建筑之一，是运河—淮北商路回民聚落的历史见证。",
+      "geo_usage_note": "点位据老城范围推算，误差 600 m 量级。",
+      "media": {
+        "count": 0,
+        "dir": null,
+        "items": [],
+        "rights": null
+      },
+      "tags": {
+        "era_tag": [
+          "清代"
+        ],
+        "space_tag": [
+          "古船城与城区"
+        ],
+        "theme_tag": [
+          "宗教建筑"
+        ],
+        "evidence_tag": [
+          "志书明确记载"
+        ],
+        "lens_tag": [
+          "空间寻访"
+        ]
+      },
+      "edges": [
+        {
+          "relation": "REPRESENTS",
+          "target": "SY-C-18"
+        }
+      ]
+    },
+    {
+      "id": "SY-L-15",
+      "node_type": "LandmarkGeoNode",
+      "name": "紫阳观",
+      "aliases": [
+        "紫阳观巷",
+        "紫阳巷"
+      ],
+      "category": "宗教建筑",
+      "existence_status": "仅存地名（原观无存）",
+      "heritage_level": "—",
+      "location_text": "紫阳巷，今南关小学处",
+      "geo": {
+        "crs": "WGS84",
+        "wgs84": [
+          118.773,
+          34.1122
+        ],
+        "gcj02": [
+          118.778415,
+          34.110877
+        ],
+        "accuracy_m": 700,
+        "accuracy_grade": "B（300–800m）",
+        "method": "按巷名定位",
+        "verification": "未实测：本机无 GNSS 设备、未取得天地图/高德 API 密钥，坐标为文献与地名推定值",
+        "positional_uncertainty_m": 700,
+        "accuracy_m_status": "已弃用别名，等同 positional_uncertainty_m"
+      },
+      "linked_kb_nodes": [
+        "SY-C-18",
+        "SY-P-09"
+      ],
+      "summary": "始建于宋代，由外籍云游张道士募捐建造，为沭阳道教主要活动场所；明初张三丰曾来此炼丹修身，天顺、嘉靖间重修。原观无存，仅存「紫阳巷」地名。",
+      "geo_usage_note": "按巷名定位，误差 700 m 量级；原观四至无考。",
+      "media": {
+        "count": 0,
+        "dir": null,
+        "items": [],
+        "rights": null
+      },
+      "tags": {
+        "era_tag": [
+          "宋代",
+          "明代"
+        ],
+        "space_tag": [
+          "古船城与城区"
+        ],
+        "theme_tag": [
+          "宗教建筑"
+        ],
+        "evidence_tag": [
+          "地貌/古迹已变迁"
+        ],
+        "lens_tag": [
+          "空间寻访"
+        ]
+      },
+      "edges": [
+        {
+          "relation": "REPRESENTS",
+          "target": "SY-C-18"
+        },
+        {
+          "relation": "REPRESENTS",
+          "target": "SY-P-09"
+        }
+      ]
+    },
+    {
+      "id": "SY-L-16",
+      "node_type": "LandmarkGeoNode",
+      "name": "吴印咸故居",
+      "aliases": [
+        "八角楼",
+        "吴印咸纪念馆"
+      ],
+      "category": "名人故居",
+      "existence_status": "复建（2018 年复原扩建）",
+      "heritage_level": "沭阳首批历史建筑（2021）",
+      "location_text": "城内大街",
+      "geo": {
+        "crs": "WGS84",
+        "wgs84": [
+          118.7691,
+          34.1136
+        ],
+        "gcj02": [
+          118.774515,
+          34.112277
+        ],
+        "accuracy_m": 350,
+        "accuracy_grade": "B（300–800m）",
+        "method": "按「城内大街」定位",
+        "verification": "未实测：本机无 GNSS 设备、未取得天地图/高德 API 密钥，坐标为文献与地名推定值",
+        "positional_uncertainty_m": 350,
+        "accuracy_m_status": "已弃用别名，等同 positional_uncertainty_m"
+      },
+      "linked_kb_nodes": [
+        "SY-C-25",
+        "SY-P-13",
+        "SY-C-13"
+      ],
+      "summary": "摄影家吴印咸出生地，原宅存八角楼形制，2018 年复原扩建为纪念馆。详考见 SY-C-25。",
+      "geo_usage_note": "位于城内大街轴线上，误差 350 m 量级。",
+      "media": {
+        "count": 3,
+        "dir": "media/吴印咸故居/",
+        "items": [
+          {
+            "file": "media/吴印咸故居/W01_故居门楼与半身像.jpg",
+            "role": "红色门楼、砖墙与吴印咸金色半身像，铭牌可辨",
+            "verified": "待核",
+            "source_page": "终于等到了!吴印咸故居,胡家花园今日盛大开园_沭阳",
+            "original_url": "https://5b0988e595225.cdn.sohucs.com/images/20190507/7618194b01ba46cd9a9a8c10bed1136c.jpeg"
+          },
+          {
+            "file": "media/吴印咸故居/W02_故居匾额门楼.jpg",
+            "role": "门楼匾额、青砖影壁，入口正视",
+            "verified": "待核",
+            "source_page": "沭阳吴印咸故居游览体验:&quot;我的职责就是记录下这个伟大的时代&quot;_景区",
+            "original_url": "https://image.sciencenet.cn/home/202202/13/113006b01mb90fcqqkmp3c.jpeg"
+          },
+          {
+            "file": "media/吴印咸故居/W03_故居园内水景.jpg",
+            "role": "园内水池、石桥与黑瓦水榭",
+            "verified": "待核",
+            "source_page": "太美了!宿迁市沭阳吴印咸故居、胡家花园两大景区五一正式开园!",
+            "original_url": "https://ss0.baidu.com/6ONWsjip0QIZ8tyhnq/it/u=60519099,3354500281&fm=173&app=25&f=JPEG?w=640&h=480&s=E33B1FC0DAB9268CAF3998C00300F0B3"
+          }
+        ],
+        "rights": "公开网络配图，版权归原作者/发布机构；仅作形制与比例参考，商用须另行授权"
+      },
+      "tags": {
+        "era_tag": [
+          "民国时期",
+          "当代（1949至今）"
+        ],
+        "space_tag": [
+          "古船城与城区"
+        ],
+        "theme_tag": [
+          "名人故居"
+        ],
+        "evidence_tag": [
+          "志书明确记载"
+        ],
+        "lens_tag": [
+          "空间寻访",
+          "乡土归心"
+        ]
+      },
+      "edges": [
+        {
+          "relation": "REPRESENTS",
+          "target": "SY-C-25"
+        },
+        {
+          "relation": "REPRESENTS",
+          "target": "SY-P-13"
+        },
+        {
+          "relation": "REPRESENTS",
+          "target": "SY-C-13"
+        }
+      ]
+    },
+    {
+      "id": "SY-L-17",
+      "node_type": "LandmarkGeoNode",
+      "name": "袁枚手植紫藤",
+      "aliases": [
+        "袁公藤",
+        "紫藤"
+      ],
+      "category": "古树名木",
+      "existence_status": "现存",
+      "heritage_level": "市级文物保护单位；古树名木保护对象",
+      "location_text": "老城中心偏北，今城内大街155号北侧紫藤花园小区（旧县府院内）",
+      "geo": {
+        "crs": "WGS84",
+        "wgs84": [
+          118.7686,
+          34.1145
+        ],
+        "gcj02": [
+          118.774015,
+          34.113177
+        ],
+        "accuracy_m": 300,
+        "accuracy_grade": "B（300–800m）",
+        "method": "据紫藤花园小区（城内大街155号北侧、公园西路南侧）与1997版县志互参定位",
+        "verification": "未实测：本机无 GNSS 设备、未取得天地图/高德 API 密钥，坐标为文献与地名推定值",
+        "positional_uncertainty_m": 300,
+        "accuracy_m_status": "已弃用别名，等同 positional_uncertainty_m"
+      },
+      "linked_kb_nodes": [
+        "SY-C-11",
+        "SY-P-03"
+      ],
+      "summary": "清乾隆八年（1743）袁枚任沭阳知县时手植，树龄约 280 年，宿迁市重点文物保护单位，为老县衙仅存实物。袁枚《重到沭阳图记》所记官民之情，以此为活文物。",
+      "geo_usage_note": "点位随县衙旧址，误差 300 m 量级；树体自身可精确定位。",
+      "media": {
+        "count": 3,
+        "dir": "media/袁枚手植紫藤/",
+        "items": [
+          {
+            "file": "media/袁枚手植紫藤/Z03_县志插页_紫藤与花厅.jpg",
+            "role": "《沭阳县志》1997 插页 p16：紫藤藤蔓覆盖整座花厅屋顶，旁为砖木二层建筑",
+            "verified": "已核（县志图注明确为\"清代袁枚手植紫藤\"）",
+            "source_page": "《沭阳县志》(1997)，江苏科学技术出版社，插页照片",
+            "original_url": "本地扫描件（未公开）"
+          },
+          {
+            "file": "media/袁枚手植紫藤/Z01_盘曲古藤.jpg",
+            "role": "主干盘曲如龙、需支架承托的古紫藤，树龄量级与 280 年相符",
+            "verified": "待核",
+            "source_page": "沭阳:保护历史遗存 守护地名文化",
+            "original_url": "https://jsnews.jschina.com.cn/sq/a/202311/W020231117633340296019.jpg"
+          },
+          {
+            "file": "media/袁枚手植紫藤/Z02_古藤枝干.jpg",
+            "role": "同一株古藤的枝干与藤蔓，可见生长环境",
+            "verified": "待核",
+            "source_page": "惊呆!沭阳有棵古树,树龄竟有520岁",
+            "original_url": "https://k.sinaimg.cn/n/translate/250/w600h450/20180530/oX70-hcffhsv5545783.png/w700d1q75cms.jpg?by=cms_fixed_width"
+          }
+        ],
+        "rights": "公开网络配图，版权归原作者/发布机构；仅作形制与比例参考，商用须另行授权"
+      },
+      "tags": {
+        "era_tag": [
+          "清代"
+        ],
+        "space_tag": [
+          "古船城与城区"
+        ],
+        "theme_tag": [
+          "古树名木"
+        ],
+        "evidence_tag": [
+          "志书明确记载"
+        ],
+        "lens_tag": [
+          "空间寻访",
+          "乡土归心"
+        ]
+      },
+      "edges": [
+        {
+          "relation": "REPRESENTS",
+          "target": "SY-C-11"
+        },
+        {
+          "relation": "REPRESENTS",
+          "target": "SY-P-03"
+        }
+      ]
+    },
+    {
+      "id": "SY-L-18",
+      "node_type": "LandmarkGeoNode",
+      "name": "沭阳闸",
+      "aliases": [
+        "沭阳水利枢纽"
+      ],
+      "category": "水利工程",
+      "existence_status": "现存",
+      "heritage_level": "市级文物保护单位",
+      "location_text": "沭城西南约 9 公里，十字社区张圩境内，淮沭河尾部（东西走向）",
+      "geo": {
+        "crs": "WGS84",
+        "wgs84": [
+          118.726195,
+          34.063515
+        ],
+        "gcj02": [
+          118.73161,
+          34.062192
+        ],
+        "accuracy_m": 100,
+        "accuracy_grade": "A（地图 POI 级）",
+        "method": "腾讯地图 POI 坐标（118.726195, 34.063515）；与1997版县志「沭阳闸位于十字乡张圩，距县城9公里」（书页304）及沭阳县政府「沭城西南9公里」互证。原推定值 118.78,34.145 方向错误（误置于城北），已作废。",
+        "verification": "地图 POI 定位，未实地 GNSS 实测",
+        "positional_uncertainty_m": 100,
+        "accuracy_m_status": "已弃用别名，等同 positional_uncertainty_m"
+      },
+      "linked_kb_nodes": [
+        "SY-C-22",
+        "SY-G-02",
+        "SY-C-05"
+      ],
+      "summary": "新中国成立后沭阳第一个集灌、排、航、供于一体的大型「上闸下涵」水利立交工程。1958-08-16 开工、1959-10-15 竣工，投资 1243 万元；上层淮沭河节制闸长 288.15 m、25 孔，下层柴米河地下节制闸长 357.5 m、22 孔。2009 年市级文保，2021 年入选江苏省首批省级水利遗产。",
+      "geo_usage_note": "原坐标误置于城北，已按县志与县政府的「西南 9 公里」定位纠正；引用旧版坐标属ERR-14。",
+      "media": {
+        "count": 1,
+        "dir": "media/沭阳闸/",
+        "items": [
+          {
+            "file": "media/沭阳闸/S02_县志插页_沭阳闸全景.jpg",
+            "role": "《沭阳县志》1997 插页 p8：多孔闸全景，可见闸墩、启闭机房、桥面与上下游水位差",
+            "verified": "已核（县志图注明确为\"沭阳闸\"）",
+            "source_page": "《沭阳县志》(1997)，江苏科学技术出版社，插页照片",
+            "original_url": "本地扫描件（未公开）"
+          }
+        ],
+        "rights": "公开网络配图，版权归原作者/发布机构；仅作形制与比例参考，商用须另行授权"
+      },
+      "tags": {
+        "era_tag": [
+          "当代（1949至今）"
+        ],
+        "space_tag": [
+          "新沂河沿线"
+        ],
+        "theme_tag": [
+          "水利工程"
+        ],
+        "evidence_tag": [
+          "文献推定坐标"
+        ],
+        "lens_tag": [
+          "空间寻访",
+          "乡土归心"
+        ]
+      },
+      "edges": [
+        {
+          "relation": "REPRESENTS",
+          "target": "SY-C-22"
+        },
+        {
+          "relation": "REPRESENTS",
+          "target": "SY-G-02"
+        },
+        {
+          "relation": "REPRESENTS",
+          "target": "SY-C-05"
+        }
+      ]
+    },
+    {
+      "id": "SY-L-19",
+      "node_type": "LandmarkGeoNode",
+      "name": "新沂河大桥",
+      "aliases": [
+        "老 205 国道新沂河桥"
+      ],
+      "category": "水利与交通工程",
+      "existence_status": "现存",
+      "heritage_level": "市级文物保护单位",
+      "location_text": "城北跨新沂河",
+      "geo": {
+        "crs": "WGS84",
+        "wgs84": [
+          118.759793,
+          34.145867
+        ],
+        "gcj02": [
+          118.765208,
+          34.144544
+        ],
+        "accuracy_m": 100,
+        "accuracy_grade": "A（地图 POI 级）",
+        "method": "腾讯地图 POI 坐标（118.759793, 34.145867）；位于沭城西北首新沂河上",
+        "verification": "地图 POI 定位，未实地 GNSS 实测",
+        "positional_uncertainty_m": 100,
+        "accuracy_m_status": "已弃用别名，等同 positional_uncertainty_m"
+      },
+      "linked_kb_nodes": [
+        "SY-C-23",
+        "SY-G-02"
+      ],
+      "summary": "1967-05 始建，桥长 1269.26 m、双曲拱结构，为当时全国内陆最大的双曲拱公路桥之一。竣工年份两说（1969-06 / 1979-07）与孔数两说（39 孔 / 30 孔）并列，2011 年列宿迁市文保单位。",
+      "geo_usage_note": "按国道跨河位置推算，误差 1.5 km 量级。",
+      "media": {
+        "count": 3,
+        "dir": "media/新沂河大桥/",
+        "items": [
+          {
+            "file": "media/新沂河大桥/X01_新沂河大桥正跨.jpg",
+            "role": "四车道桥面跨越宽阔河槽，两侧滩地农田",
+            "verified": "待核",
+            "source_page": "最新消息!宿迁沭阳新沂河大桥将于12月25日实线全面通车!",
+            "original_url": "https://pic.rmb.bdstatic.com/cfcd9d7d3789ef5c740d5148b79f79ac.jpeg"
+          },
+          {
+            "file": "media/新沂河大桥/X02_新沂河大桥远景.jpg",
+            "role": "双幅桥跨河远景，可见河滩宽度与堤防",
+            "verified": "待核",
+            "source_page": "权威发布!沭阳新沂河大桥12月25日6时全面通车",
+            "original_url": "https://pic.rmb.bdstatic.com/2ed9a853fe828175448cd5b8d08f668c.jpeg"
+          },
+          {
+            "file": "media/新沂河大桥/X03_县志插页_新沂河大桥.jpg",
+            "role": "《沭阳县志》1997 插页 p14：多孔混凝土拱桥跨越新沂河，桥面有行人与旗杆",
+            "verified": "已核（县志图注明确为\"沭阳新沂河大桥\"）",
+            "source_page": "《沭阳县志》(1997)，江苏科学技术出版社，插页照片",
+            "original_url": "本地扫描件（未公开）"
+          }
+        ],
+        "rights": "公开网络配图，版权归原作者/发布机构；仅作形制与比例参考，商用须另行授权"
+      },
+      "tags": {
+        "era_tag": [
+          "当代（1949至今）"
+        ],
+        "space_tag": [
+          "新沂河沿线"
+        ],
+        "theme_tag": [
+          "水利工程"
+        ],
+        "evidence_tag": [
+          "文献推定坐标"
+        ],
+        "lens_tag": [
+          "空间寻访",
+          "乡土归心"
+        ]
+      },
+      "edges": [
+        {
+          "relation": "REPRESENTS",
+          "target": "SY-C-23"
+        },
+        {
+          "relation": "REPRESENTS",
+          "target": "SY-G-02"
+        }
+      ]
+    },
+    {
+      "id": "SY-L-20",
+      "node_type": "LandmarkGeoNode",
+      "name": "城内大街",
+      "aliases": [
+        "城内大街历史街区",
+        "老城南北主街"
+      ],
+      "category": "历史街区",
+      "existence_status": "现存",
+      "heritage_level": "省级地名文化遗产（2023）；沭阳首批历史建筑",
+      "location_text": "老城南北主街，连接迎薰门与县署",
+      "geo": {
+        "crs": "WGS84",
+        "wgs84": [
+          118.769,
+          34.112
+        ],
+        "gcj02": [
+          118.774415,
+          34.110677
+        ],
+        "accuracy_m": 300,
+        "accuracy_grade": "B（300–800m）",
+        "method": "线状要素，取老城段代表点",
+        "verification": "未实测：本机无 GNSS 设备、未取得天地图/高德 API 密钥，坐标为文献与地名推定值",
+        "positional_uncertainty_m": 300,
+        "accuracy_m_status": "已弃用别名，等同 positional_uncertainty_m"
+      },
+      "linked_kb_nodes": [
+        "SY-C-13",
+        "SY-G-03"
+      ],
+      "summary": "宋代以前成型，历代为县城主街，与东西大街交汇成十字街，是沭阳现存最古老的城市道路肌理。北接县署、文庙，南出迎薰门，构成古船城的中轴。",
+      "geo_usage_note": "线状要素代表点；街道走向可用于校正老城轴线方位。",
+      "media": {
+        "count": 1,
+        "dir": "media/城内大街/",
+        "items": [
+          {
+            "file": "media/城内大街/C01_城内大街西首旧街景.jpg",
+            "role": "图注原文：《城内大街即景》城内大街西首，西城门旧街景；可见铺面、三轮车与行人",
+            "verified": "待核",
+            "source_page": "沭阳今夕对比照,有没有一张戳中你的记忆?_新颜",
+            "original_url": "https://5b0988e595225.cdn.sohucs.com/images/20171204/d51160f989ea44489349483a29060c58.jpeg"
+          }
+        ],
+        "rights": "公开网络配图，版权归原作者/发布机构；仅作形制与比例参考，商用须另行授权"
+      },
+      "tags": {
+        "era_tag": [
+          "宋代",
+          "明代",
+          "清代",
+          "当代（1949至今）"
+        ],
+        "space_tag": [
+          "古船城与城区"
+        ],
+        "theme_tag": [
+          "历史街区"
+        ],
+        "evidence_tag": [
+          "志书明确记载"
+        ],
+        "lens_tag": [
+          "空间寻访",
+          "乡土归心"
+        ]
+      },
+      "edges": [
+        {
+          "relation": "REPRESENTS",
+          "target": "SY-C-13"
+        },
+        {
+          "relation": "REPRESENTS",
+          "target": "SY-G-03"
+        }
+      ]
+    },
+    {
+      "id": "SY-L-21",
+      "node_type": "LandmarkGeoNode",
+      "name": "青少年广场塔",
+      "aliases": [
+        "青少年广场观光塔"
+      ],
+      "category": "当代地标",
+      "existence_status": "现存（1998 年建）",
+      "heritage_level": "—",
+      "location_text": "青少年广场",
+      "geo": {
+        "crs": "WGS84",
+        "wgs84": [
+          118.775,
+          34.1085
+        ],
+        "gcj02": [
+          118.780415,
+          34.107177
+        ],
+        "accuracy_m": 500,
+        "accuracy_grade": "B（300–800m）",
+        "method": "按广场位置推算",
+        "verification": "未实测：本机无 GNSS 设备、未取得天地图/高德 API 密钥，坐标为文献与地名推定值",
+        "positional_uncertainty_m": 500,
+        "accuracy_m_status": "已弃用别名，等同 positional_uncertainty_m"
+      },
+      "linked_kb_nodes": [],
+      "summary": "1998 年建，塔高 36 m、上下 13 层，为 20 世纪末沭阳城区的天际线标志。",
+      "geo_usage_note": "按广场位置推算，误差 500 m 量级。",
+      "media": {
+        "count": 0,
+        "dir": null,
+        "items": [],
+        "rights": null
+      },
+      "tags": {
+        "era_tag": [
+          "当代（1949至今）"
+        ],
+        "space_tag": [
+          "古船城与城区"
+        ],
+        "theme_tag": [
+          "当代地标"
+        ],
+        "evidence_tag": [
+          "地方口碑"
+        ],
+        "lens_tag": [
+          "空间寻访"
+        ]
+      },
+      "edges": []
+    },
+    {
+      "id": "SY-L-22",
+      "node_type": "LandmarkGeoNode",
+      "name": "沭阳宾馆",
+      "aliases": [
+        "县委招待所旧址"
+      ],
+      "category": "近现代公共建筑",
+      "existence_status": "现存（1952 年建）",
+      "heritage_level": "沭阳首批历史建筑（2021）",
+      "location_text": "老城中心",
+      "geo": {
+        "crs": "WGS84",
+        "wgs84": [
+          118.769,
+          34.116
+        ],
+        "gcj02": [
+          118.774415,
+          34.114677
+        ],
+        "accuracy_m": 400,
+        "accuracy_grade": "B（300–800m）",
+        "method": "按老城中心推算",
+        "verification": "未实测：本机无 GNSS 设备、未取得天地图/高德 API 密钥，坐标为文献与地名推定值",
+        "positional_uncertainty_m": 400,
+        "accuracy_m_status": "已弃用别名，等同 positional_uncertainty_m"
+      },
+      "linked_kb_nodes": [
+        "SY-C-27"
+      ],
+      "summary": "1952 年建，建政初期公共建筑代表，列入沭阳首批历史建筑（2021）。具体形制未见档案，待核。",
+      "geo_usage_note": "按老城中心推算，误差 400 m 量级；建筑形制待核。",
+      "media": {
+        "count": 0,
+        "dir": null,
+        "items": [],
+        "rights": null
+      },
+      "tags": {
+        "era_tag": [
+          "当代（1949至今）"
+        ],
+        "space_tag": [
+          "古船城与城区"
+        ],
+        "theme_tag": [
+          "近现代建筑"
+        ],
+        "evidence_tag": [
+          "地方口碑"
+        ],
+        "lens_tag": [
+          "空间寻访"
+        ]
+      },
+      "edges": [
+        {
+          "relation": "REPRESENTS",
+          "target": "SY-C-27"
+        }
+      ]
+    },
+    {
+      "id": "SY-L-23",
+      "node_type": "LandmarkGeoNode",
+      "name": "沭中大礼堂",
+      "aliases": [
+        "沭阳中学大礼堂"
+      ],
+      "category": "近现代公共建筑",
+      "existence_status": "现存（1961 年建）",
+      "heritage_level": "沭阳首批历史建筑（2021）",
+      "location_text": "沭阳中学",
+      "geo": {
+        "crs": "WGS84",
+        "wgs84": [
+          118.762,
+          34.118
+        ],
+        "gcj02": [
+          118.767415,
+          34.116677
+        ],
+        "accuracy_m": 600,
+        "accuracy_grade": "B（300–800m）",
+        "method": "按沭阳中学位置推算",
+        "verification": "未实测：本机无 GNSS 设备、未取得天地图/高德 API 密钥，坐标为文献与地名推定值",
+        "positional_uncertainty_m": 600,
+        "accuracy_m_status": "已弃用别名，等同 positional_uncertainty_m"
+      },
+      "linked_kb_nodes": [
+        "SY-C-24"
+      ],
+      "summary": "1961 年建，20 世纪 60 年代校园礼堂典型形制，大跨度木屋架与清水砖墙，是沭阳现代中等教育空间的原型。详考见 SY-C-24。",
+      "geo_usage_note": "按学校位置推算，误差 600 m 量级。",
+      "media": {
+        "count": 1,
+        "dir": "media/沭中大礼堂/",
+        "items": [
+          {
+            "file": "media/沭中大礼堂/T01_沭中校园.jpg",
+            "role": "沭中校园（来源图注提及 1990 年代初木楼与阶梯教室，画面实际年代待核）",
+            "verified": "待核",
+            "source_page": "沭中老照片,照片的来自网络#沭阳",
+            "original_url": "https://img0.baidu.com/it/u=4075289734,2725141803&fm=253&app=138&f=JPEG?w=1043&h=800"
+          }
+        ],
+        "rights": "公开网络配图，版权归原作者/发布机构；仅作形制与比例参考，商用须另行授权"
+      },
+      "tags": {
+        "era_tag": [
+          "当代（1949至今）"
+        ],
+        "space_tag": [
+          "古船城与城区"
+        ],
+        "theme_tag": [
+          "近现代建筑"
+        ],
+        "evidence_tag": [
+          "地方口碑"
+        ],
+        "lens_tag": [
+          "空间寻访",
+          "乡土归心"
+        ]
+      },
+      "edges": [
+        {
+          "relation": "REPRESENTS",
+          "target": "SY-C-24"
+        }
+      ]
+    },
+    {
+      "id": "SY-L-24",
+      "node_type": "LandmarkGeoNode",
+      "name": "原沭阳酒厂",
+      "aliases": [
+        "沭阳酒厂旧址"
+      ],
+      "category": "工业遗产",
+      "existence_status": "残存（1950 年建）",
+      "heritage_level": "沭阳首批历史建筑（2021）",
+      "location_text": "西关",
+      "geo": {
+        "crs": "WGS84",
+        "wgs84": [
+          118.756,
+          34.112
+        ],
+        "gcj02": [
+          118.761415,
+          34.110677
+        ],
+        "accuracy_m": 700,
+        "accuracy_grade": "B（300–800m）",
+        "method": "按西关片区推算",
+        "verification": "未实测：本机无 GNSS 设备、未取得天地图/高德 API 密钥，坐标为文献与地名推定值",
+        "positional_uncertainty_m": 700,
+        "accuracy_m_status": "已弃用别名，等同 positional_uncertainty_m"
+      },
+      "linked_kb_nodes": [
+        "SY-C-27",
+        "SY-L-03"
+      ],
+      "summary": "1950 年建，与宣义门旧址同片区，是沭阳轻工业化的起点，厂房与窖池局部残存。",
+      "geo_usage_note": "按西关片区推算，误差 700 m 量级。",
+      "media": {
+        "count": 0,
+        "dir": null,
+        "items": [],
+        "rights": null
+      },
+      "tags": {
+        "era_tag": [
+          "当代（1949至今）"
+        ],
+        "space_tag": [
+          "古船城与城区"
+        ],
+        "theme_tag": [
+          "工业遗产"
+        ],
+        "evidence_tag": [
+          "地方口碑"
+        ],
+        "lens_tag": [
+          "空间寻访"
+        ]
+      },
+      "edges": [
+        {
+          "relation": "REPRESENTS",
+          "target": "SY-C-27"
+        },
+        {
+          "relation": "REPRESENTS",
+          "target": "SY-L-03"
+        }
+      ]
+    },
+    {
+      "id": "SY-L-25",
+      "node_type": "LandmarkGeoNode",
+      "name": "五交化大楼",
+      "aliases": [
+        "五金交电化工大楼"
+      ],
+      "category": "近现代商业建筑",
+      "existence_status": "现存（20 世纪 70—80 年代）",
+      "heritage_level": "沭阳首批历史建筑（2021）",
+      "location_text": "老城商业街",
+      "geo": {
+        "crs": "WGS84",
+        "wgs84": [
+          118.7695,
+          34.1125
+        ],
+        "gcj02": [
+          118.774915,
+          34.111177
+        ],
+        "accuracy_m": 400,
+        "accuracy_grade": "B（300–800m）",
+        "method": "按老城商业街推算",
+        "verification": "未实测：本机无 GNSS 设备、未取得天地图/高德 API 密钥，坐标为文献与地名推定值",
+        "positional_uncertainty_m": 400,
+        "accuracy_m_status": "已弃用别名，等同 positional_uncertainty_m"
+      },
+      "linked_kb_nodes": [
+        "SY-C-27"
+      ],
+      "summary": "计划经济时期商业建筑代表，列入沭阳首批历史建筑（2021）。立面材料与橱窗形制未见档案，待核。",
+      "geo_usage_note": "按商业街推算，误差 400 m 量级。",
+      "media": {
+        "count": 0,
+        "dir": null,
+        "items": [],
+        "rights": null
+      },
+      "tags": {
+        "era_tag": [
+          "当代（1949至今）"
+        ],
+        "space_tag": [
+          "古船城与城区"
+        ],
+        "theme_tag": [
+          "近现代建筑"
+        ],
+        "evidence_tag": [
+          "地方口碑"
+        ],
+        "lens_tag": [
+          "空间寻访"
+        ]
+      },
+      "edges": [
+        {
+          "relation": "REPRESENTS",
+          "target": "SY-C-27"
+        }
+      ]
+    },
+    {
+      "id": "SY-L-26",
+      "node_type": "LandmarkGeoNode",
+      "name": "百货大楼",
+      "aliases": [
+        "沭阳百货大楼"
+      ],
+      "category": "近现代商业建筑",
+      "existence_status": "现存（1985 年建）",
+      "heritage_level": "沭阳首批历史建筑（2021）",
+      "location_text": "老城商业街",
+      "geo": {
+        "crs": "WGS84",
+        "wgs84": [
+          118.77,
+          34.1115
+        ],
+        "gcj02": [
+          118.775415,
+          34.110177
+        ],
+        "accuracy_m": 400,
+        "accuracy_grade": "B（300–800m）",
+        "method": "按老城商业街推算",
+        "verification": "未实测：本机无 GNSS 设备、未取得天地图/高德 API 密钥，坐标为文献与地名推定值",
+        "positional_uncertainty_m": 400,
+        "accuracy_m_status": "已弃用别名，等同 positional_uncertainty_m"
+      },
+      "linked_kb_nodes": [
+        "SY-C-27"
+      ],
+      "summary": "1985 年建，80 年代县城商业地标。据《沭阳县志》1997 插页 p12，为五层平顶白墙、水平带窗、底层临街商铺；立面材质未见记载。",
+      "geo_usage_note": "按商业街推算，误差 400 m 量级。",
+      "media": {
+        "count": 1,
+        "dir": "media/百货大楼/",
+        "items": [
+          {
+            "file": "media/百货大楼/B01_县志插页_百货大楼.jpg",
+            "role": "《沭阳县志》1997 插页 p12：五层平顶白墙，水平带窗，底层临街商铺",
+            "verified": "已核（县志图注明确为\"县百货大楼\"）",
+            "source_page": "《沭阳县志》(1997)，江苏科学技术出版社，插页照片",
+            "original_url": "本地扫描件（未公开）"
+          }
+        ],
+        "rights": "公开网络配图，版权归原作者/发布机构；仅作形制与比例参考，商用须另行授权"
+      },
+      "tags": {
+        "era_tag": [
+          "当代（1949至今）"
+        ],
+        "space_tag": [
+          "古船城与城区"
+        ],
+        "theme_tag": [
+          "近现代建筑"
+        ],
+        "evidence_tag": [
+          "地方口碑"
+        ],
+        "lens_tag": [
+          "空间寻访",
+          "乡土归心"
+        ]
+      },
+      "edges": [
+        {
+          "relation": "REPRESENTS",
+          "target": "SY-C-27"
+        }
+      ]
+    },
+    {
+      "id": "SY-L-27",
+      "node_type": "LandmarkGeoNode",
+      "name": "南湖公园·崇孝园",
+      "aliases": [
+        "崇孝园",
+        "南湖公园"
+      ],
+      "category": "当代园林",
+      "existence_status": "现存（2012 年建）",
+      "heritage_level": "—",
+      "location_text": "城南南湖公园",
+      "geo": {
+        "crs": "WGS84",
+        "wgs84": [
+          118.772,
+          34.09
+        ],
+        "gcj02": [
+          118.777415,
+          34.088677
+        ],
+        "accuracy_m": 1200,
+        "accuracy_grade": "C（>800m）",
+        "method": "按南湖公园位置推算",
+        "verification": "未实测：本机无 GNSS 设备、未取得天地图/高德 API 密钥，坐标为文献与地名推定值",
+        "positional_uncertainty_m": 1200,
+        "accuracy_m_status": "已弃用别名，等同 positional_uncertainty_m"
+      },
+      "linked_kb_nodes": [
+        "SY-C-26"
+      ],
+      "summary": "2012 年建的当代主题园林，以孝文化展示为核心，是沭阳当代城市公共空间与地方伦理叙事的结合体。",
+      "geo_usage_note": "按公园范围推算，误差 1.2 km 量级。",
+      "media": {
+        "count": 5,
+        "dir": "media/南湖公园崇孝园/",
+        "items": [
+          {
+            "file": "media/南湖公园崇孝园/N01_双亭水景.jpg",
+            "role": "园内双亭与水面倒影，园林主体景观",
+            "verified": "待核",
+            "source_page": "江苏省宿迁市沭阳县南湖街道南湖公园",
+            "original_url": "https://cdn.moji002.com/images/simgs/2017/05/09/14942807770.96282300.1582_android_1494280775740.jpg"
+          },
+          {
+            "file": "media/南湖公园崇孝园/N02_崇孝园草坪航拍.jpg",
+            "role": "草坪上\"崇孝\"主题大字与中轴广场，航拍",
+            "verified": "待核",
+            "source_page": "沭阳南湖公园航拍快剪.可惜最长只能发15秒",
+            "original_url": "https://p3-tt.bytecdn.cn/origin/b42e0006ff00af9c1559?dy_q=1726262207&l=202409140516478FB01591C43E65FD16E9"
+          },
+          {
+            "file": "media/南湖公园崇孝园/N03_木栈道荷塘.jpg",
+            "role": "木栈道穿荷塘，远景园路",
+            "verified": "待核",
+            "source_page": "良辰美景静待君来附赠沭阳南湖公园游玩指南",
+            "original_url": "https://5b0988e595225.cdn.sohucs.com/images/20190314/5e9ee662485d4a0cb35c6e5cbebe0696.jpeg"
+          },
+          {
+            "file": "media/南湖公园崇孝园/N04_湿地芦苇栈道.jpg",
+            "role": "湿地芦苇与栈道，园内生态区",
+            "verified": "待核",
+            "source_page": "蛇出没!沭阳南湖公园惊现直径20厘米“网红蛇”,网友召唤法海和许仙……",
+            "original_url": "https://5b0988e595225.cdn.sohucs.com/q_70,c_zoom,w_640/images/20181016/0e4b610eaee14c9cb025448f2c04b25e.jpeg"
+          },
+          {
+            "file": "media/南湖公园崇孝园/N05_摩天轮远眺.jpg",
+            "role": "隔水远眺游乐园摩天轮，园区东南视角",
+            "verified": "待核",
+            "source_page": "江苏宿迁沭阳县四个值得一去的旅游景点,喜欢的不要错过了",
+            "original_url": "https://ss0.baidu.com/6ONWsjip0QIZ8tyhnq/it/u=1226190456,1280404807&fm=173&app=25&f=JPEG?w=640&h=427&s=BDB96B91062D3F0DFE015C440300F0B0"
+          }
+        ],
+        "rights": "公开网络配图，版权归原作者/发布机构；仅作形制与比例参考，商用须另行授权"
+      },
+      "tags": {
+        "era_tag": [
+          "当代（1949至今）"
+        ],
+        "space_tag": [
+          "沭城街道"
+        ],
+        "theme_tag": [
+          "当代地标"
+        ],
+        "evidence_tag": [
+          "地方口碑"
+        ],
+        "lens_tag": [
+          "空间寻访",
+          "乡土归心"
+        ]
+      },
+      "edges": [
+        {
+          "relation": "REPRESENTS",
+          "target": "SY-C-26"
+        }
+      ]
+    },
+    {
+      "id": "SY-L-28",
+      "node_type": "LandmarkGeoNode",
+      "name": "南偏泓闸（九孔闸）",
+      "aliases": [
+        "九孔闸",
+        "沭阳九孔闸"
+      ],
+      "category": "水利工程",
+      "existence_status": "现存（1967 年移建现址）",
+      "heritage_level": "2024 年宿迁市地名文化遗产名录",
+      "location_text": "新沂河大桥沿河堤西南约 2 公里，沭城街道新沂河大堤下",
+      "geo": {
+        "crs": "WGS84",
+        "wgs84": [
+          118.752771,
+          34.135966
+        ],
+        "gcj02": [
+          118.758186,
+          34.134643
+        ],
+        "accuracy_m": 100,
+        "accuracy_grade": "A（地图 POI 级）",
+        "method": "腾讯地图 POI 坐标（118.752771, 34.135966）；与县政府「沂河大桥西南2公里」互证",
+        "verification": "地图 POI 定位，未实地 GNSS 实测",
+        "positional_uncertainty_m": 100,
+        "accuracy_m_status": "已弃用别名，等同 positional_uncertainty_m"
+      },
+      "linked_kb_nodes": [
+        "SY-C-28",
+        "SY-L-19",
+        "SY-G-02"
+      ],
+      "summary": "沭阳人俗称「九孔闸」。解放初期位于现址下游约 1.8 km，1959-11 兴建、1960-05 建成，原为单孔闸；1967 年按新沂河、淮沭河交汇处总体布局上移至现址并扩为九孔。承担防洪、灌溉、向连云港供水。",
+      "geo_usage_note": "「九孔闸」指本节点，不是沭阳闸（25 孔）；旧版配图误挂于沭阳闸，已归位（ERR-15）。",
+      "media": {
+        "items": [
+          {
+            "file": "media/沭阳闸/S01_九孔闸开闸行洪.jpg",
+            "role": "航拍闸室与开闸行洪，画面文字\"沭阳九孔闸都会开闸行洪\"",
+            "verified": "待核",
+            "source_page": "沭阳这个地方,不但可以免费洗车,还能体验亲水大自然美景",
+            "original_url": "https://5b0988e595225.cdn.sohucs.com/images/20181020/d2d531189adf40509dc81569930ab4d7.jpeg",
+            "note": "图面文字为「沭阳九孔闸」，据县政府资料九孔闸实为南偏泓闸，非沭阳闸（25孔）；原误挂于 沭阳闸，物理路径保持不变"
+          }
+        ],
+        "count": 1,
+        "rights": "公开网络配图，版权归原作者/发布机构；仅作形制与比例参考"
+      },
+      "tags": {
+        "era_tag": [
+          "当代（1949至今）"
+        ],
+        "space_tag": [
+          "新沂河沿线"
+        ],
+        "theme_tag": [
+          "水利工程",
+          "地名文化遗产"
+        ],
+        "evidence_tag": [
+          "地图 POI 定位"
+        ],
+        "lens_tag": [
+          "空间寻访"
+        ]
+      },
+      "edges": [
+        {
+          "relation": "REPRESENTS",
+          "target": "SY-C-28"
+        },
+        {
+          "relation": "NEAR",
+          "target": "SY-L-19"
+        }
+      ]
+    }
+  ],
+  "measurement_log": [
+    {
+      "id": "SY-M-01",
+      "node_type": "MeasurementRecord",
+      "subject": "迎薰门（2019—2020 年复建体）形制与尺寸",
+      "scope": "复建工程设计公示值与图像反演值；不含明清原门",
+      "recorded_at": "2026-12-01",
+      "method": "公开规划公示/政务通稿数据汇总 + 官方正立面图像像素标定",
+      "dual_height_caliber": {
+        "design_public_notice": 21.05,
+        "as_built_statement": 20.7,
+        "delta": 0.35,
+        "note": "21.05 为规划公示设计总高；20.7 为江苏省自然资源厅对建成项目的表述。差值可能源于脊饰计不计入。制图与建模建议取 21.05，说明文字并列另一口径（见 ERR-09）。"
+      },
+      "design_values": {
+        "total_height_m": 21.05,
+        "platform_height_m": 9.0,
+        "tower_height_m": 12.05,
+        "central_arch": {
+          "clear_width_m": 7.0,
+          "crown_height_m": 6.6,
+          "lanes": 2
+        },
+        "side_arch": {
+          "clear_width_m": 4.0,
+          "crown_height_m": 5.1,
+          "lanes_each": 1
+        },
+        "total_lanes": 4,
+        "footprint_m2": 475.82,
+        "floor_area_m2": 713.4,
+        "park_area_mu": 18.5,
+        "park_floor_area_m2": 1915
+      },
+      "elevations_from_elevation_drawing_m": {
+        "ground": 0.0,
+        "arch_springing": 6.33,
+        "arch_crown_zone": 8.0,
+        "platform_top": 9.0,
+        "parapet_top": 10.13,
+        "lower_eave": 13.2,
+        "upper_eave": 17.0,
+        "ridge": 21.05
+      },
+      "segment_marks_mm": [
+        6330,
+        2670,
+        1330,
+        2960,
+        3780,
+        4000
+      ],
+      "estimated_values": {
+        "platform_width_ew_m": "26—32（图像比例反演）",
+        "platform_depth_ns_m": "10—14（图像比例反演）",
+        "side_wall_height_m": "5—6（照片目测）",
+        "note": "以上为像素标定与目测估算，公开资料未公布，禁止作施工或测绘依据。"
+      },
+      "structure_read": "下部城台厚重收分、上部两层城楼重檐四角起翘；官方描述「上巧下拙、地圆天方」。屋顶形制图纸未标名，宜表述为「重檐、四角起翘的仿古楼阁屋顶」，不断言歇山/庑殿。",
+      "construction_facts": {
+        "bid_price_cny": 12830181.85,
+        "duration_days": 260,
+        "contractor": "苏州园林古建园林有限公司",
+        "park_investment_cny": "约 1300 万"
+      },
+      "sources": [
+        "沭阳县规划办公示（转载）https://www.toutiao.com/article/6631415076660183559/",
+        "江苏省自然资源厅 2021-01-13 通稿 https://zrzy.jiangsu.gov.cn/sq/gtzx/xqdt/202101/t20210113_1017749.htm",
+        "网易《沭阳南城门首次曝光》 https://www.163.com/dy/article/FUA04DAM0534B3WM.html",
+        "宿迁政协网（475.82 ㎡ 口径） http://www.sqzx.gov.cn/sqzx/wylz/202409/ba93daf0e6564a5ab6a905cb040c095a.shtml",
+        "搜狐（中标价与工期） http://www.sohu.com/a/347746599_238499"
+      ],
+      "assets": {
+        "elevation_svg": "assets/立面示意_带尺寸.svg",
+        "elevation_png": "assets/立面示意_预览.png",
+        "photo_gallery": "assets/index.html",
+        "photo_count": 34
+      },
+      "tags": {
+        "era_tag": [
+          "当代（1949至今）"
+        ],
+        "space_tag": [
+          "古船城与城区"
+        ],
+        "theme_tag": [
+          "城门城垣",
+          "建筑形制",
+          "建模素材"
+        ],
+        "evidence_tag": [
+          "政府公示数据",
+          "图像反演估算"
+        ],
+        "lens_tag": [
+          "考据深潜",
+          "空间寻访"
+        ]
+      },
+      "edges": [
+        {
+          "relation": "MEASURES",
+          "target": "SY-L-01"
+        },
+        {
+          "relation": "RELATED_TO",
+          "target": "CITY-WALL-SHIP-CITY"
+        }
+      ],
+      "usage_note": "本记录描述的是 2019 年复建体，不可用于推证明代原门尺度；原门仅存「周 840 丈、高 17 尺」等城制数据（见 CITY-WALL-SHIP-CITY 与 ERR-08）。"
+    },
+    {
+      "id": "SY-M-02",
+      "node_type": "MeasurementRecord",
+      "subject": "老城四门与城墙的坐标自洽性校验",
+      "scope": "文献推定坐标的内部一致性检验（非实测、非测绘）",
+      "recorded_at": "2026-12-02",
+      "method": "以四门推定坐标做几何关系复核，与志书描述逐条比对",
+      "checks": [
+        {
+          "item": "承晖门（东）—宣义门（西）间距",
+          "value": "约 2.49 km",
+          "reference": "乾隆三十一年砖城周 950 丈 7 尺（约 3170 m）折半约 1585 m；万历砖城周 840 丈（约 2800 m）折半约 1400 m",
+          "verdict": "偏大：推定坐标的东西跨度较志书城周推算值大 0.9—1.1 km，说明四点系按「今地名」外扩落点，非按城圈折半"
+        },
+        {
+          "item": "迎薰门相对东西门连线中点的偏移",
+          "value": "约 37 m（南向）",
+          "reference": "南门应位于东西门连线中垂线上",
+          "verdict": "吻合，横向偏差在推定误差内"
+        },
+        {
+          "item": "聚奎门相对迎薰门的东偏",
+          "value": "约 304 m",
+          "reference": "志书「沿东数十步」",
+          "verdict": "同量级，可接受（「数十步」约合 50—150 m，偏大但与地名落点误差相符）"
+        },
+        {
+          "item": "是否存在北门",
+          "value": "无",
+          "reference": "「以如船形，故无北门；北为船底，开门漏水」",
+          "verdict": "一致，且与四门（三正门＋一小南门）格局相符"
+        }
+      ],
+      "conclusion": "四点在拓扑关系（东西相对、南门居中、小南门偏东、无北门）上与志书完全自洽，可用于示意性制图与叙事；但绝对位置整体偏大、偏外，且单点误差 250—3000 m，不可作测绘、导航或遗址钻探依据。",
+      "blocked_by": "本机无 GNSS 设备，Nominatim/天地图接口不可用或需密钥，未取得实测基准点",
+      "tags": {
+        "era_tag": [
+          "明代",
+          "清代"
+        ],
+        "space_tag": [
+          "古船城与城区"
+        ],
+        "theme_tag": [
+          "城门城垣",
+          "坐标校验",
+          "历史地理"
+        ],
+        "evidence_tag": [
+          "文献推定坐标",
+          "学界存在争议"
+        ],
+        "lens_tag": [
+          "考据深潜"
+        ]
+      },
+      "edges": [
+        {
+          "relation": "VALIDATES",
+          "target": "SY-L-01"
+        },
+        {
+          "relation": "VALIDATES",
+          "target": "SY-L-02"
+        },
+        {
+          "relation": "VALIDATES",
+          "target": "SY-L-03"
+        },
+        {
+          "relation": "VALIDATES",
+          "target": "SY-L-04"
+        }
+      ],
+      "usage_note": "结论是「拓扑可信、绝对位置存疑」。任何基于本包坐标的方位叙述都须附带此限定。"
+    },
+    {
+      "id": "SY-M-03",
+      "node_type": "MeasurementRecord",
+      "subject": "水利地标坐标纠偏记录（v2.5.1）",
+      "recorded_at": "2026-12-02",
+      "method": "县志原文 + 政府公示 + 腾讯地图 POI 三重比对",
+      "corrections": [
+        {
+          "target": "SY-L-18 沭阳闸",
+          "old_wgs84": [
+            118.78,
+            34.145
+          ],
+          "new_wgs84": [
+            118.726195,
+            34.063515
+          ],
+          "displacement_km": 10.33,
+          "cause": "旧版凭「新沂河与城区相对位置」把闸误置于城北；县志书页304与县政府均作「沭城西南9公里」",
+          "new_accuracy_m": 100
+        },
+        {
+          "target": "SY-L-19 新沂河大桥",
+          "old_wgs84": [
+            118.765,
+            34.15
+          ],
+          "new_wgs84": [
+            118.759793,
+            34.145867
+          ],
+          "displacement_km": 0.66,
+          "cause": "旧版按老205国道跨河位置粗推；改用腾讯地图 POI，仍在城西北首",
+          "new_accuracy_m": 100
+        }
+      ],
+      "conclusion": "沭阳闸旧坐标偏差约 10 km 且方向相反，属重大错误（ERR-14）；新沂河大桥偏差不足 1 km，属精度提升。三处 POI 点仍非实地测量。",
+      "tags": {
+        "era_tag": [
+          "当代（1949至今）"
+        ],
+        "space_tag": [
+          "新沂河沿线"
+        ],
+        "theme_tag": [
+          "水利工程",
+          "坐标纠偏"
+        ],
+        "evidence_tag": [
+          "地图 POI 定位",
+          "志书明确记载"
+        ],
+        "lens_tag": [
+          "考据深潜"
+        ]
+      },
+      "edges": [
+        {
+          "relation": "CORRECTS",
+          "target": "SY-L-18"
+        },
+        {
+          "relation": "CORRECTS",
+          "target": "SY-L-19"
+        },
+        {
+          "relation": "VALIDATES",
+          "target": "SY-L-28"
+        }
+      ]
+    }
+  ],
+  "primary_source_excerpts": [
+    {
+      "id": "PS-01",
+      "source": "1997版《沭阳县志》",
+      "volume": "大事记",
+      "printed_page": "12",
+      "ocr_page": 46,
+      "quote": "万历二十九年（1601）知县李化春为避免沭河水浸漫，迁儒学于城东，建文峰塔。",
+      "used_for": [
+        "SY-C-21",
+        "ERR-10"
+      ],
+      "note": "OCR 稿作「述河」，正字为「沭河」。"
+    },
+    {
+      "id": "PS-02",
+      "source": "1997版《沭阳县志》",
+      "volume": "大事记",
+      "printed_page": "12",
+      "ocr_page": 46,
+      "quote": "万历二十四年（1596）杜从心莅任，除去苛政，调剂余缺，赈灾救民。",
+      "used_for": [
+        "ERR-13",
+        "CITY-WALL-SHIP-CITY"
+      ],
+      "note": "莅任年，非建城年。"
+    },
+    {
+      "id": "PS-03",
+      "source": "1997版《沭阳县志》",
+      "volume": "大事记",
+      "printed_page": "12",
+      "ocr_page": 46,
+      "quote": "万历四十四年（1616）知县杜从心建砖城，设东、南、西三正门，外设小南门，城为船形。",
+      "used_for": [
+        "ERR-13",
+        "CITY-WALL-SHIP-CITY"
+      ],
+      "note": "建城年，与 PS-02 相隔二十年。"
+    },
+    {
+      "id": "PS-04",
+      "source": "1997版《沭阳县志》",
+      "volume": "大事记",
+      "printed_page": "25",
+      "ocr_page": 59,
+      "quote": "民国13年（1924）夏，沭河暴涨，城南文峰桥、东兴桥被冲毁。",
+      "used_for": [
+        "SY-C-21",
+        "SY-L-11"
+      ],
+      "note": "OCR 稿作「述河」，正字为「沭河」；书页码据同卷推算，待核。"
+    },
+    {
+      "id": "PS-05",
+      "source": "1997版《沭阳县志》",
+      "volume": "水利",
+      "printed_page": "304",
+      "ocr_page": 338,
+      "quote": "沭阳闸位于十字乡张圩，距县城9公里。",
+      "used_for": [
+        "SY-L-18",
+        "SY-C-22",
+        "ERR-14"
+      ],
+      "note": "与县政府「沭城西南9公里」互证，用于纠正旧版误置于城北。"
+    },
+    {
+      "id": "PS-06",
+      "source": "1997版《沭阳县志》",
+      "volume": "文化·地方名胜",
+      "printed_page": "757",
+      "ocr_page": 791,
+      "quote": "袁公藤在县政府院内（今城内大街38号），相传为清乾隆初年沭阳知县、诗人袁枚亲手所植。",
+      "used_for": [
+        "SY-L-17",
+        "SY-C-11"
+      ],
+      "note": "OCR 稿作「述阳知县」，正字为「沭阳」。"
+    },
+    {
+      "id": "PS-07",
+      "source": "1997版《沭阳县志》",
+      "volume": "城乡建设",
+      "printed_page": "186",
+      "ocr_page": 220,
+      "quote": "黄香店巷，位于聚奎门（即小南门）东。",
+      "used_for": [
+        "SY-L-04"
+      ],
+      "note": "为聚奎门定位提供第二条独立文献证据。"
+    },
+    {
+      "id": "PS-08",
+      "source": "1997版《沭阳县志》",
+      "volume": "城乡建设",
+      "printed_page": "192",
+      "ocr_page": 226,
+      "quote": "1952年，沭阳县人民政府接管公园，于园内建礼堂（今工人电影院）。",
+      "used_for": [
+        "SY-C-24"
+      ],
+      "note": "城北公园礼堂，与沭中大礼堂（1961）非同一建筑。"
+    },
+    {
+      "id": "PS-09",
+      "source": "1997版《沭阳县志》",
+      "volume": "大事记",
+      "printed_page": "—",
+      "ocr_page": 46,
+      "quote": "是月，日机轰炸县城，毁民房1座。（民国27年／1938年条）",
+      "used_for": [
+        "ERR-11",
+        "SY-C-21"
+      ],
+      "note": "1938 年大事记无拆塔记载，是「毁因待考」的直接依据。"
+    }
+  ]
+}

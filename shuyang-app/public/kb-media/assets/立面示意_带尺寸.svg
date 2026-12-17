@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 670" width="900" height="670">
+  <rect width="900" height="640" fill="#f7f7f5"/>
+  <g font-family="Microsoft YaHei, sans-serif" fill="#222">
+    <text x="450" y="36" text-anchor="middle" font-size="20" font-weight="bold">沭阳迎薰门 · 正立面比例示意</text>
+    <text x="450" y="58" text-anchor="middle" font-size="12" fill="#666">依据官方公示尺寸与 C01 立面图绘制；城台面宽为估算值（约 30 m），非施工图</text>
+  </g>
+
+  <!-- 尺寸标注：竖向 -->
+  <g stroke="#888" stroke-width="1" fill="none">
+    <path d="M90 560 H740 M90 415 H740 M90 362 H740 M90 270 H740 M90 186 H740 M90 97 H740" stroke-dasharray="3 5" opacity="0.45"/>
+    <path d="M90 560 V97 M84 560 H96 M84 415 H96 M84 362 H96 M84 270 H96 M84 186 H96 M84 97 H96"/>
+  </g>
+  <g font-family="Microsoft YaHei, sans-serif" font-size="12" fill="#333" text-anchor="end">
+    <text x="85" y="564">±0.00</text>
+    <text x="85" y="419">6.60</text>
+    <text x="85" y="366">9.00 城台顶</text>
+    <text x="85" y="274">13.20 下檐</text>
+    <text x="85" y="190">17.00 上檐</text>
+    <text x="85" y="101">21.05 正脊</text>
+  </g>
+
+  <!-- 地面 -->
+  <rect x="100" y="560" width="700" height="8" fill="#444"/>
+
+  <!-- 城台（梯形收分） -->
+  <path d="M120 560 L153 362 L747 362 L780 560 Z" fill="#5a6168" stroke="#39404a" stroke-width="2"/>
+  <!-- 条石基座 -->
+  <path d="M120 560 L125 531 L775 531 L780 560 Z" fill="#a2a49d" stroke="#7f817b" stroke-width="1"/>
+  <g stroke="#7f817b" stroke-width="0.8" opacity="0.7">
+    <path d="M180 531 V560 M240 531 V560 M300 531 V560 M360 531 V560 M420 531 V560 M480 531 V560 M540 531 V560 M600 531 V560 M660 531 V560 M720 531 V560"/>
+  </g>
+  <!-- 青砖横线纹理 -->
+  <g stroke="#4a5158" stroke-width="0.7" opacity="0.5">
+    <path d="M128 520 H772 M133 495 H767 M138 470 H762 M143 445 H757 M148 420 H752 M152 395 H748 M155 375 H745"/>
+    <path d="M200 520 V495 M280 520 V495 M360 520 V495 M440 520 V495 M520 520 V495 M600 520 V495 M680 520 V495
+             M210 495 V470 M300 495 V470 M390 495 V470 M480 495 V470 M570 495 V470 M660 495 V470
+             M220 470 V445 M310 470 V445 M400 470 V445 M490 470 V445 M580 470 V445 M670 470 V445
+             M230 445 V420 M320 445 V420 M410 445 V420 M500 445 V420 M590 445 V420 M680 445 V420
+             M240 420 V395 M330 420 V395 M420 420 V395 M510 420 V395 M600 420 V395 M690 420 V395"/>
+  </g>
+
+  <!-- 三个门洞（半圆券，起拱线 3.1 m） -->
+  <g fill="#262a2f" stroke="#9ea1a3" stroke-width="6">
+    <path d="M236 560 V492 A44 44 0 0 1 324 492 V560 Z"/>
+    <path d="M373 560 V492 A77 77 0 0 1 527 492 V560 Z"/>
+    <path d="M576 560 V492 A44 44 0 0 1 664 492 V560 Z"/>
+  </g>
+  <!-- 券脸分块线 -->
+  <g stroke="#d0d2d0" stroke-width="1" opacity="0.85">
+    <path d="M280 448 V492 M258 458 L302 492 M302 458 L258 492"/>
+    <path d="M450 415 V492 M414 423 L486 492 M486 423 L414 492 M386 447 L514 492 M514 447 L386 492"/>
+    <path d="M620 448 V492 M598 458 L642 492 M642 458 L598 492"/>
+  </g>
+  <!-- 门额 -->
+  <rect x="415" y="385" width="70" height="22" fill="#e9e7e0" stroke="#8f8f8a"/>
+  <text x="450" y="401" text-anchor="middle" font-size="14" fill="#b3271e" letter-spacing="2">迎薰门</text>
+
+  <!-- 女儿墙与垛口 -->
+  <rect x="153" y="350" width="594" height="12" fill="#4e555c"/>
+  <g fill="#5a6168" stroke="#39404a" stroke-width="0.8">
+    <path d="M153 350 v-13 h16 v13 M183 350 v-13 h16 v13 M213 350 v-13 h16 v13 M243 350 v-13 h16 v13 M273 350 v-13 h16 v13 M303 350 v-13 h16 v13 M333 350 v-13 h16 v13 M363 350 v-13 h16 v13 M393 350 v-13 h16 v13 M423 350 v-13 h16 v13 M453 350 v-13 h16 v13 M483 350 v-13 h16 v13 M513 350 v-13 h16 v13 M543 350 v-13 h16 v13 M573 350 v-13 h16 v13 M603 350 v-13 h16 v13 M633 350 v-13 h16 v13 M663 350 v-13 h16 v13 M693 350 v-13 h16 v13 M723 350 v-13 h16 v13"/>
+  </g>
+
+  <!-- 城楼下层 -->
+  <rect x="265" y="270" width="370" height="67" fill="#4a3a2e" stroke="#2e241d" stroke-width="2"/>
+  <g stroke="#8a6a4d" stroke-width="2" opacity="0.9">
+    <path d="M265 270 V337 M325 270 V337 M385 270 V337 M445 270 V337 M505 270 V337 M565 270 V337 M635 270 V337"/>
+    <path d="M265 290 H635 M265 320 H635"/>
+  </g>
+  <g fill="#6f5a45" opacity="0.85">
+    <rect x="280" y="294" width="35" height="24"/><rect x="340" y="294" width="35" height="24"/>
+    <rect x="400" y="294" width="35" height="24"/><rect x="460" y="294" width="35" height="24"/>
+    <rect x="520" y="294" width="35" height="24"/><rect x="580" y="294" width="35" height="24"/>
+  </g>
+  <!-- 下层腰檐 -->
+  <path d="M205 272 Q225 252 250 262 L650 262 Q675 252 695 272 L650 240 L250 240 Z" fill="#30363d" stroke="#1e2328" stroke-width="2"/>
+  <g stroke="#4b535b" stroke-width="0.8" opacity="0.8">
+    <path d="M260 262 L268 240 M300 262 L306 240 M340 262 L344 240 M380 262 L382 240 M420 262 L420 240 M460 262 L458 240 M500 262 L496 240 M540 262 L534 240 M580 262 L572 240 M620 262 L610 240"/>
+  </g>
+
+  <!-- 城楼上层 -->
+  <rect x="305" y="186" width="290" height="54" fill="#4a3a2e" stroke="#2e241d" stroke-width="2"/>
+  <g stroke="#8a6a4d" stroke-width="2" opacity="0.9">
+    <path d="M305 186 V240 M360 186 V240 M415 186 V240 M470 186 V240 M525 186 V240 M595 186 V240"/>
+    <path d="M305 205 H595 M305 228 H595"/>
+  </g>
+  <g fill="#6f5a45" opacity="0.85">
+    <rect x="320" y="208" width="30" height="18"/><rect x="375" y="208" width="30" height="18"/>
+    <rect x="430" y="208" width="30" height="18"/><rect x="485" y="208" width="30" height="18"/>
+    <rect x="540" y="208" width="30" height="18"/>
+  </g>
+  <!-- 上层屋檐与屋顶 -->
+  <path d="M245 188 Q270 163 300 176 L600 176 Q630 163 655 188 L600 150 L300 150 Z" fill="#30363d" stroke="#1e2328" stroke-width="2"/>
+  <path d="M300 150 L380 100 L520 100 L600 150 Z" fill="#343a41" stroke="#1e2328" stroke-width="2"/>
+  <rect x="378" y="94" width="144" height="8" rx="3" fill="#1d2227"/>
+  <path d="M378 98 q-10 -14 -20 -12 q10 4 12 12 Z M522 98 q10 -14 20 -12 q-10 4 -12 12 Z" fill="#1d2227"/>
+  <g stroke="#4b535b" stroke-width="0.8" opacity="0.75">
+    <path d="M315 172 L330 150 M355 172 L365 150 M395 172 L402 150 M435 172 L438 150 M475 172 L472 150 M515 172 L508 150 M555 172 L545 150 M595 172 L580 150"/>
+    <path d="M320 148 L380 104 M360 148 L405 104 M400 148 L428 104 M500 148 L472 104 M540 148 L495 104 M580 148 L520 104"/>
+  </g>
+
+  <!-- 两侧城墙示意 -->
+  <path d="M70 470 L20 470 L20 425 L70 425 Z" fill="#5a6168" stroke="#39404a"/>
+  <path d="M830 470 L880 470 L880 425 L830 425 Z" fill="#5a6168" stroke="#39404a"/>
+  <g fill="#5a6168"><rect x="20" y="414" width="14" height="11"/><rect x="46" y="414" width="14" height="11"/><rect x="846" y="414" width="14" height="11"/><rect x="872" y="414" width="14" height="11"/></g>
+
+  <!-- 横向尺寸：门洞净宽 -->
+  <g stroke="#a33" stroke-width="1.2" fill="none">
+    <path d="M236 585 H324 M236 580 V590 M324 580 V590"/>
+    <path d="M373 585 H527 M373 580 V590 M527 580 V590"/>
+    <path d="M576 585 H664 M576 580 V590 M664 580 V590"/>
+  </g>
+  <g font-family="Microsoft YaHei, sans-serif" font-size="12" fill="#a33" text-anchor="middle">
+    <text x="280" y="603">4.00 m</text>
+    <text x="450" y="603">7.00 m</text>
+    <text x="620" y="603">4.00 m</text>
+  </g>
+
+  <!-- 图例 -->
+  <g font-family="Microsoft YaHei, sans-serif" font-size="12" fill="#555">
+    <rect x="105" y="608" width="14" height="14" fill="#5a6168"/><text x="125" y="620">青砖城台</text>
+    <rect x="235" y="608" width="14" height="14" fill="#a2a49d"/><text x="255" y="620">条石基座</text>
+    <rect x="105" y="628" width="14" height="14" fill="#30363d"/><text x="125" y="640">筒瓦屋面</text>
+    <rect x="235" y="628" width="14" height="14" fill="#4a3a2e"/><text x="255" y="640">木构城楼</text>
+  </g>
+</svg>

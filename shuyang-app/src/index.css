@@ -1,0 +1,616 @@
+@import "tailwindcss";
+
+:root {
+  --bg-paper: #f7f4ee;
+  --bg-surface: #fcfaf6;
+  --bg-limestone: #ede7dc;
+  --ink-primary: #1f1b16;
+  --ink-secondary: #574e44;
+  --ink-muted: #7c7163;
+  --accent-cinnabar: #8c2d19;
+  --accent-cinnabar-hover: #732312;
+  --accent-cinnabar-soft: #f4e6e1;
+  --accent-bronze: #8b6834;
+  --accent-lapis: #2b506e;
+  --accent-pine: #2d5e43;
+  --hairline: #dfd7c8;
+  --hairline-strong: #cfc4b0;
+}
+
+@layer base {
+  html {
+    font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    background-color: var(--bg-paper);
+    color: var(--ink-primary);
+    -webkit-tap-highlight-color: transparent;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-paper);
+    color: var(--ink-primary);
+    overflow-x: hidden;
+    /* 防止 iOS 橡皮筋滚动把整个页面拽动，滚动只作用于内部容器 */
+    overscroll-behavior-y: none;
+  }
+
+  button, a, [role="button"] {
+    touch-action: manipulation;
+  }
+
+  h1, h2, h3, .font-editorial {
+    font-family: 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', Georgia, serif;
+    text-wrap: balance;
+  }
+
+  .font-data {
+    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Custom subtle range slider for ancient map opacity */
+input[type='range'].archival-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+input[type='range'].archival-range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: #d8cebd;
+}
+input[type='range'].archival-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 16px;
+  width: 16px;
+  border-radius: 999px;
+  background: #8c2d19;
+  border: 2px solid #fcfaf6;
+  margin-top: -6px;
+  box-shadow: 0 1px 4px rgba(31, 27, 22, 0.25);
+}
+input[type='range'].archival-range::-moz-range-track {
+  height: 4px;
+  border-radius: 999px;
+  background: #d8cebd;
+}
+input[type='range'].archival-range::-moz-range-thumb {
+  height: 16px;
+  width: 16px;
+  border-radius: 999px;
+  background: #8c2d19;
+  border: 2px solid #fcfaf6;
+  box-shadow: 0 1px 4px rgba(31, 27, 22, 0.25);
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* 顶部安全区：刘海屏 / 灵动岛下给状态栏留出空间 */
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+/* 陆路古驿道：流动光带沿路径循环移动，替代一次全铺的静态线，避免多路线同时显示显得杂乱。
+   用 stroke-dashoffset 动画，不触发 React 重渲染；prefers-reduced-motion 下自动降级为静态。 */
+@keyframes route-flow-dash {
+  from { stroke-dashoffset: 0; }
+  to   { stroke-dashoffset: -140; }
+}
+.route-flow {
+  stroke-dasharray: 16 124;
+  animation: route-flow-dash 7s linear infinite;
+}
+.route-flow-slow { animation-duration: 9s; }
+.route-flow-fast { animation-duration: 5.5s; }
+
+/* 时空剧场转场：短亮段沿虚线幕次路径循环推进，配合箭头表现时间推进方向。
+   prefers-reduced-motion 下由全局规则自动降级为静态。 */
+@keyframes story-transition-dash {
+  from { stroke-dashoffset: 0; }
+  to   { stroke-dashoffset: -120; }
+}
+.story-transition-flow {
+  stroke-dasharray: 14 106;
+  animation: story-transition-dash 3.4s linear infinite;
+}
+
+/* 河流水向：淡色短光带按 path「源→尾闾」顺序循环推进，示意真实流向；
+   与古驿道路网共用 stroke-dashoffset 机制，不触发 React 重渲染。
+   prefers-reduced-motion 下由全局规则自动降级为静态。 */
+@keyframes water-flow-dash {
+  from { stroke-dashoffset: 0; }
+  to   { stroke-dashoffset: -100; }
+}
+.water-flow {
+  stroke-dasharray: 8 92;
+  animation: water-flow-dash 6.5s linear infinite;
+}
+.water-flow-fast { animation-duration: 4.8s; }
+.water-flow-slow { animation-duration: 8.5s; }
+
+/* 横向滚动容器：右侧渐隐提示「可继续滑动」，避免隐藏滚动条后用户不知道能滚 */
+.scroll-fade-x {
+  -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 28px), transparent 100%);
+  mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 28px), transparent 100%);
+}
+/* 只有一端需要提示时（左右均可滚）用双向渐隐 */
+.scroll-fade-x-both {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 20px, #000 calc(100% - 28px), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 20px, #000 calc(100% - 28px), transparent 100%);
+}
+
+/* 桌面右侧联动面板（分屏态）：视口是宽屏但面板宽度有限，强制内部多栏按单栏安全排版，
+   并解除子视图嵌套 overflow-y 防止双滚动与右侧裁切；展开为全宽深读态 (.is-expanded) 时恢复原多栏布局。 */
+.desktop-linked-panel:not(.is-expanded) > div {
+  height: auto !important;
+  overflow-y: visible !important;
+  min-width: 0;
+}
+.desktop-linked-panel:not(.is-expanded) .lg\:grid-cols-12,
+.desktop-linked-panel:not(.is-expanded) .lg\:grid-cols-4,
+.desktop-linked-panel:not(.is-expanded) .lg\:grid-cols-3,
+.desktop-linked-panel:not(.is-expanded) .lg\:grid-cols-2,
+.desktop-linked-panel:not(.is-expanded) .md\:grid-cols-2,
+.desktop-linked-panel:not(.is-expanded) .sm\:grid-cols-2,
+.desktop-linked-panel:not(.is-expanded) .sm\:grid-cols-12,
+.desktop-linked-panel:not(.is-expanded) .md\:grid-cols-\[1fr_auto_1fr\] {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+.desktop-linked-panel:not(.is-expanded) .lg\:grid-cols-5,
+.desktop-linked-panel:not(.is-expanded) .sm\:grid-cols-4 {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}
+.desktop-linked-panel:not(.is-expanded) [class*="lg:col-span-"],
+.desktop-linked-panel:not(.is-expanded) [class*="sm:col-span-"],
+.desktop-linked-panel:not(.is-expanded) [class*="md:col-span-"] {
+  grid-column: 1 / -1 !important;
+}
+.desktop-linked-panel:not(.is-expanded) .lg\:sticky {
+  position: static !important;
+  top: auto !important;
+}
+.desktop-linked-panel:not(.is-expanded) .lg\:order-1,
+.desktop-linked-panel:not(.is-expanded) .lg\:order-2 {
+  order: initial !important;
+}
+.desktop-linked-panel:not(.is-expanded) .lg\:gap-8 {
+  gap: 1rem !important;
+}
+.desktop-linked-panel:not(.is-expanded) .lg\:px-8,
+.desktop-linked-panel:not(.is-expanded) .sm\:px-6 {
+  padding-left: 1rem !important;
+  padding-right: 1rem !important;
+}
+.desktop-linked-panel:not(.is-expanded) .inline-flex {
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+.desktop-linked-panel.is-expanded > div {
+  height: auto !important;
+  overflow-y: visible !important;
+}
+
+/* ===== 可读性基础设施 =====
+   1) 字号下限：Tailwind 任意值小字统一抬到 12px，消除 9/10px 碎字。
+      未分层规则的优先级高于 @layer utilities，故可覆盖 text-[10px] 等。 */
+.text-\[9px\],
+.text-\[9\.5px\],
+.text-\[10px\],
+.text-\[10\.5px\],
+.text-\[11px\],
+.text-\[11\.5px\] {
+  font-size: 12px;
+}
+
+/* 2) 长辈 / 投影模式：一处开关整体放大字号与触控区，供投屏、适老场景使用。 */
+html.a11y-large .app-shell {
+  zoom: 1.14;
+}
+/* 专注/沉浸档不让适老放大挤占沙盘，保持沉浸面积 */
+html.a11y-large .app-shell[data-density='focus'],
+html.a11y-large .app-shell[data-density='immersive'] {
+  zoom: 1;
+}
+html.a11y-large button,
+html.a11y-large [role='tab'] {
+  min-height: 44px;
+}
+
+/* 3) 触控护栏：关键交互在默认模式下也不低于 40px。 */
+.narration-launch-btn,
+.narration-inline-btn {
+  min-height: 40px;
+  min-width: 40px;
+}
+html.a11y-large .narration-launch-btn,
+html.a11y-large .narration-inline-btn {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+/* ==================== 古典宣纸书卷朝代翻阅样式 ==================== */
+.era-scroll-shell {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  border-radius: 10px;
+}
+
+.era-scroll-roller {
+  position: relative;
+  width: 26px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+  background: linear-gradient(
+    90deg,
+    #4c2c1c 0%,
+    #784830 28%,
+    #935d40 50%,
+    #5f3723 80%,
+    #3d2114 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(248, 224, 185, 0.4),
+    inset 0 -1px 0 rgba(36, 17, 9, 0.55),
+    0 2px 6px rgba(45, 27, 16, 0.28);
+  color: #f4dfbe;
+  transition: filter 160ms ease, transform 140ms ease;
+}
+
+.era-scroll-roller::before,
+.era-scroll-roller::after {
+  content: '';
+  position: absolute;
+  left: 3px;
+  right: 3px;
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #a67c46, #e6c68a 50%, #9b703a);
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.35);
+}
+
+.era-scroll-roller::before {
+  top: -2px;
+}
+
+.era-scroll-roller::after {
+  bottom: -2px;
+}
+
+.era-scroll-roller:not(:disabled):hover {
+  filter: brightness(1.12);
+}
+
+.era-scroll-roller:not(:disabled):active {
+  transform: scale(0.97);
+}
+
+.era-scroll-paper {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, #efe4ce 0%, #faf5e9 14%, #fcf9f1 50%, #f7efe0 86%, #ece0c7 100%);
+  border-top: 1px solid #c9b595;
+  border-bottom: 1px solid #c9b595;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 252, 245, 0.7),
+    inset 0 -2px 0 rgba(169, 146, 111, 0.22);
+}
+
+.era-scroll-paper::before,
+.era-scroll-paper::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 34px;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.era-scroll-paper::before {
+  left: 0;
+  background: linear-gradient(90deg, rgba(84, 54, 34, 0.28) 0%, rgba(246, 238, 222, 0.65) 45%, rgba(250, 245, 233, 0) 100%);
+}
+
+.era-scroll-paper::after {
+  right: 0;
+  background: linear-gradient(270deg, rgba(84, 54, 34, 0.28) 0%, rgba(246, 238, 222, 0.65) 45%, rgba(250, 245, 233, 0) 100%);
+}
+
+.era-scroll-fold {
+  position: relative;
+  transition: transform 200ms ease, background-color 200ms ease, border-color 200ms ease, opacity 200ms ease, box-shadow 200ms ease;
+}
+
+.era-scroll-fold::after {
+  content: '';
+  position: absolute;
+  top: 7px;
+  bottom: 7px;
+  right: -5px;
+  width: 1px;
+  background: linear-gradient(180deg, transparent, rgba(168, 145, 112, 0.45) 30%, rgba(168, 145, 112, 0.45) 70%, transparent);
+  pointer-events: none;
+}
+
+/* ==================== 宋画数字博物馆级 · 宣纸肌理与高定卡片系统 ==================== */
+.paper-canvas-bg {
+  background-color: #f4efe4;
+  background-image:
+    radial-gradient(ellipse 90% 60% at 50% -10%, rgba(255, 252, 245, 0.72) 0%, rgba(244, 239, 228, 0) 70%),
+    radial-gradient(circle at 12% 88%, rgba(184, 93, 59, 0.045) 0%, transparent 48%),
+    radial-gradient(circle at 88% 82%, rgba(45, 94, 67, 0.04) 0%, transparent 48%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(125, 114, 101, 0.018) 0px,
+      rgba(125, 114, 101, 0.018) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+}
+
+.paper-card-surface {
+  background: linear-gradient(180deg, #fdfbf6 0%, #faf6ec 100%);
+  border: 1px solid rgba(196, 180, 152, 0.74);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.88),
+    0 4px 16px rgba(56, 42, 26, 0.055);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 200ms ease;
+}
+
+.paper-card-interactive:hover {
+  transform: translateY(-1px);
+  border-color: rgba(168, 145, 112, 0.92);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 10px 26px rgba(56, 42, 26, 0.09);
+}
+
+.paper-glass-bar {
+  background: rgba(252, 249, 242, 0.91);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-color: rgba(204, 189, 164, 0.82);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 8px 24px rgba(44, 34, 22, 0.09);
+}
+
+.seal-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(145deg, #b84231 0%, #9b2c1d 100%);
+  color: #fbf8f0;
+  font-family: 'Noto Serif SC', 'Songti SC', serif;
+  font-weight: 700;
+  border-radius: 4px;
+  box-shadow:
+    inset 0 0 0 1px rgba(251, 248, 240, 0.42),
+    0 2px 5px rgba(140, 45, 25, 0.22);
+}
+
+.quote-rubric {
+  position: relative;
+  background: linear-gradient(135deg, #f6f0e3 0%, #f1e8d6 100%);
+  border-left: 2.5px solid #a8382b;
+  border-top: 1px solid rgba(207, 196, 176, 0.55);
+  border-right: 1px solid rgba(207, 196, 176, 0.4);
+  border-bottom: 1px solid rgba(207, 196, 176, 0.55);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+.art-frame-mount {
+  padding: 6px;
+  background: linear-gradient(180deg, #fcfaf5 0%, #f2ead9 100%);
+  border: 1px solid rgba(196, 180, 152, 0.85);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.8),
+    0 4px 12px rgba(48, 36, 22, 0.08);
+}
+
+@keyframes panel-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-panel-enter {
+  animation: panel-fade-up 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes audio-eq {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+
+.audio-eq-bar {
+  width: 2.5px;
+  border-radius: 999px;
+  transform-origin: bottom;
+  animation: audio-eq 0.9s ease-in-out infinite;
+}
+.audio-eq-bar:nth-child(2) { animation-delay: 0.22s; }
+.audio-eq-bar:nth-child(3) { animation-delay: 0.44s; }
+
+@keyframes theaterKenBurns {
+  0% {
+    transform: scale(1.04) translate3d(-0.6%, 0.4%, 0);
+  }
+  100% {
+    transform: scale(1.13) translate3d(0.8%, -0.6%, 0);
+  }
+}
+
+@keyframes theaterCharBreathe {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-5px) scale(1.012);
+  }
+}
+
+@keyframes theaterCharEnterLeft {
+  0% {
+    opacity: 0;
+    transform: translate3d(-44px, 14px, 0) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes theaterCharEnterRight {
+  0% {
+    opacity: 0;
+    transform: translate3d(44px, 14px, 0) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes theaterStampReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px) scale(1.05);
+  }
+  18%, 78% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+}
+
+@keyframes theaterTextRise {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.theater-ken-burns {
+  animation: theaterKenBurns 18s ease-in-out alternate infinite;
+}
+
+.theater-char-breathe {
+  animation: theaterCharBreathe 5.2s ease-in-out infinite;
+}
+
+.theater-enter-left {
+  animation: theaterCharEnterLeft 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.theater-enter-right {
+  animation: theaterCharEnterRight 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.theater-stamp-reveal {
+  animation: theaterStampReveal 3.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.theater-text-rise {
+  animation: theaterTextRise 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes theaterRouteDash {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.theater-route-flow {
+  stroke-dasharray: 6 6;
+  animation: theaterRouteDash 1.4s linear infinite;
+}
+
+@keyframes theaterNodePulse {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.72;
+  }
+  70% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+}
+
+.theater-node-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: theaterNodePulse 2s ease-out infinite;
+}
+
+@keyframes rootsStampDrop {
+  0% {
+    opacity: 0;
+    transform: scale(1.6) rotate(-14deg);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(0.94) rotate(-5deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(-6deg);
+  }
+}
+
+.roots-stamp-drop {
+  animation: rootsStampDrop 680ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

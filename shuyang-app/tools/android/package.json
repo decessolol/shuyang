@@ -1,0 +1,9 @@
+{
+  "name": "shuyang-android",
+  "private": true,
+  "dependencies": {
+    "@capacitor/android": "8.7.1",
+    "@capacitor/cli": "8.7.1",
+    "@capacitor/core": "8.7.1"
+  }
+}

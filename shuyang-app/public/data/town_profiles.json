@@ -1,0 +1,306 @@
+{
+  "version": "1.0.0",
+  "updatedAt": "2026-12-06",
+  "towns": [
+    {
+      "townCode": "shucheng",
+      "geoId": "geo_sub_shucheng",
+      "name": "沭城街道",
+      "category": "街道",
+      "welcomeTitle": "来自【沭城街道】的修志行卷人",
+      "welcomeSubtitle": "明清船形砖城核心所在，出迎薰、承晖、宣义、聚奎四门即见老沭河古道。",
+      "highlightCheckinIds": ["checkin_yingxun_boat_city", "checkin_yingen_bridge_road"],
+      "wechatKeyword": "沭城"
+    },
+    {
+      "townCode": "mengxi",
+      "geoId": "geo_sub_mengxi",
+      "name": "梦溪街道",
+      "category": "街道",
+      "welcomeTitle": "来自【梦溪街道】的修志行卷人",
+      "welcomeSubtitle": "以沈括《梦溪笔谈》文脉为名，承宋代治水与新城区人文新风。",
+      "highlightCheckinIds": ["checkin_figures_shenkuo_and_migration", "checkin_yingxun_boat_city"],
+      "wechatKeyword": "梦溪"
+    },
+    {
+      "townCode": "nanhu",
+      "geoId": "geo_sub_nanhu",
+      "name": "南湖街道",
+      "category": "街道",
+      "welcomeTitle": "来自【南湖街道】的修志行卷人",
+      "welcomeSubtitle": "南关荡水脉南延之地，见证县城向南生长与老沭河水运记忆。",
+      "highlightCheckinIds": ["checkin_yingxun_boat_city", "checkin_eight_views_scenic"],
+      "wechatKeyword": "南湖"
+    },
+    {
+      "townCode": "shizi",
+      "geoId": "geo_sub_shizi",
+      "name": "十字街道",
+      "category": "街道",
+      "welcomeTitle": "来自【十字街道】的修志行卷人",
+      "welcomeSubtitle": "海淮古道与百里平畴交会门户，自古扼守沭阳东西商旅通途。",
+      "highlightCheckinIds": ["checkin_yingen_bridge_road", "checkin_eight_views_scenic"],
+      "wechatKeyword": "十字"
+    },
+    {
+      "townCode": "qixiong",
+      "geoId": "geo_sub_qixiong",
+      "name": "七雄街道",
+      "category": "街道",
+      "welcomeTitle": "来自【七雄街道】的修志行卷人",
+      "welcomeSubtitle": "古城西北近郊平原，接连马陵山麓来水与西北乡野古道。",
+      "highlightCheckinIds": ["checkin_zhongcheng_debate", "checkin_eight_views_scenic"],
+      "wechatKeyword": "七雄"
+    },
+    {
+      "townCode": "zhangji",
+      "geoId": "geo_sub_zhangji",
+      "name": "章集街道",
+      "category": "街道",
+      "welcomeTitle": "来自【章集街道】的修志行卷人",
+      "welcomeSubtitle": "境内八庙村留存北宋沈括疏浚沭水遗存，水工文脉历近千年而不绝。",
+      "highlightCheckinIds": ["checkin_figures_shenkuo_and_migration", "checkin_bronze_yi_and_houqiu"],
+      "wechatKeyword": "章集"
+    },
+    {
+      "townCode": "tongyang",
+      "geoId": "geo_town_tongyang",
+      "name": "潼阳镇",
+      "category": "镇",
+      "welcomeTitle": "来自【潼阳镇】的修志行卷人",
+      "welcomeSubtitle": "潼阳古城池遗址所在，与鲁南中城地望之辩及马陵古道紧密相连。",
+      "highlightCheckinIds": ["checkin_zhongcheng_debate", "checkin_bronze_yi_and_houqiu"],
+      "wechatKeyword": "潼阳"
+    },
+    {
+      "townCode": "yanji",
+      "geoId": "geo_town_yanji",
+      "name": "颜集镇",
+      "category": "镇",
+      "welcomeTitle": "来自【颜集镇】的修志行卷人",
+      "welcomeSubtitle": "虞姬故里文脉与万亩花木之乡，见古堰田畴与百里平畴意象。",
+      "highlightCheckinIds": ["checkin_eight_views_scenic", "checkin_figures_shenkuo_and_migration"],
+      "wechatKeyword": "颜集"
+    },
+    {
+      "townCode": "xinhe",
+      "geoId": "geo_town_xinhe",
+      "name": "新河镇",
+      "category": "镇",
+      "welcomeTitle": "来自【新河镇】的修志行卷人",
+      "welcomeSubtitle": "胡家花园（周圈村）所在，明嘉靖胡琏始建、清康熙胡简敬扩建，花木与盆景技艺享誉大江南北。",
+      "highlightCheckinIds": ["checkin_hu_garden", "checkin_eight_views_scenic"],
+      "wechatKeyword": "新河"
+    },
+    {
+      "townCode": "zhaxia",
+      "geoId": "geo_town_zhaxia",
+      "name": "扎下镇",
+      "category": "镇",
+      "welcomeTitle": "来自【扎下镇】的修志行卷人",
+      "welcomeSubtitle": "老沭河北岸花木重镇，沿古河道衔接城厢与东北水系。",
+      "highlightCheckinIds": ["checkin_yingen_bridge_road", "checkin_eight_views_scenic"],
+      "wechatKeyword": "扎下"
+    },
+    {
+      "townCode": "miaotou",
+      "geoId": "geo_town_miaotou",
+      "name": "庙头镇",
+      "category": "镇",
+      "welcomeTitle": "来自【庙头镇】的修志行卷人",
+      "welcomeSubtitle": "阴平古城故地，汉代建制遗风与新沂河水运交汇于此。",
+      "highlightCheckinIds": ["checkin_bronze_yi_and_houqiu", "checkin_zhongcheng_debate"],
+      "wechatKeyword": "庙头"
+    },
+    {
+      "townCode": "longmiao",
+      "geoId": "geo_town_longmiao",
+      "name": "龙庙镇",
+      "category": "镇",
+      "welcomeTitle": "来自【龙庙镇】的修志行卷人",
+      "welcomeSubtitle": "沭北岗丘与仲庄水渠交错之地，古村落烟火连绵数百年。",
+      "highlightCheckinIds": ["checkin_wanbei_site", "checkin_eight_views_scenic"],
+      "wechatKeyword": "龙庙"
+    },
+    {
+      "townCode": "xianguan",
+      "geoId": "geo_town_xianguan",
+      "name": "贤官镇",
+      "category": "镇",
+      "welcomeTitle": "来自【贤官镇】的修志行卷人",
+      "welcomeSubtitle": "秦汉厚丘故县望地，传世「厚丘之印」与崇文尚教风气延续至今。",
+      "highlightCheckinIds": ["checkin_bronze_yi_and_houqiu", "checkin_figures_shenkuo_and_migration"],
+      "wechatKeyword": "贤官"
+    },
+    {
+      "townCode": "hanshan",
+      "geoId": "geo_town_hanshan",
+      "name": "韩山镇",
+      "category": "镇",
+      "welcomeTitle": "来自【韩山镇】的修志行卷人",
+      "welcomeSubtitle": "马陵余脉韩山所在，传韩信遗踪并守沭阳西北高地门户。",
+      "highlightCheckinIds": ["checkin_zhongcheng_debate", "checkin_wanbei_site"],
+      "wechatKeyword": "韩山"
+    },
+    {
+      "townCode": "huachong",
+      "geoId": "geo_town_huachong",
+      "name": "华冲镇",
+      "category": "镇",
+      "welcomeTitle": "来自【华冲镇】的修志行卷人",
+      "welcomeSubtitle": "古建陵与北乡冲积平原要冲，承传耕读与移民宗族记忆。",
+      "highlightCheckinIds": ["checkin_figures_shenkuo_and_migration", "checkin_bronze_yi_and_houqiu"],
+      "wechatKeyword": "华冲"
+    },
+    {
+      "townCode": "yuelai",
+      "geoId": "geo_town_yuelai",
+      "name": "悦来镇",
+      "category": "镇",
+      "welcomeTitle": "来自【悦来镇】的修志行卷人",
+      "welcomeSubtitle": "柴米河与古圩田水网交织，见证淮北里下河式水乡农耕变迁。",
+      "highlightCheckinIds": ["checkin_bronze_yi_and_houqiu", "checkin_eight_views_scenic"],
+      "wechatKeyword": "悦来"
+    },
+    {
+      "townCode": "qingyihu",
+      "geoId": "geo_town_qingyihu",
+      "name": "青伊湖镇",
+      "category": "镇",
+      "welcomeTitle": "来自【青伊湖镇】的修志行卷人",
+      "welcomeSubtitle": "「青伊湖光」八景实址所在，古大湖浸灌与夺淮淤垦沧桑留痕。",
+      "highlightCheckinIds": ["checkin_eight_views_scenic", "checkin_bronze_yi_and_houqiu"],
+      "wechatKeyword": "青伊湖"
+    },
+    {
+      "townCode": "sangxu",
+      "geoId": "geo_town_sangxu",
+      "name": "桑墟镇",
+      "category": "镇",
+      "welcomeTitle": "来自【桑墟镇】的修志行卷人",
+      "welcomeSubtitle": "「桑墟晚照」八景所咏古水乡，曾为青伊湖水源并连万北先秦遗存。",
+      "highlightCheckinIds": ["checkin_eight_views_scenic", "checkin_wanbei_site"],
+      "wechatKeyword": "桑墟"
+    },
+    {
+      "townCode": "gaoxu",
+      "geoId": "geo_town_gaoxu",
+      "name": "高墟镇",
+      "category": "镇",
+      "welcomeTitle": "来自【高墟镇】的修志行卷人",
+      "welcomeSubtitle": "沭阳东北湖滨重镇，毗邻硕项古湖并见洪武迁徙乡音。",
+      "highlightCheckinIds": ["checkin_bronze_yi_and_houqiu", "checkin_figures_shenkuo_and_migration"],
+      "wechatKeyword": "高墟"
+    },
+    {
+      "townCode": "liheng",
+      "geoId": "geo_town_liheng",
+      "name": "李恒镇",
+      "category": "镇",
+      "welcomeTitle": "来自【李恒镇】的修志行卷人",
+      "welcomeSubtitle": "沭东沃野古圩镇，北邻古青伊湖水脉而南接老沭河下游。",
+      "highlightCheckinIds": ["checkin_bronze_yi_and_houqiu", "checkin_eight_views_scenic"],
+      "wechatKeyword": "李恒"
+    },
+    {
+      "townCode": "gengxu",
+      "geoId": "geo_town_gengxu",
+      "name": "耿圩镇",
+      "category": "镇",
+      "welcomeTitle": "来自【耿圩镇】的修志行卷人",
+      "welcomeSubtitle": "水圩纵横、花木叠翠，呈现苏北平原筑圩治水与园艺新貌。",
+      "highlightCheckinIds": ["checkin_eight_views_scenic", "checkin_hu_garden"],
+      "wechatKeyword": "耿圩"
+    },
+    {
+      "townCode": "yitao",
+      "geoId": "geo_town_yitao",
+      "name": "沂涛镇",
+      "category": "镇",
+      "welcomeTitle": "来自【沂涛镇】的修志行卷人",
+      "welcomeSubtitle": "古硕项湖心「太平巷」岛故址所在，东接海淮通途并留古湖水驿记忆。",
+      "highlightCheckinIds": ["checkin_bronze_yi_and_houqiu", "checkin_eight_views_scenic"],
+      "wechatKeyword": "沂涛"
+    },
+    {
+      "townCode": "wuji",
+      "geoId": "geo_town_wuji",
+      "name": "吴集镇",
+      "category": "镇",
+      "welcomeTitle": "来自【吴集镇】的修志行卷人",
+      "welcomeSubtitle": "老沭河南岸水陆商埠，串联东郊迎恩桥与东南水乡市集。",
+      "highlightCheckinIds": ["checkin_yingen_bridge_road", "checkin_eight_views_scenic"],
+      "wechatKeyword": "吴集"
+    },
+    {
+      "townCode": "qianji",
+      "geoId": "geo_town_qianji",
+      "name": "钱集镇",
+      "category": "镇",
+      "welcomeTitle": "来自【钱集镇】的修志行卷人",
+      "welcomeSubtitle": "迎薰门南下钱集铺官道要站，清代塘沟与城南往来必经之地。",
+      "highlightCheckinIds": ["checkin_yingxun_boat_city", "checkin_yingen_bridge_road"],
+      "wechatKeyword": "钱集"
+    },
+    {
+      "townCode": "tanggou",
+      "geoId": "geo_town_tanggou",
+      "name": "塘沟镇",
+      "category": "镇",
+      "welcomeTitle": "来自【塘沟镇】的修志行卷人",
+      "welcomeSubtitle": "沭阳中南部淮北水乡古集，塘渠纵横、紧邻京沪通道，兼具水乡农耕与生态食品底蕴。",
+      "highlightCheckinIds": ["checkin_yingen_bridge_road", "checkin_figures_shenkuo_and_migration"],
+      "wechatKeyword": "塘沟"
+    },
+    {
+      "townCode": "huji",
+      "geoId": "geo_town_huji",
+      "name": "胡集镇",
+      "category": "镇",
+      "welcomeTitle": "来自【胡集镇】的修志行卷人",
+      "welcomeSubtitle": "西南古沟渠与沭阳闸（25孔）上游邻境，见证现代导沭整沂水利重塑。",
+      "highlightCheckinIds": ["checkin_bronze_yi_and_houqiu", "checkin_figures_shenkuo_and_migration"],
+      "wechatKeyword": "胡集"
+    },
+    {
+      "townCode": "machang",
+      "geoId": "geo_town_machang",
+      "name": "马厂镇",
+      "category": "镇",
+      "welcomeTitle": "来自【马厂镇】的修志行卷人",
+      "welcomeSubtitle": "古驿传饲马旧址意象留存，居县西通往宿迁、海州要冲。",
+      "highlightCheckinIds": ["checkin_yingen_bridge_road", "checkin_zhongcheng_debate"],
+      "wechatKeyword": "马厂"
+    },
+    {
+      "townCode": "liuji",
+      "geoId": "geo_town_liuji",
+      "name": "刘集镇",
+      "category": "镇",
+      "welcomeTitle": "来自【刘集镇】的修志行卷人",
+      "welcomeSubtitle": "柴米河流域农耕古镇，承载沭南平原聚落与赶集民俗记忆。",
+      "highlightCheckinIds": ["checkin_eight_views_scenic", "checkin_figures_shenkuo_and_migration"],
+      "wechatKeyword": "刘集"
+    },
+    {
+      "townCode": "longji",
+      "geoId": "geo_town_longji",
+      "name": "陇集镇",
+      "category": "镇",
+      "welcomeTitle": "来自【陇集镇】的修志行卷人",
+      "welcomeSubtitle": "县境南陲古集市，沿六塘河故道守护沭阳南界四至风物。",
+      "highlightCheckinIds": ["checkin_bronze_yi_and_houqiu", "checkin_eight_views_scenic"],
+      "wechatKeyword": "陇集"
+    },
+    {
+      "townCode": "xixu",
+      "geoId": "geo_township_xixu",
+      "name": "西圩乡",
+      "category": "乡",
+      "welcomeTitle": "来自【西圩乡】的修志行卷人",
+      "welcomeSubtitle": "沭阳现行唯一建制乡，居柴米河西畔，保留原汁原味的古圩田聚落风貌。",
+      "highlightCheckinIds": ["checkin_eight_views_scenic", "checkin_bronze_yi_and_houqiu"],
+      "wechatKeyword": "西圩"
+    }
+  ]
+}

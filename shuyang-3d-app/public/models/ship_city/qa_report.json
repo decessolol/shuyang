@@ -1,0 +1,62 @@
+{
+  "pipeline": "shuyang-ship-city-1766-compact v2.2",
+  "blender_version": "5.3.0",
+  "pass": true,
+  "era": "清乾隆砖城全盛期 × 1921实测《沭阳县城厢图》轮廓与三关厢夯土圩墙",
+  "perimeter_meters": 3042.0,
+  "crenellation_instances": 1884,
+  "residential_instances": 4411,
+  "intra_wall_houses": 1418,
+  "outer_rural_houses": 2993,
+  "road_overlap_count": 0,
+  "landmark_road_conflict": 0,
+  "props_in_landmark": 0,
+  "boats_on_land": 0,
+  "npc_static_count": 398,
+  "npc_breakdown": {
+    "official": 5,
+    "guard": 35,
+    "scholar": 36,
+    "monk": 22,
+    "villager_static": 300
+  },
+  "alley_segment_count": 630,
+  "residential_breakdown": {
+    "shop_2story_narrow": 528,
+    "house_single_row": 1069,
+    "warehouse_pier": 156,
+    "courtyard_1jin_l": 329,
+    "courtyard_1jin_std": 306,
+    "courtyard_2jin": 219,
+    "courtyard_3jin": 78,
+    "cottage_suburb": 387,
+    "rural_adobe_yard": 799,
+    "rural_thatch_hut": 540
+  },
+  "tree_instances": 833,
+  "lantern_instances": 169,
+  "chunks": {
+    "terrain_wall": {
+      "objects": 11,
+      "vertices": 83694,
+      "triangles": 41492,
+      "size_kb": 693.1
+    },
+    "landmarks": {
+      "objects": 25,
+      "vertices": 535712,
+      "triangles": 263644,
+      "size_kb": 3234.7
+    },
+    "kit_modules": {
+      "objects": 25,
+      "vertices": 14202,
+      "triangles": 6940,
+      "size_kb": 773.1
+    },
+    "instances_json_kb": 266.3
+  },
+  "total_download_mb": 4.851,
+  "renders": [],
+  "elapsed_seconds": 60.63
+}

@@ -1,0 +1,20 @@
+{
+  "appId": "com.shuyang.historicalatlas",
+  "appName": "沭阳时空舆图",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https",
+    "cleartext": true,
+    "allowNavigation": [
+      "*.is.autonavi.com",
+      "tile.openstreetmap.org",
+      "fonts.googleapis.com",
+      "fonts.gstatic.com"
+    ]
+  },
+  "android": {
+    "allowMixedContent": true,
+    "backgroundColor": "#f7f4ee"
+  }
+}

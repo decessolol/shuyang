@@ -1,0 +1,66 @@
+{
+  "version": "V2.3_PLANA_AI_PBR",
+  "textures": [
+    {
+      "file": "atlasA_layer0_qingbrick_albedo.ktx2",
+      "bytes": 226301,
+      "format": "ETC1S+BasisLZ"
+    },
+    {
+      "file": "atlasA_layer0_qingbrick_normal.ktx2",
+      "bytes": 1290767,
+      "format": "UASTC+Zstd"
+    },
+    {
+      "file": "atlasA_layer1_agedplaster_albedo.ktx2",
+      "bytes": 196694,
+      "format": "ETC1S+BasisLZ"
+    },
+    {
+      "file": "atlasA_layer1_agedplaster_normal.ktx2",
+      "bytes": 1114139,
+      "format": "UASTC+Zstd"
+    },
+    {
+      "file": "atlasA_layer2_rooftile_albedo.ktx2",
+      "bytes": 221756,
+      "format": "ETC1S+BasisLZ"
+    },
+    {
+      "file": "atlasA_layer2_rooftile_normal.ktx2",
+      "bytes": 1226973,
+      "format": "UASTC+Zstd"
+    },
+    {
+      "file": "atlasA_layer3_bluestone_albedo.ktx2",
+      "bytes": 210482,
+      "format": "ETC1S+BasisLZ"
+    },
+    {
+      "file": "atlasA_layer3_bluestone_normal.ktx2",
+      "bytes": 1279374,
+      "format": "UASTC+Zstd"
+    },
+    {
+      "file": "atlasB_trim_2k_albedo.ktx2",
+      "bytes": 218238,
+      "format": "ETC1S+BasisLZ"
+    },
+    {
+      "file": "atlasB_trim_2k_normal.ktx2",
+      "bytes": 1184566,
+      "format": "UASTC+Zstd"
+    },
+    {
+      "file": "road_dirt_ruts_albedo.ktx2",
+      "bytes": 209418,
+      "format": "ETC1S+BasisLZ"
+    },
+    {
+      "file": "road_dirt_ruts_normal.ktx2",
+      "bytes": 1274612,
+      "format": "UASTC+Zstd"
+    }
+  ],
+  "total_ktx2_bytes": 8653320
+}

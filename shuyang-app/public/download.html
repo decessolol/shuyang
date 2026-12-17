@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+    <title>《沭阳风物长卷》安卓完整版下载 · H5 试玩入口</title>
+    <style>
+      :root {
+        --paper: #f4efe4;
+        --card: #fbf8f0;
+        --celadon: #eef5f7;
+        --ink: #2c3436;
+        --muted: #6b7780;
+        --wood: #7d7265;
+        --ochre: #b85d3b;
+        --seal: #a8382b;
+        --border: #dfd6c3;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: radial-gradient(circle at top, #fbf8f0 0%, var(--paper) 70%);
+        color: var(--ink);
+        font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Serif SC", "Microsoft YaHei", sans-serif;
+        padding: 20px 16px 40px;
+      }
+      .shell {
+        max-width: 520px;
+        margin: 0 auto;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 24px 20px;
+        box-shadow: 0 12px 32px rgba(44, 52, 54, 0.08);
+      }
+      .seal-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 10px;
+        border: 1px solid rgba(168, 56, 43, 0.35);
+        border-radius: 6px;
+        color: var(--seal);
+        background: rgba(168, 56, 43, 0.06);
+        font-size: 12px;
+        font-weight: 600;
+      }
+      h1 {
+        margin: 12px 0 6px;
+        font-size: 22px;
+        line-height: 1.35;
+      }
+      .subtitle {
+        margin: 0;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.6;
+      }
+      .town-banner {
+        margin-top: 16px;
+        padding: 12px 14px;
+        border-radius: 10px;
+        background: var(--celadon);
+        border: 1px solid #d5e4e8;
+        display: none;
+      }
+      .town-banner.visible {
+        display: block;
+      }
+      .town-title {
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--ochre);
+        margin-bottom: 4px;
+      }
+      .town-desc {
+        font-size: 12.5px;
+        color: var(--ink);
+        line-height: 1.55;
+      }
+      .actions {
+        margin-top: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        padding: 13px 16px;
+        border-radius: 10px;
+        font-size: 15px;
+        font-weight: 600;
+        text-decoration: none;
+        border: none;
+        cursor: pointer;
+        transition: opacity 0.15s ease;
+      }
+      .btn:active {
+        opacity: 0.85;
+      }
+      .btn-primary {
+        background: var(--seal);
+        color: #fffdf8;
+      }
+      .btn-secondary {
+        background: var(--paper);
+        color: var(--ink);
+        border: 1px solid var(--border);
+      }
+      .specs {
+        margin-top: 20px;
+        padding-top: 16px;
+        border-top: 1px dashed var(--border);
+        font-size: 12.5px;
+        color: var(--wood);
+        line-height: 1.7;
+      }
+      .wechat-guide {
+        position: fixed;
+        inset: 0;
+        z-index: 999;
+        background: rgba(244, 239, 228, 0.96);
+        display: none;
+        flex-direction: column;
+        justify-content: flex-start;
+        padding: 20px;
+      }
+      .wechat-guide.visible {
+        display: flex;
+      }
+      .arrow-tip {
+        align-self: flex-end;
+        text-align: right;
+        color: var(--seal);
+        font-weight: 700;
+        font-size: 15px;
+        line-height: 1.5;
+        padding: 8px 14px;
+        border: 1.5px dashed var(--seal);
+        border-radius: 10px;
+        background: var(--card);
+      }
+      .guide-card {
+        margin: 28px auto 0;
+        max-width: 440px;
+        width: 100%;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 20px;
+        box-shadow: 0 10px 28px rgba(44, 52, 54, 0.08);
+      }
+      .guide-card h2 {
+        margin: 0 0 8px;
+        font-size: 18px;
+        color: var(--ink);
+      }
+      .guide-card p {
+        margin: 0 0 14px;
+        font-size: 13.5px;
+        color: var(--muted);
+        line-height: 1.65;
+      }
+      .copy-toast {
+        margin-top: 8px;
+        font-size: 12px;
+        color: var(--ochre);
+        min-height: 18px;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="shell">
+      <span class="seal-badge">沭阳县志校勘底库 · v2.5.1</span>
+      <h1>《沭阳风物长卷》完整版</h1>
+      <p class="subtitle">
+        基于 1997 版《沭阳县志》全卷校勘与明万历船城三维复原，收录主城区核心建模、四卷逐点打卡与 30 镇街印章分享。
+      </p>
+
+      <section id="townBanner" class="town-banner" aria-live="polite">
+        <div id="townTitle" class="town-title"></div>
+        <div id="townDesc" class="town-desc"></div>
+      </section>
+
+      <div class="actions">
+        <a id="apkDownloadBtn" class="btn btn-primary" href="./shuyang-app-latest.apk" download>
+          下载安卓 App 完整版（离线免流量）
+        </a>
+        <a id="h5EntryBtn" class="btn btn-secondary" href="./index.html">
+          先用 H5 轻量化版在线试玩
+        </a>
+      </div>
+
+      <section class="specs">
+        <div>· <strong>H5 轻量化版</strong>：约 3~5 MB，适合微信内快速体验古今卷帘对照与精选打卡。</div>
+        <div>· <strong>安卓 App 完整版</strong>：内置 Draco 离线精模与完整四卷档案，支持一键保存高清镇街印章海报。</div>
+      </section>
+    </main>
+
+    <!-- 微信 / QQ 内置浏览器防拦截遮罩 -->
+    <aside id="wechatGuide" class="wechat-guide" role="dialog" aria-modal="true" aria-label="浏览器打开指引">
+      <div class="arrow-tip">点击右上角 ··· ↗<br />选择「在默认浏览器中打开」</div>
+      <div class="guide-card">
+        <h2>微信内暂不支持直接下载安装包</h2>
+        <p id="guideTownHint">
+          为避免微信内置浏览器拦截 `.apk` 安装包，请点击右上角 <strong>···</strong> 选择「在浏览器打开」，即可自动拉起安卓完整版下载；也可先点击下方直接进入 H5 试玩。
+        </p>
+        <div class="actions">
+          <button id="copyUrlBtn" class="btn btn-primary" type="button">一键复制本页下载链接</button>
+          <a id="guideH5Btn" class="btn btn-secondary" href="./index.html">暂不下载，先玩 H5 轻量化版</a>
+        </div>
+        <div id="copyToast" class="copy-toast"></div>
+      </div>
+    </aside>
+
+    <script>
+      // 上线时只需把 APK_URL 改为实际托管地址（轻量服务器或阿里云 OSS）
+      const APK_URL = './shuyang-app-latest.apk';
+
+      (function initDownloadLanding() {
+        const params = new URLSearchParams(window.location.search);
+        const townCode = (params.get('town') || '').trim().toLowerCase();
+        const ua = navigator.userAgent || '';
+        const isWeChatOrQQ = /MicroMessenger|MQQBrowser|\bQQ\//i.test(ua);
+
+        const apkBtn = document.getElementById('apkDownloadBtn');
+        const h5Btn = document.getElementById('h5EntryBtn');
+        const guideH5Btn = document.getElementById('guideH5Btn');
+        const guide = document.getElementById('wechatGuide');
+        const copyBtn = document.getElementById('copyUrlBtn');
+        const copyToast = document.getElementById('copyToast');
+
+        const h5Url = townCode ? './index.html?town=' + encodeURIComponent(townCode) : './index.html';
+        apkBtn.href = APK_URL;
+        h5Btn.href = h5Url;
+        guideH5Btn.href = h5Url;
+
+        if (townCode) {
+          fetch('./data/town_profiles.json')
+            .then((res) => (res.ok ? res.json() : null))
+            .then((data) => {
+              if (!data || !Array.isArray(data.towns)) return;
+              const matched = data.towns.find((t) => t.townCode === townCode);
+              if (!matched) return;
+              document.getElementById('townTitle').textContent = matched.welcomeTitle;
+              document.getElementById('townDesc').textContent = matched.welcomeSubtitle;
+              document.getElementById('townBanner').classList.add('visible');
+              document.getElementById('guideTownHint').textContent =
+                '欢迎' + matched.welcomeTitle + '！请点击右上角 ··· 选择「在浏览器打开」下载完整版，或先体验 H5 轻量化版。';
+            })
+            .catch(() => {});
+        }
+
+        if (isWeChatOrQQ) {
+          guide.classList.add('visible');
+        }
+
+        copyBtn.addEventListener('click', async () => {
+          const url = window.location.href;
+          try {
+            await navigator.clipboard.writeText(url);
+            copyToast.textContent = '已复制链接，请粘贴到系统浏览器中打开。';
+          } catch {
+            copyToast.textContent = '请长按地址栏手动复制：' + url;
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>

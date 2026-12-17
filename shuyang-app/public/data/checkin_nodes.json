@@ -1,0 +1,84 @@
+{
+  "version": "1.0.0",
+  "updatedAt": "2026-12-06",
+  "volumes": [
+    { "id": "vol_1_old_city", "order": 1, "title": "第一卷：故城 · 城郭与门桥水脉" },
+    { "id": "vol_2_eight_views", "order": 2, "title": "第二卷：沭阳八景 · 诗画意象打卡" },
+    { "id": "vol_3_territory_relics", "order": 3, "title": "第三卷：古今四至 · 疆域、河湖与遗址边界" },
+    { "id": "vol_4_figures_migration", "order": 4, "title": "第四卷：人物 · 治水、文教与迁徙记忆" }
+  ],
+  "nodes": [
+    {
+      "id": "checkin_yingxun_boat_city",
+      "volumeId": "vol_1_old_city",
+      "title": "迎薰门与明万历船形砖城",
+      "h5Unlocked": true,
+      "kbIds": ["SY-L-01", "CITY-WALL-SHIP-CITY", "SY-G-03", "SY-M-01"],
+      "summary": "明万历四十四年（1616）改筑砖城，形如航船故无北门，设承晖、宣义、迎薰、聚奎四门；迎薰门复建总高并列规划公示 21.05 m 与建成表述 20.7 m。",
+      "errataRefs": ["ERR-08", "ERR-09", "ERR-13"]
+    },
+    {
+      "id": "checkin_yingen_bridge_road",
+      "volumeId": "vol_1_old_city",
+      "title": "东郊迎恩桥与海淮驿道 · 马陵古道",
+      "h5Unlocked": true,
+      "kbIds": ["SY-G-03", "SY-G-04", "SY-G-06"],
+      "summary": "洪武八年（1375）建东郊迎恩桥为接诏迎官首站，西跨东兴桥入承晖门，对外衔接海淮驿道与马陵古道。",
+      "errataRefs": []
+    },
+    {
+      "id": "checkin_hu_garden",
+      "volumeId": "vol_1_old_city",
+      "title": "胡家花园（新河周圈）",
+      "h5Unlocked": true,
+      "kbIds": ["SY-C-08", "SY-L-13", "SY-P-07", "SY-C-20"],
+      "summary": "位于沭阳县新河镇周圈村，明嘉靖胡琏始建、清康熙胡简敬扩建，素称「淮海第一园」（国家 3A 景区），严禁误归塘沟镇或混同南京省保胡家花园（见 ERR-07）。",
+      "errataRefs": ["ERR-07"]
+    },
+    {
+      "id": "checkin_zhongcheng_debate",
+      "volumeId": "vol_1_old_city",
+      "title": "“中城之辩”地望对照",
+      "h5Unlocked": false,
+      "kbIds": ["SY-E-02", "SY-C-17", "SY-00"],
+      "summary": "并列展示鲁南与沭北「中城」方志异说及潼阳、阴平等古建制对照证据。",
+      "errataRefs": []
+    },
+    {
+      "id": "checkin_eight_views_scenic",
+      "volumeId": "vol_2_eight_views",
+      "title": "沭阳八景 · 诗画意象打卡",
+      "h5Unlocked": false,
+      "kbIds": ["SY-G-01", "SY-G-03", "SY-C-10", "SY-C-19"],
+      "summary": "囊括东关晓月、马陵古道、双河晚渡、厚丘春晓、崇山晴雪、青伊湖光、桑墟晚照与百里平畴八大古今意象。",
+      "errataRefs": []
+    },
+    {
+      "id": "checkin_wanbei_site",
+      "volumeId": "vol_3_territory_relics",
+      "title": "万北遗址与东柳遗址玉器",
+      "h5Unlocked": false,
+      "kbIds": ["SY-C-15", "SY-00"],
+      "summary": "万北遗址位于万匹乡万北村东北，文化层厚约 4.5 米，见新石器至商周与西周车马坑（铜銮铃、锛、戈），并参看东柳遗址玉器遗存。",
+      "errataRefs": []
+    },
+    {
+      "id": "checkin_bronze_yi_and_houqiu",
+      "volumeId": "vol_3_territory_relics",
+      "title": "青铜匜与“厚丘之印” · 古今河湖四至",
+      "h5Unlocked": false,
+      "kbIds": ["SY-01", "SY-02", "SY-C-14", "SY-G-01", "SY-E-01"],
+      "summary": "涵盖秦汉厚丘故地、西汉白文缪篆「厚丘之印」、青铜匜实测数据（22.9×19.9×10.3 cm，流宽 5.5 cm），以及沭阳闸（25孔）与南偏泓闸（九孔闸）区别、黄河夺淮湖荡淤积演变。",
+      "errataRefs": ["ERR-12", "ERR-14", "ERR-15"]
+    },
+    {
+      "id": "checkin_figures_shenkuo_and_migration",
+      "volumeId": "vol_4_figures_migration",
+      "title": "沈括治水 · 书院文教与洪武赶散移民记忆",
+      "h5Unlocked": false,
+      "kbIds": ["SY-P-01", "SY-C-10", "SY-C-19", "SY-E-03", "SY-E-04", "SY-P-13"],
+      "summary": "北宋沈括（1054年）疏浚沭水与章集街道八庙村治水遗存、学宫与怀文书院文教、明初洪武赶散迁徙脉络，及吴印咸、袁枚等名士档案。",
+      "errataRefs": ["ERR-05"]
+    }
+  ]
+}

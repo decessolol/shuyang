@@ -1,0 +1,745 @@
+{
+ "type": "FeatureCollection",
+ "crs": {
+  "type": "name",
+  "properties": {
+   "name": "GCJ-02 (non-OGC; local linear approximation dLon=+0.005415, dLat=-0.001323)"
+  }
+ },
+ "metadata": {
+  "region": "江苏省宿迁市沭阳县",
+  "count": 28,
+  "warning": "坐标为推定值或地图 POI，非实测；不确定度 100—3000 m",
+  "gcj02_note": "GCJ-02 采用沭阳一带线性近似偏移，非国家标准非线性算法；仅用于示意底图配准"
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     118.774915,
+     34.106277
+    ]
+   },
+   "properties": {
+    "id": "SY-L-01",
+    "name": "迎薰门",
+    "aliases": "迎熏门 / 正南门 / 南城门 / 近薰门",
+    "category": "城门城垣",
+    "existence": "复建（2019 立项，2020-03 开工、2020-12 竣工开放）",
+    "heritage_level": "市级文物保护单位（城墙遗址范围）",
+    "location": "沭城街道，北京路与城内大街交叉口，横跨北京路，西临内沭河",
+    "positional_uncertainty_m": 250,
+    "accuracy_grade": "A（<300m）",
+    "method": "按公开报道「横跨北京路、位于内沭河南岸」落点；未做现场 GNSS 实测",
+    "verification": "未实测：本机无 GNSS 设备、未取得天地图/高德 API 密钥，坐标为文献与地名推定值",
+    "media_count": 34,
+    "linked_kb": "CITY-WALL-SHIP-CITY,SY-G-03",
+    "summary": "沭阳古船城正南门。明正德七年（1512）筑土城时有门；万历四十四年（1616）知县杜从心改筑砖城，门楼踵事增华。清光绪二十九年（1903）因门楼将倾拆去，1938 年后城墙陆续拆毁，仅存地名与残垣。2019 年按古县志形制复建，现为迎薰门遗址公园主体，三拱四车道，总高 21.05 m（设计公示口径）。"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     118.788015,
+     34.110477
+    ]
+   },
+   "properties": {
+    "id": "SY-L-02",
+    "name": "承晖门",
+    "aliases": "正东门 / 东门 / 朝阳门",
+    "category": "城门城垣",
+    "existence": "已毁（未复建，仅存地名）",
+    "heritage_level": "—",
+    "location": "东关大街老邮电局一带，出城即东关渡口",
+    "positional_uncertainty_m": 600,
+    "accuracy_grade": "B（300–800m）",
+    "method": "按「东关大街」与老城东墙位置推定",
+    "verification": "未实测：本机无 GNSS 设备、未取得天地图/高德 API 密钥，坐标为文献与地名推定值",
+    "media_count": 0,
+    "linked_kb": "CITY-WALL-SHIP-CITY,SY-C-13",
+    "summary": "正东门，取「迎接晨晖」之义。1923 年吴印咸在此门内外拍摄成名作《晓市》，是沭阳现存最早的影像记忆之一。光绪年间知县高振声曾委邑绅募捐重建门楼；1938 年抗战拆城后无存。"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     118.761015,
+     34.111077
+    ]
+   },
+   "properties": {
+    "id": "SY-L-03",
+    "name": "宣义门",
+    "aliases": "正西门 / 西门",
+    "category": "城门城垣",
+    "existence": "已毁（未复建，仅存地名）",
+    "heritage_level": "—",
+    "location": "西关老油厂、老酒厂一带",
+    "positional_uncertainty_m": 700,
+    "accuracy_grade": "B（300–800m）",
+    "method": "按「西关」片区与老城西墙位置推定",
+    "verification": "未实测：本机无 GNSS 设备、未取得天地图/高德 API 密钥，坐标为文献与地名推定值",
+    "media_count": 1,
+    "linked_kb": "CITY-WALL-SHIP-CITY",
+    "summary": "正西门，取「宣扬礼义」之义；西方属金，附会「金汤永固」。光绪二十八年（1902）重建门楼，用钱一千一百五十七千六百八十七文，为四门中仅见的工料明细记载。1938 年后拆毁。"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     118.778215,
+     34.106477
+    ]
+   },
+   "properties": {
+    "id": "SY-L-04",
+    "name": "聚奎门",
+    "aliases": "小南门 / 魁门",
+    "category": "城门城垣",
+    "existence": "已毁（光绪十八年门楼塌后未复建）",
+    "heritage_level": "—",
+    "location": "迎薰门东数十步，文峰巷附近",
+    "positional_uncertainty_m": 300,
+    "accuracy_grade": "B（300–800m）",
+    "method": "按「迎薰门东数十步」相对关系推算；并据县志城乡建设卷「黄香店巷，位于聚奎门（即小南门）东」（书页186）校正",
+    "verification": "未实测：本机无 GNSS 设备、未取得天地图/高德 API 密钥，坐标为文献与地名推定值",
+    "media_count": 0,
+    "linked_kb": "CITY-WALL-SHIP-CITY,SY-C-21",
+    "summary": "正门之外增设的小南门，奎宿主文运，故名「聚奎」。光绪十八年（1892）门楼被风雨吹塌，其后未重建；城门虽废，「聚奎」之名与文峰塔、文峰巷共同构成城南文脉轴线。"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     118.781615,
+     34.109277
+    ]
+   },
+   "properties": {
+    "id": "SY-L-05",
+    "name": "沭阳古城墙遗址",
+    "aliases": "船城残垣 / 内沭河北岸城基",
+    "category": "城垣残段",
+    "existence": "残存（内沭河北岸局部）",
+    "heritage_level": "市级文物保护单位",
+    "location": "内沭河北岸残存段",
+    "positional_uncertainty_m": 500,
+    "accuracy_grade": "B（300–800m）",
+    "method": "残存段位置据文保名录描述推定；线状要素，此处为代表性中心点",
+    "verification": "未实测：本机无 GNSS 设备、未取得天地图/高德 API 密钥，坐标为文献与地名推定值",
+    "media_count": 1,
+    "linked_kb": "CITY-WALL-SHIP-CITY,SY-G-03",
+    "summary": "船形砖城残段。正德七年（1512）土城周 894 丈 4 尺、高 2 丈 2 尺；万历四十四年（1616）砖城周 840 丈、高 17 尺、垛 1797；乾隆三十一年（1766）重修周 950 丈 7 尺、高 2 丈，仍保持船形。1938 年县长夏鼎文奉焦土政策拆城，城砖归民；日军占城后拆砖修碉堡；建国后修路拆除残余。疏浚沭河时曾出道光十八年（1838）王梦龄监修碑记。"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     118.779615,
+     34.104877
+    ]
+   },
+   "properties": {
+    "id": "SY-L-06",
+    "name": "内沭河河堤（驳岸）",
+    "aliases": "内沭河驳岸 / 护城河故道",
+    "category": "水系与驳岸",
+    "existence": "现存",
+    "heritage_level": "沭阳首批历史建筑（2021）",
+    "location": "内沭河沿线，老城段",
+    "positional_uncertainty_m": 800,
+    "accuracy_grade": "B（300–800m）",
+    "method": "线状要素，取内沭河老城段代表点",
+    "verification": "未实测：本机无 GNSS 设备、未取得天地图/高德 API 密钥，坐标为文献与地名推定值",
+    "media_count": 0,
+    "linked_kb": "SY-G-02,CITY-WALL-SHIP-CITY",
+    "summary": "与城墙共同构成「城河一体」格局，是复建迎薰门的水系对景。明崇祯十五年（1642）知县刘士璟加高城垛、四围凿池；护城河后与内沭河连通，成为老城唯一延续至今的水体骨架。"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     118.774015,
+     34.113277
+    ]
+   },
+   "properties": {
+    "id": "SY-L-07",
+    "name": "沭阳县衙旧址",
+    "aliases": "县署 / 紫藤花园 / 老县政府",
+    "category": "官署",
+    "existence": "已毁（20 世纪 90 年代机关外迁后建住宅）",
+    "heritage_level": "—",
+    "location": "老城中心偏北，今紫藤花园小区",
+    "positional_uncertainty_m": 400,
+    "accuracy_grade": "B（300–800m）",
+    "method": "按「今紫藤花园小区」落点",
+    "verification": "未实测：本机无 GNSS 设备、未取得天地图/高德 API 密钥，坐标为文献与地名推定值",
+    "media_count": 0,
+    "linked_kb": "SY-C-11",
+    "summary": "元至元设署，明清续修，地址千年未迁而建筑无存。袁枚乾隆年间任知县时于署内手植紫藤，为今唯一实物见证（见 SY-L-17）。"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     118.777015,
+     34.112777
+    ]
+   },
+   "properties": {
+    "id": "SY-L-08",
+    "name": "文庙·学宫（大成殿）旧址",
+    "aliases": "孔庙 / 儒学 / 学宫",
+    "category": "官署文教",
+    "existence": "已毁（1939 年后拆殿取材，50 年代平毁）",
+    "heritage_level": "—",
+    "location": "县署东侧城内大街 34 号（今紫藤花园东、政园小区一带）",
+    "positional_uncertainty_m": 400,
+    "accuracy_grade": "B（300–800m）",
+    "method": "按「紫藤花园东、政园小区西」相对关系推算",
+    "verification": "未实测：本机无 GNSS 设备、未取得天地图/高德 API 密钥，坐标为文献与地名推定值",
+    "media_count": 0,
+    "linked_kb": "SY-C-19",
+    "summary": "洪武三年（1370）知县冯益草创；明清五百年间迁移 3 次、修葺 20 次；乾隆十六年（1751）迁县署东侧，耗银 6740 两。中轴为棂星门—泮池—戟门—大成殿—明伦堂—尊经阁，占地 16 亩。康熙七年（1668）郯城地震时「文庙独圣殿无恙」。"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     118.772315,
+     34.115177
+    ]
+   },
+   "properties": {
+    "id": "SY-L-09",
+    "name": "怀文书院·考棚",
+    "aliases": "厚丘书院 / 考棚",
+    "category": "官署文教",
+    "existence": "已毁",
+    "heritage_level": "—",
+    "location": "初在学宫内明伦堂前隙地，道光十三年（1833）迁县署西北后街",
+    "positional_uncertainty_m": 500,
+    "accuracy_grade": "B（300–800m）",
+    "method": "按「县署西北后街」方位推算",
+    "verification": "未实测：本机无 GNSS 设备、未取得天地图/高德 API 密钥，坐标为文献与地名推定值",
+    "media_count": 0,
+    "linked_kb": "SY-C-19,SY-E-04",
+    "summary": "乾隆二十九年（1764）知县钱汝恭捐俸建，前身为厚丘书院；富绅吴九龄助膏火银 1000 两。沭阳科举教育核心场所，光绪五年主讲为王翊（志书首句误排「王谢」，见 ERR-06）。"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     118.777515,
+     34.113077
+    ]
+   },
+   "properties": {
+    "id": "SY-L-10",
+    "name": "奎星楼",
+    "aliases": "魁星阁",
+    "category": "官署文教",
+    "existence": "已毁",
+    "heritage_level": "—",
+    "location": "原文庙院内",
+    "positional_uncertainty_m": 400,
+    "accuracy_grade": "B（300–800m）",
+    "method": "随文庙定位",
+    "verification": "未实测：本机无 GNSS 设备、未取得天地图/高德 API 密钥，坐标为文献与地名推定值",
+    "media_count": 0,
+    "linked_kb": "SY-C-19,SY-C-21",
+    "summary": "与文峰塔同属沭阳「文运」建筑序列，供奎宿以祈科第。原楼无存。"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     118.779015,
+     34.104077
+    ]
+   },
+   "properties": {
+    "id": "SY-L-11",
+    "name": "文峰塔",
+    "aliases": "文峰塔（七层砖塔） / 六合塔（口传误记）",
+    "category": "塔祠园林",
+    "existence": "已毁（1938 年拆除）",
+    "heritage_level": "—",
+    "location": "城南升仙墩高地，今存「文峰巷」地名",
+    "positional_uncertainty_m": 800,
+    "accuracy_grade": "B（300–800m）",
+    "method": "按「文峰巷」地名与升仙墩方位推算",
+    "verification": "未实测：本机无 GNSS 设备、未取得天地图/高德 API 密钥，坐标为文献与地名推定值",
+    "media_count": 0,
+    "linked_kb": "SY-C-21,SY-L-04,SY-C-19",
+    "summary": "万历二十九年（1601）知县李化春迁儒学于城东时建，七层砖塔，为城南文运地标。毁于 1938 年之说见于今人回忆，县志未载，待考。城南文峰桥 1924 年被沭河冲毁，今存「文峰巷」地名。详考见 SY-C-21。"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     118.635415,
+     34.203677
+    ]
+   },
+   "properties": {
+    "id": "SY-L-12",
+    "name": "虞姬庙",
+    "aliases": "虞姬祠 / 虞姬故里遗迹",
+    "category": "塔祠园林",
+    "existence": "已毁（1943 年 1 月焚毁）",
+    "heritage_level": "遗址石刻（县级）",
+    "location": "颜集镇",
+    "positional_uncertainty_m": 3000,
+    "accuracy_grade": "C（>800m）",
+    "method": "乡镇级定位；庙址具体点位需实地核",
+    "verification": "未实测：本机无 GNSS 设备、未取得天地图/高德 API 密钥，坐标为文献与地名推定值",
+    "media_count": 1,
+    "linked_kb": "SY-C-09,SY-P-02,SY-C-03",
+    "summary": "崇祯十七年（1644）建。前殿三间磨砖切缝带浮雕，后殿两层上下各五间，东西厢房各十间，山门悬「无我庐」匾。1943 年 1 月焚毁，今存遗址石刻。"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     118.686,
+     34.172
+    ]
+   },
+   "properties": {
+    "id": "SY-L-13",
+    "name": "胡家花园",
+    "aliases": "胡家花苑 / 胡家大院",
+    "category": "塔祠园林",
+    "existence": "现存",
+    "heritage_level": "国家 3A 级旅游景区；沭阳明清园林与花木文化地标",
+    "location": "新河镇周圈村（明清胡氏私家园林，素称“淮海第一园”）",
+    "positional_uncertainty_m": 300,
+    "accuracy_grade": "B（≤300m · 文献实位核定）",
+    "method": "据地方志与新河镇周圈村花木核心区实位核定",
+    "verification": "已与新河镇周圈村胡家花园景区实位核对校准",
+    "media_count": 1,
+    "linked_kb": "SY-C-08,SY-P-07",
+    "summary": "位于沭阳县新河镇周圈村，明朝嘉靖年间进士胡琏始建，清康熙初年顺治进士、康熙《沭阳县志》总纂胡简敬扩建，素称「淮海第一园」，为沭阳「中国花木之乡」发源地；园内有揽月楼、南津书院及康熙御赐古地柏盆景「卧牛望月」（见 ERR-07，严禁误归塘沟镇或混同南京秦淮省保胡家花园）。"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     118.775415,
+     34.111977
+    ]
+   },
+   "properties": {
+    "id": "SY-L-14",
+    "name": "清真寺",
+    "aliases": "礼拜寺",
+    "category": "宗教建筑",
+    "existence": "现存",
+    "heritage_level": "市级文物保护单位",
+    "location": "老城内（城内大街 125 号一带）",
+    "positional_uncertainty_m": 600,
+    "accuracy_grade": "B（300–800m）",
+    "method": "据文保名录与老城范围推算",
+    "verification": "未实测：本机无 GNSS 设备、未取得天地图/高德 API 密钥，坐标为文献与地名推定值",
+    "media_count": 0,
+    "linked_kb": "SY-C-18",
+    "summary": "清末城内大街清真寺，为沭阳现存宗教建筑之一，是运河—淮北商路回民聚落的历史见证。"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     118.778415,
+     34.110877
+    ]
+   },
+   "properties": {
+    "id": "SY-L-15",
+    "name": "紫阳观",
+    "aliases": "紫阳观巷 / 紫阳巷",
+    "category": "宗教建筑",
+    "existence": "仅存地名（原观无存）",
+    "heritage_level": "—",
+    "location": "紫阳巷，今南关小学处",
+    "positional_uncertainty_m": 700,
+    "accuracy_grade": "B（300–800m）",
+    "method": "按巷名定位",
+    "verification": "未实测：本机无 GNSS 设备、未取得天地图/高德 API 密钥，坐标为文献与地名推定值",
+    "media_count": 0,
+    "linked_kb": "SY-C-18,SY-P-09",
+    "summary": "始建于宋代，由外籍云游张道士募捐建造，为沭阳道教主要活动场所；明初张三丰曾来此炼丹修身，天顺、嘉靖间重修。原观无存，仅存「紫阳巷」地名。"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     118.774515,
+     34.112277
+    ]
+   },
+   "properties": {
+    "id": "SY-L-16",
+    "name": "吴印咸故居",
+    "aliases": "八角楼 / 吴印咸纪念馆",
+    "category": "名人故居",
+    "existence": "复建（2018 年复原扩建）",
+    "heritage_level": "沭阳首批历史建筑（2021）",
+    "location": "城内大街",
+    "positional_uncertainty_m": 350,
+    "accuracy_grade": "B（300–800m）",
+    "method": "按「城内大街」定位",
+    "verification": "未实测：本机无 GNSS 设备、未取得天地图/高德 API 密钥，坐标为文献与地名推定值",
+    "media_count": 3,
+    "linked_kb": "SY-C-25,SY-P-13,SY-C-13",
+    "summary": "摄影家吴印咸出生地，原宅存八角楼形制，2018 年复原扩建为纪念馆。详考见 SY-C-25。"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     118.774015,
+     34.113177
+    ]
+   },
+   "properties": {
+    "id": "SY-L-17",
+    "name": "袁枚手植紫藤",
+    "aliases": "袁公藤 / 紫藤",
+    "category": "古树名木",
+    "existence": "现存",
+    "heritage_level": "市级文物保护单位；古树名木保护对象",
+    "location": "县政府院内（今城内大街 38 号），老县衙旧址",
+    "positional_uncertainty_m": 300,
+    "accuracy_grade": "B（300–800m）",
+    "method": "据1997版县志文物卷「袁公藤在县政府院内（今城内大街38号）」（书页757）定位；较旧版「紫藤花园小区」更精确",
+    "verification": "未实测：本机无 GNSS 设备、未取得天地图/高德 API 密钥，坐标为文献与地名推定值",
+    "media_count": 3,
+    "linked_kb": "SY-C-11,SY-P-03",
+    "summary": "乾隆八年至十年（1743—1745）袁枚任沭阳知县时手植，树龄约 280 年，为老县衙仅存实物。袁枚《重到沭阳图记》所记官民之情，以此为活文物。 县志载「今城内大街38号」，与学宫旧址「城内大街34号」相邻而非同址（PS-06）。"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     118.73161,
+     34.062192
+    ]
+   },
+   "properties": {
+    "id": "SY-L-18",
+    "name": "沭阳闸",
+    "aliases": "沭阳水利枢纽",
+    "category": "水利工程",
+    "existence": "现存",
+    "heritage_level": "市级文物保护单位",
+    "location": "沭城西南约 9 公里，十字社区张圩境内，淮沭河尾部（东西走向）",
+    "positional_uncertainty_m": 100,
+    "accuracy_grade": "A（地图 POI 级）",
+    "method": "腾讯地图 POI 坐标（118.726195, 34.063515）；与1997版县志「沭阳闸位于十字乡张圩，距县城9公里」（书页304）及沭阳县政府「沭城西南9公里」互证。原推定值 118.78,34.145 方向错误（误置于城北），已作废。",
+    "verification": "地图 POI 定位，未实地 GNSS 实测",
+    "media_count": 1,
+    "linked_kb": "SY-C-22,SY-G-02,SY-C-05",
+    "summary": "新中国成立后沭阳第一个集灌、排、航、供于一体的大型「上闸下涵」水利立交工程。1958-08-16 开工、1959-10-15 竣工，投资 1243 万元；上层淮沭河节制闸长 288.15 m、25 孔，下层柴米河地下节制闸长 357.5 m、22 孔。2009 年市级文保，2021 年入选江苏省首批省级水利遗产。"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     118.765208,
+     34.144544
+    ]
+   },
+   "properties": {
+    "id": "SY-L-19",
+    "name": "新沂河大桥",
+    "aliases": "老 205 国道新沂河桥",
+    "category": "水利与交通工程",
+    "existence": "现存",
+    "heritage_level": "市级文物保护单位",
+    "location": "城北跨新沂河",
+    "positional_uncertainty_m": 100,
+    "accuracy_grade": "A（地图 POI 级）",
+    "method": "腾讯地图 POI 坐标（118.759793, 34.145867）；位于沭城西北首新沂河上",
+    "verification": "地图 POI 定位，未实地 GNSS 实测",
+    "media_count": 3,
+    "linked_kb": "SY-C-23,SY-G-02",
+    "summary": "1967-05 始建，桥长 1269.26 m、双曲拱结构，为当时全国内陆最大的双曲拱公路桥之一。竣工年份两说（1969-06 / 1979-07）与孔数两说（39 孔 / 30 孔）并列，2011 年列宿迁市文保单位。"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     118.774415,
+     34.110677
+    ]
+   },
+   "properties": {
+    "id": "SY-L-20",
+    "name": "城内大街",
+    "aliases": "城内大街历史街区 / 老城南北主街",
+    "category": "历史街区",
+    "existence": "现存",
+    "heritage_level": "省级地名文化遗产（2023）；沭阳首批历史建筑",
+    "location": "老城南北主街，连接迎薰门与县署",
+    "positional_uncertainty_m": 300,
+    "accuracy_grade": "B（300–800m）",
+    "method": "线状要素，取老城段代表点",
+    "verification": "未实测：本机无 GNSS 设备、未取得天地图/高德 API 密钥，坐标为文献与地名推定值",
+    "media_count": 1,
+    "linked_kb": "SY-C-13,SY-G-03",
+    "summary": "宋代以前成型，历代为县城主街，与东西大街交汇成十字街，是沭阳现存最古老的城市道路肌理。北接县署、文庙，南出迎薰门，构成古船城的中轴。"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     118.780415,
+     34.107177
+    ]
+   },
+   "properties": {
+    "id": "SY-L-21",
+    "name": "青少年广场塔",
+    "aliases": "青少年广场观光塔",
+    "category": "当代地标",
+    "existence": "现存（1998 年建）",
+    "heritage_level": "—",
+    "location": "青少年广场",
+    "positional_uncertainty_m": 500,
+    "accuracy_grade": "B（300–800m）",
+    "method": "按广场位置推算",
+    "verification": "未实测：本机无 GNSS 设备、未取得天地图/高德 API 密钥，坐标为文献与地名推定值",
+    "media_count": 0,
+    "linked_kb": "",
+    "summary": "1998 年建，塔高 36 m、上下 13 层，为 20 世纪末沭阳城区的天际线标志。"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     118.774415,
+     34.114677
+    ]
+   },
+   "properties": {
+    "id": "SY-L-22",
+    "name": "沭阳宾馆",
+    "aliases": "县委招待所旧址",
+    "category": "近现代公共建筑",
+    "existence": "现存（1952 年建）",
+    "heritage_level": "沭阳首批历史建筑（2021）",
+    "location": "老城中心",
+    "positional_uncertainty_m": 400,
+    "accuracy_grade": "B（300–800m）",
+    "method": "按老城中心推算",
+    "verification": "未实测：本机无 GNSS 设备、未取得天地图/高德 API 密钥，坐标为文献与地名推定值",
+    "media_count": 0,
+    "linked_kb": "SY-C-27",
+    "summary": "1952 年建，建政初期公共建筑代表，列入沭阳首批历史建筑（2021）。具体形制未见档案，待核。"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     118.767415,
+     34.116677
+    ]
+   },
+   "properties": {
+    "id": "SY-L-23",
+    "name": "沭中大礼堂",
+    "aliases": "沭阳中学大礼堂",
+    "category": "近现代公共建筑",
+    "existence": "现存（1961 年建）",
+    "heritage_level": "沭阳首批历史建筑（2021）",
+    "location": "沭阳中学",
+    "positional_uncertainty_m": 600,
+    "accuracy_grade": "B（300–800m）",
+    "method": "按沭阳中学位置推算",
+    "verification": "未实测：本机无 GNSS 设备、未取得天地图/高德 API 密钥，坐标为文献与地名推定值",
+    "media_count": 1,
+    "linked_kb": "SY-C-24",
+    "summary": "1961 年建，20 世纪 60 年代校园礼堂典型形制，大跨度木屋架与清水砖墙，是沭阳现代中等教育空间的原型。详考见 SY-C-24。"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     118.761415,
+     34.110677
+    ]
+   },
+   "properties": {
+    "id": "SY-L-24",
+    "name": "原沭阳酒厂",
+    "aliases": "沭阳酒厂旧址",
+    "category": "工业遗产",
+    "existence": "残存（1950 年建）",
+    "heritage_level": "沭阳首批历史建筑（2021）",
+    "location": "西关",
+    "positional_uncertainty_m": 700,
+    "accuracy_grade": "B（300–800m）",
+    "method": "按西关片区推算",
+    "verification": "未实测：本机无 GNSS 设备、未取得天地图/高德 API 密钥，坐标为文献与地名推定值",
+    "media_count": 0,
+    "linked_kb": "SY-C-27,SY-L-03",
+    "summary": "1950 年建，与宣义门旧址同片区，是沭阳轻工业化的起点，厂房与窖池局部残存。"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     118.774915,
+     34.111177
+    ]
+   },
+   "properties": {
+    "id": "SY-L-25",
+    "name": "五交化大楼",
+    "aliases": "五金交电化工大楼",
+    "category": "近现代商业建筑",
+    "existence": "现存（20 世纪 70—80 年代）",
+    "heritage_level": "沭阳首批历史建筑（2021）",
+    "location": "老城商业街",
+    "positional_uncertainty_m": 400,
+    "accuracy_grade": "B（300–800m）",
+    "method": "按老城商业街推算",
+    "verification": "未实测：本机无 GNSS 设备、未取得天地图/高德 API 密钥，坐标为文献与地名推定值",
+    "media_count": 0,
+    "linked_kb": "SY-C-27",
+    "summary": "计划经济时期商业建筑代表，列入沭阳首批历史建筑（2021）。立面材料与橱窗形制未见档案，待核。"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     118.775415,
+     34.110177
+    ]
+   },
+   "properties": {
+    "id": "SY-L-26",
+    "name": "百货大楼",
+    "aliases": "沭阳百货大楼",
+    "category": "近现代商业建筑",
+    "existence": "现存（1985 年建）",
+    "heritage_level": "沭阳首批历史建筑（2021）",
+    "location": "老城商业街",
+    "positional_uncertainty_m": 400,
+    "accuracy_grade": "B（300–800m）",
+    "method": "按老城商业街推算",
+    "verification": "未实测：本机无 GNSS 设备、未取得天地图/高德 API 密钥，坐标为文献与地名推定值",
+    "media_count": 1,
+    "linked_kb": "SY-C-27",
+    "summary": "1985 年建，80 年代县城商业地标。据《沭阳县志》1997 插页 p12，为五层平顶白墙、水平带窗、底层临街商铺；立面材质未见记载。"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     118.777415,
+     34.088677
+    ]
+   },
+   "properties": {
+    "id": "SY-L-27",
+    "name": "南湖公园·崇孝园",
+    "aliases": "崇孝园 / 南湖公园",
+    "category": "当代园林",
+    "existence": "现存（2012 年建）",
+    "heritage_level": "—",
+    "location": "城南南湖公园",
+    "positional_uncertainty_m": 1200,
+    "accuracy_grade": "C（>800m）",
+    "method": "按南湖公园位置推算",
+    "verification": "未实测：本机无 GNSS 设备、未取得天地图/高德 API 密钥，坐标为文献与地名推定值",
+    "media_count": 5,
+    "linked_kb": "SY-C-26",
+    "summary": "2012 年建的当代主题园林，以孝文化展示为核心，是沭阳当代城市公共空间与地方伦理叙事的结合体。"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     118.758186,
+     34.134643
+    ]
+   },
+   "properties": {
+    "id": "SY-L-28",
+    "name": "南偏泓闸（九孔闸）",
+    "aliases": "九孔闸 / 沭阳九孔闸",
+    "category": "水利工程",
+    "existence": "现存（1967 年移建现址）",
+    "heritage_level": "2024 年宿迁市地名文化遗产名录",
+    "location": "新沂河大桥沿河堤西南约 2 公里，沭城街道新沂河大堤下",
+    "positional_uncertainty_m": 100,
+    "accuracy_grade": "A（地图 POI 级）",
+    "method": "腾讯地图 POI 坐标（118.752771, 34.135966）；与县政府「沂河大桥西南2公里」互证",
+    "verification": "地图 POI 定位，未实地 GNSS 实测",
+    "media_count": 1,
+    "linked_kb": "SY-C-28,SY-L-19,SY-G-02",
+    "summary": "沭阳人俗称「九孔闸」。解放初期位于现址下游约 1.8 km，1959-11 兴建、1960-05 建成，原为单孔闸；1967 年按新沂河、淮沭河交汇处总体布局上移至现址并扩为九孔。承担防洪、灌溉、向连云港供水。"
+   }
+  }
+ ]
+}

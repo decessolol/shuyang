@@ -1,0 +1,85 @@
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+
+env:
+  APP_DIR: shuyang-app
+  SHIP_CITY_DIR: ../shuyang-3d-app
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: shuyang-app
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Setup Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Build both applications and verify model versions
+        run: |
+          test -f "$SHIP_CITY_DIR/package-lock.json" || { echo 'Missing shuyang-3d-app sources'; exit 1; }
+          npm ci --prefix "$SHIP_CITY_DIR"
+          npm ci
+          npm run build:unified
+
+      - name: Sync a clean native project
+        run: |
+          npm ci --prefix tools/android
+          cp capacitor.config.json tools/android/
+          cp -r dist tools/android/
+          (cd tools/android && npx --no-install cap add android && npx --no-install cap sync android)
+          npm run verify:android
+
+      - name: Configure Android GPS & Network permissions
+        run: |
+          node -e '
+            const fs = require("fs");
+            const p = process.env.MANIFEST;
+            let xml = fs.readFileSync(p, "utf8");
+            const perms = [
+              "<uses-permission android:name=\"android.permission.INTERNET\" />",
+              "<uses-permission android:name=\"android.permission.ACCESS_NETWORK_STATE\" />",
+              "<uses-permission android:name=\"android.permission.ACCESS_COARSE_LOCATION\" />",
+              "<uses-permission android:name=\"android.permission.ACCESS_FINE_LOCATION\" />"
+            ];
+            for (const perm of perms) {
+              if (!xml.includes(perm)) {
+                xml = xml.replace("<application", perm + "\n    <application");
+              }
+            }
+            fs.writeFileSync(p, xml);
+          '
+        env:
+          MANIFEST: tools/android/android/app/src/main/AndroidManifest.xml
+
+      - name: Compile Android Debug APK
+        working-directory: ${{ env.APP_DIR }}/tools/android/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Verify the packaged offline content
+        run: |
+          unzip -q tools/android/android/app/build/outputs/apk/debug/app-debug.apk 'assets/public/*' -d "$RUNNER_TEMP/packed"
+          (cd dist && find . -type f -print0 | sort -z | xargs -0 sha256sum) > "$RUNNER_TEMP/web.sha256"
+          (cd "$RUNNER_TEMP/packed/assets/public" && sha256sum -c --quiet "$RUNNER_TEMP/web.sha256")
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: shuyang-historical-atlas-apk
+          path: ${{ env.APP_DIR }}/tools/android/android/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 30
